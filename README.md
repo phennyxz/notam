@@ -4,7 +4,7 @@
 
 Linguagem declarativa, formal e algébrica para representar música, independente de instrumento, sintetizador ou editor. O termo Musical qualifica tanto a álgebra quanto a finalidade da notação.
 
-Projeto originado no ecossistema Saltim (Caixa e Capela), mas especificado independentemente. Não é uma descrição das implementações anteriores nem uma alegação de compatibilidade com elas.
+A NOTAM existe em favor da música e por seus próprios fundamentos. Sua finalidade é estabelecer uma ligação lógica entre a música e a programação musical, por meio de uma representação simbólica, composicional e matematicamente verificável. Sua definição não depende de qualquer plataforma, produto ou implementação.
 
 **Estado:** rascunho de especificação v0.1, 16/12/2026. Não há interpretador de referência nem garantia de conformidade em produção.
 
