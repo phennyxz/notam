@@ -1,0 +1,35 @@
+# NOTAM
+
+**Notação Ordenada de Tons por Álgebra Musical** — pronúncia oficial: *notami*.
+
+Linguagem declarativa, formal e algébrica para representar música, independente de instrumento, sintetizador ou editor. O termo Musical qualifica tanto a álgebra quanto a finalidade da notação.
+
+Projeto originado no ecossistema Saltim (Caixa e Capela), mas especificado independentemente. Não é uma descrição das implementações anteriores nem uma alegação de compatibilidade com elas.
+
+**Estado:** rascunho de especificação v0.1, 16/12/2026. Não há interpretador de referência nem garantia de conformidade em produção.
+
+## Exemplo
+
+```text
+BPM:120;
+I:ataque,intenso;
+X:alegre,eufórico;
+S:4(gfa)4,4(ae)4;
+
+i2 x1 4e4 s1 s2 8f4 8g4
+```
+
+A composição tem 28 tempos (14 segundos nominais a 120 BPM). As referências s1 e s2 inserem acordes de quatro tempos cada.
+
+## Documentação
+
+- [Especificação v0.1](docs/especificacao-v0.1.md)
+- [Gramática preliminar](docs/gramatica.md)
+- [Casos de conformidade](docs/conformidade.md)
+- [Questões abertas e evolução](docs/evolucao.md)
+
+## Princípios
+
+Economia simbólica; ordenação temporal; determinação estrutural; integridade matemática; composição recursiva; independência instrumental; extensibilidade sem desperdício de símbolos.
+
+A dimensão estrutural deve ser determinística; a dimensão interpretativa pode depender das capacidades do executor. A licença da especificação e de futuras implementações ainda não foi escolhida.
