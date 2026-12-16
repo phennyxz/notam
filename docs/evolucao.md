@@ -1,7 +1,7 @@
 # Evolução e decisões abertas
 
 ## Confirmado pelo desenvolvimento conceitual
-Identidade e pronúncia; duração frontal; alfabeto cromático cCdDefFgGaAb; pausa p; acorde por justaposição; múltiplos grupos de oitava; manutenção da blocagem; predefinições I/i, X/x, BPM e S/s. Não transportar convenções históricas dos produtos para a NOTAM.
+Identidade e pronúncia; duração frontal; alfabeto cromático cCdDefFgGaAb; pausa p; acorde por justaposição; múltiplos grupos de oitava; manutenção da blocagem; predefinições I/i, X/x, BPM e S/s. A evolução da NOTAM deve ser orientada por seus fundamentos e pelas necessidades da música e da programação musical.
 
 ## Convenções de trabalho
 Parênteses sequenciais e colchetes simultâneos; herança de atributos; ^ como repetição; índices a partir de 1; duração racional; referências S acíclicas e anteriores. Estas convenções estão documentadas para revisão, não congeladas como padrão estável.
@@ -17,4 +17,4 @@ Parênteses sequenciais e colchetes simultâneos; herança de atributos; ^ como 
 8. Licença e governança da especificação.
 
 ## Estratégia
-Preservar símbolos livres; usar famílias indexadas e identificadores compostos. Separar semântica estrutural de interpretação e síntese. Implementar parser/AST e validador racional antes de adaptar Caixa e Capela. Nenhuma implementação anterior é fonte normativa. Não publicar como versão estável antes de consolidar as pendências.
+Preservar símbolos livres; usar famílias indexadas e identificadores compostos. Separar semântica estrutural de interpretação e síntese. Desenvolver um analisador sintático, uma árvore de sintaxe abstrata (AST) e um validador racional como recursos independentes. A especificação é a fonte normativa; nenhuma implementação determina suas regras. Não publicar como versão estável antes de consolidar as pendências.
