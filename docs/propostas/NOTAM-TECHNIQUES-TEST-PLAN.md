@@ -23,3 +23,7 @@ Critérios de aceitação: aprovar decisões em aberto, completar gramática int
 - Diferenciar aplicação de `S` e `v` por alvo, e verificar que sintaxe válida mais instrumento/motor incapaz preserva a obra e produz diagnóstico de execução. Para altura igual, não inserir vibrato nem apagar ataques.
 - Testar perfis ausentes, desatualizados, nomes e parâmetros opacos, versão conflitante, unidades desconhecidas e entradas que tentem incluir código executável; não executar conteúdo e não converter identidade desconhecida em nome conhecido.
 - Supressão localizada não tem sintaxe aprovada: verificar que `t0` é rejeitado e que os exemplos fragmentados mantêm a própria AST; não testar o pseudonó `Supressão` como sintaxe já normativa.
+
+A decisão 7bc54ff acrescenta `{}` como estrutura de transição: testar `tS{4e4 4g4 4a4}` e `tS{4(e g a)4}` para relações equivalentes e árvores distintas, sem afirmar equivalência com `tS(...)` ou execução acústica.
+
+O perfil experimental atual reconhece sintaxe t/T e chaves, mas não substitui este plano: ausência de regra temporal geral, edição gráfica e exportação reversível permanecem lacunas.

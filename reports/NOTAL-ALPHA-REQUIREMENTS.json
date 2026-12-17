@@ -1,0 +1,120 @@
+{
+  "base_historica": "reports/NOTAL-NORMATIVE-REQUIREMENTS.json",
+  "nota": "Requisitos adicionais do perfil, sem alterar os 184 históricos. VERIFIED aplica-se apenas ao critério finito citado; não é homologação integral.",
+  "total": 18,
+  "counts": {
+    "VERIFIED": 6,
+    "PARTIAL": 8,
+    "BLOCKED": 4
+  },
+  "requirements": [
+    {
+      "id": "TA-01",
+      "description": "Tokens s/v/t/S e segmentação máxima",
+      "status": "VERIFIED",
+      "evidence_and_criterion": "tests/techniques-alpha.test.ts: seletores e segmentação"
+    },
+    {
+      "id": "TA-02",
+      "description": "Referências T antecipadas e conflitos",
+      "status": "VERIFIED",
+      "evidence_and_criterion": "tests/techniques-alpha.test.ts: T antecipada e definições inválidas"
+    },
+    {
+      "id": "TA-03",
+      "description": "Parâmetros rate/depth de vibrato",
+      "status": "PARTIAL",
+      "evidence_and_criterion": "tests/techniques-alpha.test.ts: parâmetros válidos e rate zero; outras fronteiras pendentes"
+    },
+    {
+      "id": "TA-04",
+      "description": "Hierarquia e origem das aplicações",
+      "status": "PARTIAL",
+      "evidence_and_criterion": "tests/techniques-alpha.test.ts: árvores distintas; edições de AST não serializadas"
+    },
+    {
+      "id": "TA-05",
+      "description": "Transições explícitas e herdadas E→G→A",
+      "status": "VERIFIED",
+      "evidence_and_criterion": "tests/techniques-alpha.test.ts: transições explícita e herdada"
+    },
+    {
+      "id": "TA-06",
+      "description": "Transição descendente e número de estados",
+      "status": "VERIFIED",
+      "evidence_and_criterion": "tests/techniques-alpha.test.ts: direção e número de estados"
+    },
+    {
+      "id": "TA-07",
+      "description": "Técnicas simultâneas e aninhadas em transição",
+      "status": "PARTIAL",
+      "evidence_and_criterion": "tests/techniques-alpha.test.ts: composição tSv e tv interno; matriz de combinações incompleta"
+    },
+    {
+      "id": "TA-08",
+      "description": "Independência de I/X e repetição",
+      "status": "PARTIAL",
+      "evidence_and_criterion": "tests/techniques-alpha.test.ts: repetição, referências e I/X; não exaustivo"
+    },
+    {
+      "id": "TA-09",
+      "description": "Preservar técnica desconhecida com diagnóstico",
+      "status": "VERIFIED",
+      "evidence_and_criterion": "tests/techniques-alpha.test.ts: técnica desconhecida"
+    },
+    {
+      "id": "TA-10",
+      "description": "Projeção gráfica sem perda",
+      "status": "BLOCKED",
+      "evidence_and_criterion": "Grade/partitura rejeitam explicitamente técnica e transição; sem edição estruturada"
+    },
+    {
+      "id": "TA-11",
+      "description": "Realização acústica experimental",
+      "status": "PARTIAL",
+      "evidence_and_criterion": "tests/third/audio-browser.mjs: OfflineAudioContext; dispositivo e todas as combinações não medidos"
+    },
+    {
+      "id": "TA-12",
+      "description": "Serialização reversível da representação",
+      "status": "PARTIAL",
+      "evidence_and_criterion": "serializeNotam preserva apenas fonte original; não serializa edições de AST"
+    },
+    {
+      "id": "TA-13",
+      "description": "Compatibilidade instrumental explícita",
+      "status": "BLOCKED",
+      "evidence_and_criterion": "Não existe validador de instrumento para o novo perfil"
+    },
+    {
+      "id": "TA-14",
+      "description": "Compatibilidade de arquivos e som legados",
+      "status": "PARTIAL",
+      "evidence_and_criterion": "tests/projection-third.test.ts cobre staccato legado; demais combinações não foram homologadas"
+    },
+    {
+      "id": "TA-15",
+      "description": "Interface Code com edição estrutural",
+      "status": "BLOCKED",
+      "evidence_and_criterion": "Painel NOTAM edita texto; grade Code não edita escopos t/T ou transições"
+    },
+    {
+      "id": "TA-16",
+      "description": "Semântica geral de duração, ataques e curvas",
+      "status": "BLOCKED",
+      "evidence_and_criterion": "Regra normativa geral permanece em aberto; perfil sonoro linear é opcional"
+    },
+    {
+      "id": "TA-17",
+      "description": "Seletores inválidos e delimitadores incompatíveis",
+      "status": "VERIFIED",
+      "evidence_and_criterion": "tests/techniques-alpha.test.ts: t0, t01, índice ausente e fechamento incompatível"
+    },
+    {
+      "id": "TA-18",
+      "description": "Exemplos de demonstração carregáveis",
+      "status": "PARTIAL",
+      "evidence_and_criterion": "tests/third/techniques-browser.mjs valida 16 exemplos; edição gráfica e reprodução de todas as combinações não medidas"
+    }
+  ]
+}

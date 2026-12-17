@@ -183,3 +183,7 @@ Com BPM120 R4:
 | `tS{4e4 4g4` | Delimitador não fechado: erro |
 
 A soma nominal de referência é 3/2 s nos três exemplos completos; não é medição de áudio nem definição geral da duração de transição. Testar ainda composição com técnicas individuais, aninhamento e referências S; decisões sobre ataques, curvas e pareamento de vozes permanecem pendentes. Ver [transições](transicoes.md).
+
+## Perfil alpha de técnicas e transições
+
+A execução automatizada do subconjunto implementado está em `notal/tests/techniques-alpha.test.ts`; critérios e lacunas adicionais constam de [requisitos alpha](../reports/NOTAL-ALPHA-REQUIREMENTS.md). Os resultados históricos acima não são alterados. O núcleo diferencia árvore, fonte e relações, mas a serialização atual devolve a fonte original e a grade ainda rejeita projeção de técnicas/transições. O motor de áudio é um perfil experimental e não estabelece semântica normativa para execução de transições.

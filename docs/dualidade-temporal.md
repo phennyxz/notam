@@ -86,3 +86,7 @@ BPM, UPM e R podem ocorrer antes, depois ou entre expressões completas no níve
 ## Independência entre seletores temporais e I/X
 
 O zero reservado nos seletores i0, x0 e ix0 representa ausência explícita de atributo interpretativo, não duração zero. A aglutinação e a seleção implícita de I/X não interferem nos domínios temporais nem nas frequências. A supressão de intenção ou expressão não modifica a duração nominal nem a MDUM. Ver a especificação de seletores I/X.
+
+## Referência nominal de transições
+
+A decisão posterior de [transições](transicoes.md) preserva a soma nominal dos estados nos casos aprovados sem definir a duração geral D(transição). O campo experimental `timeAuthority=nominal-reference` no NOTAL identifica coordenadas de referência quando o documento contém transições; não altera as fórmulas da dualidade nem fixa duração sonora ou ataques.

@@ -1,6 +1,6 @@
 # Corpus de exemplos t/T — proposta normativa pendente de aprovação
 
-Revisão de `e7c8600`: os 57 exemplos originais mantêm seus IDs; EX-44, EX-48, EX-54, EX-55 e EX-56 tiveram resultados revisados. Todos os exemplos são candidatos, não executados por um interpretador t/T. Salvo indicação, cada código é precedido por `BPM120 R4`; assim cada temporizador 4 vale 1/2 segundo. Eventos usam `nota@início/duração` em segundos racionais; `CEG` é acorde simultâneo, `{s,v,t}` são qualificações candidatas e `{S}` é relação. As representações gráficas são expectativas de adaptadores e não garantem glifos normativos. Em casos inválidos, “nenhum” significa que a composição inteira é rejeitada, não que trechos parciais sejam executados. Os campos “instrumento” descrevem compatibilidade de execução, não impõem instrumento ao token.
+Revisão de `e7c8600`: os 57 exemplos originais mantêm seus IDs; EX-44, EX-48, EX-54, EX-55 e EX-56 tiveram resultados revisados. Este corpus registra propostas históricas; quando usar `tS(...)`, a correspondência com `tS{...}` não está estabelecida. A decisão autoral 7bc54ff define chaves como transição. Exemplos são candidatos e não constituem resultados de execução. Salvo indicação, cada código é precedido por `BPM120 R4`; assim cada temporizador 4 vale 1/2 segundo. Eventos usam `nota@início/duração` em segundos racionais; `CEG` é acorde simultâneo, `{s,v,t}` são qualificações candidatas e `{S}` é relação. As representações gráficas são expectativas de adaptadores e não garantem glifos normativos. Em casos inválidos, “nenhum” significa que a composição inteira é rejeitada, não que trechos parciais sejam executados. Os campos “instrumento” descrevem compatibilidade de execução, não impõem instrumento ao token.
 
 ### EX-01 · Individual
 
@@ -434,14 +434,14 @@ Revisão de `e7c8600`: os 57 exemplos originais mantêm seus IDs; EX-44, EX-48, 
 - **Representação esperada:** linha relacional e vibrato nas notas, tudo em Code/partitura.
 - **Instrumento / execução:** compatibilidade de instrumento e motor é verificada separadamente.
 
-### EX-49 · Fronteira
+### EX-49 · Estrutura de transição
 
-- **Código:** `BPM120 R4 ts{4c4}`
-- **Interpretação:** chaves sem papel definido no perfil.
-- **Escopo:** delimitador.
-- **Eventos esperados:** nenhum: erro sintático.
-- **Representação esperada:** chave marcada.
-- **Instrumento / execução:** não aplicável.
+- **Código:** `BPM120 R4 tS{4e4 4g4 4a4}`
+- **Interpretação:** transição relacional entre Mi, Sol e Lá, com slide.
+- **Escopo:** domínio entre chaves e os três estados.
+- **Eventos esperados:** E@0/1/2; G@1/2/1/2; A@1/1/2; E→G, G→A; referência nominal 3/2 s.
+- **Representação esperada:** Code e relações identificáveis; fonte e estrutura preservadas.
+- **Instrumento / execução:** duração e curva sonora permanecem pendentes.
 
 ### EX-50 · Fronteira
 

@@ -18,11 +18,11 @@ Ambas resolvem Mi4, Sol4, Lá4 com duração nominal individual de 1/2 s e rela�
 
 A duração nominal de referência dos três estados é 3/2 s, pela soma das durações de origem; esta referência não estabelece ataques efetivos, momento de interpolação ou duração sonora. A definição geral de D(transição), a semântica de chaves desacompanhadas de técnica, ataques/reataques, sustentação final, curvas, pausas, acordes, paralelos, estados de mesma altura e relações com pontos de controle continuam pendentes de decisão. Não interpretar chaves como sequência comum nem assumir interpolação linear. Não inferir pareamentos de vozes ou alturas de acordes. A normalização deve preservar relações e escopos, não apenas eventos achatados.
 
-A família t/T está em consolidação: candidatos ts (staccato), tv (vibrato), tt (tremolo), tS (slide), tN (referência a T). Aplicações individuais, contínuas e relacionais são semanticamente distintas; composições simultâneas e aninhadas, inclusive tSv{4e4 4g4 4a4}, devem ser investigadas sem rejeitar apenas por diferença de natureza dos alvos. Aglutinação de índices/letras, supressão, parâmetros, catálogo extensível e compatibilidade de técnicas ainda exigem formalização. A forma tS(...) da proposta anterior deve ser revista em relação a tS{...}; não se estabelece equivalência automática.
+O perfil inicial aprovado associa ts a staccato, tv a vibrato, tt a tremolo, tS a slide e tN a referência a T. Aplicações individuais, contínuas e relacionais são semanticamente distintas; composições simultâneas e aninhadas, inclusive tSv{4e4 4g4 4a4}, devem ser investigadas sem rejeitar apenas por diferença de natureza dos alvos. A aglutinação de índices e letras segue a regra de sequência máxima de dígitos; supressão, parâmetros adicionais, catálogo extensível e compatibilidade de técnicas continuam em estudo. A forma tS(...) da proposta anterior deve ser revista em relação a tS{...}; não se estabelece equivalência automática.
 
 I/i e X/x permanecem descritores autorais independentes. Técnicas pertencem à própria notação Code; interfaces que usam as quatro linhas Code, Letra, Intenção e Expressão não devem acrescentar uma quinta linha. Metadados instrumentais permanecem externos. Capacidade acústica não determina validade estrutural; preservar informação e diagnosticar incompatibilidades.
 
-Estado: decisão estrutural aprovada; extensão gramatical e temporal ainda em consolidação, não implementada nem homologada nesta revisão. A base v0.1 existente continua válida. 
+Estado: decisão estrutural e perfil inicial aprovados; regras gerais de realização temporal continuam em consolidação. O núcleo experimental cobre um subconjunto, sem homologação integral. A base v0.1 existente continua válida.
 
 ## Critérios de continuidade
 
@@ -31,4 +31,4 @@ Estado: decisão estrutural aprovada; extensão gramatical e temporal ainda em c
 - Revisar os documentos t/T da branch de homologação quando publicados, incluindo catálogo, exemplos, colisões, migração e plano de testes. Preservar os 184 requisitos históricos e registrar novos requisitos separadamente.
 - Não migrar efeitos legados nem declarar suporte acústico sem validação.
 
-Registro de integração: a branch local de homologação e o commit e7c8600 não estavam disponíveis no remoto na publicação deste documento; este registro não substitui nem incorpora silenciosamente aqueles artefatos.
+Registro de integração: a proposta da branch de homologação está em `docs/propostas/` e foi reconciliada com esta decisão; ela não substitui a especificação vigente.

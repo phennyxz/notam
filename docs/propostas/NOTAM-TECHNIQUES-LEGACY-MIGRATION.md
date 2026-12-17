@@ -19,3 +19,5 @@ O comportamento `staccato`/`legato` acima advém de `timeline` em `music/score.t
 ## Efeito da revisão
 
 Misturar técnica por evento e relação em um mesmo prefixo não significa que o slide legado tenha origem e destino inferíveis: um antigo `slide` por nota permanece sem mapeamento automático. A aglutinação por índices e letras também não autoriza presumir que parâmetros de dois eventos legados sejam iguais. A ausência de supressão textual aprovada impede representar algumas interrupções de escopo sem fragmentação; preservar os intervalos legados até existir operação revisada. Esta seção revisa a proposta `e7c8600`, sem migrar nenhum arquivo.
+
+A decisão 7bc54ff estabelece `{}` como transição relacional; ela não prova equivalência de um `slide` legado por nota com uma transição completa. Não atribuir automaticamente curvas ou ataques ao converter.

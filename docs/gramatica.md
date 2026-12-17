@@ -158,7 +158,7 @@ Instrumento, clave, afinação instrumental, corda, casa e digitação são info
 
 ## Extensão de transição (esboço em consolidação)
 
-A decisão autoral reserva chaves para transição, não para sucessão. A produção abaixo é candidata e não integra ainda a gramática executável:
+A decisão autoral estabelece chaves para transição, não para sucessão. O esboço abaixo descreve a estrutura aprovada; detalhes de realização permanecem em consolidação:
 
 ```ebnf
 transicao = "{", lista, "}" ;
@@ -166,3 +166,24 @@ slide_transicao = "tS", transicao ;
 ```
 
 A integração deve permitir `slide_transicao` como expressão e preservar a herança de blocos internos, os limites de listas S e o balanceamento de chaves em contexto musical. A forma isolada de transição, aplicações técnicas gerais, parâmetros e semântica temporal permanecem em consolidação. Ver [transições](transicoes.md). Não tratar chaves como alias de parênteses.
+
+## Perfil inicial de seletores t/T
+
+```ebnf
+digito_nao_zero = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
+indice_tecnica = digito_nao_zero, { digito } ;
+codigo_tecnica = "s" | "v" | "t" | "S" ;
+atomo_tecnica = indice_tecnica | codigo_tecnica ;
+seletor_tecnica = "t", atomo_tecnica, { atomo_tecnica } ;
+aplicacao_tecnica = seletor_tecnica, ( sequencial | paralelo | transicao ) ;
+letra_minuscula = "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h" | "i" | "j" | "k" | "l" | "m" | "n" | "o" | "p" | "q" | "r" | "s" | "t" | "u" | "v" | "w" | "x" | "y" | "z" ;
+segmento = letra_minuscula, { letra_minuscula | digito | "_" } ;
+identidade_tecnica = segmento, { ".", segmento } ;
+numero_parametro = [ "+" | "-" ], inteiro, [ "/", inteiro ] ;
+unidade_parametro = letra_ascii, { letra_ascii } ;
+parametro_tecnica = segmento, "=", numero_parametro, [ unidade_parametro ] ;
+item_tecnica = identidade_tecnica, [ "(", parametro_tecnica, { ",", parametro_tecnica }, ")" ] ;
+declaracao_tecnicas = "T", ":", item_tecnica, { ",", item_tecnica }, ";" ;
+```
+
+Na produção acima, `letra_ascii` é qualquer letra latina ASCII maiúscula ou minúscula; espaços são opcionais nas fronteiras de itens e parâmetros. O lexer consome uma sequência máxima de dígitos como um único índice, antes de reconhecer a letra seguinte. Portanto `t12v` é `[12,v]` e `t1s2` é `[1,s,2]`; `t0` e números negativos não recebem significado. Cada letra convencional é um átomo de um caractere e a caixa é significativa. A regra de maior sequência é lexical, não depende da existência do índice em T. Declarações como `T: staccato,vibrato;` e `T: vibrato(rate=5Hz,depth=20ct);` têm itens indexados a partir de um, são coletadas globalmente e terminadas por ponto e vírgula. Reconhecer parênteses aninhados em parâmetros antes de separar vírgulas. Índices inexistentes e declarações globais conflitantes são erros. Essa extensão não define a realização temporal de uma transição nem todos os parâmetros ou identidades possíveis; consulte [transições](transicoes.md).

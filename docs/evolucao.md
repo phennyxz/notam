@@ -50,3 +50,7 @@ Consolidado o princípio de que instrumento, clave, afinação instrumental, cor
 ## Decisão autoral: transições
 
 Chaves representam transição na álgebra em extensão; parênteses e colchetes conservam seus papéis. As duas formas `tS{4e4 4g4 4a4}` e `tS{4(e g a)4}` são aprovadas quanto à estrutura relacional e herança. Detalhes temporais, catálogo t/T, parâmetros, combinações, gramática integrada e realização ainda exigem consolidação. Técnicas pertencem a Code, não à linha X. Ver [transições](transicoes.md).
+
+## Perfil experimental após a integração de transições
+
+A decisão autoral integrou a estrutura relacional `{}` e aprovou o perfil inicial de técnicas e segmentação t/T. O núcleo experimental reconhece o subconjunto monofônico documentado em [API do NOTAL](notal-api.md); a projeção legada não preserva técnicas/transições e por isso é recusada. Curvas, ataques, duração geral e casos não especificados continuam em aberto; não se inferem regras universais de um perfil sonoro de teste.

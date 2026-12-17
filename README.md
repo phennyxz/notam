@@ -63,4 +63,4 @@ Instrumento, clave, corda, casa e digitação são metadados opcionais de aprese
 
 ## Extensão de transições
 
-A decisão autoral distingue `()` (sucessão), `[]` (simultaneidade) e `{}` (transição). Exemplo aprovado para a extensão: `tS{4(e g a)4}`, equivalente relacionalmente a `tS{4e4 4g4 4a4}`. A semântica temporal completa e a implementação ainda estão pendentes. Ver [Transições e técnicas](docs/transicoes.md).
+A decisão autoral distingue `()` (sucessão), `[]` (simultaneidade) e `{}` (transição). Exemplo aprovado para a extensão: `tS{4(e g a)4}`, equivalente relacionalmente a `tS{4e4 4g4 4a4}`. O núcleo experimental reconhece um subconjunto de técnicas e transições; a semântica temporal completa permanece pendente. Ver [Transições e técnicas](docs/transicoes.md).
