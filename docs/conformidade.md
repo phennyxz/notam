@@ -166,3 +166,7 @@ A comparação deve preservar as durações e os escopos de cada família. Supre
 ## Restauração do superior imediato
 
 Com `BPM120 4R4 I(suave,intenso) X(sereno,alegre) ix1 (4c4 ix2 (4d4 ix0 (4e4 4f4) 4g4) 4a4)`, exigir pares efetivos (1,1), (2,2), (0,0), (0,0), (2,2), (1,1), duração total de 24 unidades (3 s). Caso proposto, não executado.
+
+## Independência dos metadados
+
+Casos de conformidade conceituais (sem impor formato de serialização, ainda em estudo): resolver `BPM120 4R4 4e4` sem metadados e com cada uma das indicações de violão padrão (corda 1/casa 0; corda 2/casa 5; corda 3/casa 9). Exigir Mi4, ataque zero, duração nominal 1/2 s e a mesma estrutura em todos os casos. Alterar clave ou instrumento, ou remover os metadados, preserva a resolução. Uma digitação incompatível deve gerar diagnóstico do adaptador, não alteração silenciosa da altura. A reprodução pode variar em timbre. Casos propostos, não executados.
