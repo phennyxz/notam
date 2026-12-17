@@ -4,7 +4,7 @@
 Identidade e pronúncia; duração frontal; alfabeto cromático cCdDefFgGaAb; pausa p; acorde por justaposição; múltiplos grupos de oitava; manutenção da blocagem; predefinições I/i, X/x, referências temporais e S/s. Dualidade temporal: temporizador inteiro não nulo, domínio multiplicativo referido a UPM e divisivo referido a BPM, R sinalizado explícito ou domínio implícito por frequência única, normalização inteira. A evolução da NOTAM deve ser orientada por seus fundamentos e pelas necessidades da música e da programação musical.
 
 ## Convenções de trabalho
-Parênteses sequenciais e colchetes simultâneos; herança de atributos; ^ como repetição; índices a partir de 1; temporizadores escritos inteiros; referências S acíclicas e anteriores. Estas convenções estão documentadas para revisão, não congeladas como padrão estável.
+Parênteses sequenciais e colchetes simultâneos; herança de atributos; ^ como repetição; índices a partir de 1; temporizadores escritos inteiros; referências S acíclicas, anteriores ou antecipadas. Estas convenções estão documentadas para revisão, não congeladas como padrão estável.
 
 ## Pendências prioritárias
 1. Fechamento de compassos/ciclos: agrupamento métrico implícito, acentuação, anacruse e validação; K/k e figura da pulsação já declarados.
@@ -32,3 +32,9 @@ Cabeçalho compacto por justaposição de complementos fixos (BPM48, UPM480, 4.R
 ## Equivalência sintática
 
 Escrita linear ou expandida, introdutor opcional ':' e terminador ';' são admitidos quando inequívocos. O parser pode converter esses sinais auxiliares em espaço e marcador de término, preservando escopos e limites antes de compactar espaços. A normalização sintática é distinta da temporal. A forma parentetizada é candidata canônica; textos livres e escapes permanecem abertos.
+
+## Independência posicional e NOTAL
+
+Consolidada a liberdade posicional de declarações globais no nível externo e de referências antecipadas válidas e acíclicas. A resolução exige coleta global e validação de dependências antes de calcular a composição. A ordem interna das listas, dos eventos sequenciais e o escopo de modificadores permanecem significativos. Redundâncias não podem introduzir conflitos nem redefinições implícitas. Mudanças locais permanecem em estudo.
+
+NOTAL é o nome do ambiente experimental de teste e validação da NOTAM. Está planejado, não implementado nesta revisão. A linguagem e sua especificação não dependem do NOTAL; o ambiente deve servir à validação da especificação, não determinar suas regras.
