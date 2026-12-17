@@ -2,29 +2,32 @@
 
 **Notação Ordenada de Tons por Álgebra Musical** — pronúncia oficial: *notami*.
 
-Linguagem declarativa, formal e algébrica para representar música, independente de instrumento, sintetizador ou editor. O termo Musical qualifica tanto a álgebra quanto a finalidade da notação.
+Sistema de cifragem algébrica musical: linguagem declarativa e formal para representar música, independente de instrumento, sintetizador ou editor. O termo Musical qualifica tanto a álgebra quanto a finalidade da notação.
 
 A NOTAM existe em favor da música e por seus próprios fundamentos. Sua finalidade é estabelecer uma ligação lógica entre a música e a programação musical, por meio de uma representação simbólica, composicional e matematicamente verificável. Sua definição não depende de qualquer plataforma, produto ou implementação.
 
-**Estado:** rascunho de especificação v0.1, 16/12/2026. Não há interpretador de referência nem garantia de conformidade em produção.
+**Estado:** rascunho de especificação v0.1, 17/12/2026. Não há interpretador de referência nem garantia de conformidade em produção.
 
 ## Exemplo
 
 ```text
-BPM:120;
-R:4;
-I:ataque,intenso;
-X:alegre,eufórico;
-S:4(gfa)4,4(ae)4;
+BPM120 R4
+I ataque,intenso
+X alegre,eufórico
+S 4(gfa)4,4(ae)4
 
-i2 x1 4e4 s1 s2 8f4 8g4
+i2 x1 (4e4 s1 s2 8f4 8g4)
 ```
 
-A composição tem 28 unidades temporais (3,5 segundos nominais a 120 BPM com R:4). As referências s1 e s2 inserem acordes de quatro unidades cada.
+A composição tem 28 unidades temporais (3,5 segundos nominais a 120 BPM com R4). As referências s1 e s2 inserem acordes de quatro unidades cada.
 
 ## Fundamento temporal
 
 BPM estabelece pulsações por minuto; UPM estabelece unidades de referência por minuto. R é a razão sinalizada: |R|=UPM/BPM; positivo seleciona multiplicação da unidade UPM, negativo seleciona divisão da pulsação BPM. Sem R, BPM isolado implica domínio divisivo e UPM isolado implica multiplicativo, sem inventar a frequência faltante. Sinais locais selecionam domínios absolutos. As durações são resolvidas racionalmente e podem ser normalizadas em uma grade inteira comum (MDUM). A compatibilidade métrica é adicional quando requerida.
+
+## Cabeçalho compacto
+
+`BPM48 4.R3 K6c8` indica 48 pulsações por minuto, semínima pontuada, razão multiplicativa 3, Dó maior e compasso 6/8. Os complementos de formato conhecido são justapostos ao identificador, sem dois-pontos ou ponto e vírgula. O ponto em 4. indica figura pontuada. A cifra pode omitir contexto harmônico e métrico quando desnecessário.
 
 ## Documentação
 
