@@ -60,3 +60,7 @@ A dimensão estrutural deve ser determinística; a dimensão interpretativa pode
 ## Independência instrumental e metadados
 
 Instrumento, clave, corda, casa e digitação são metadados opcionais de apresentação ou realização, não componentes obrigatórios da expressão musical. Alterá-los ou removê-los não modifica sua resolução algébrica. Ver a [especificação](docs/especificacao-v0.1.md#independência-dos-metadados-instrumentais-e-de-apresentação).
+
+## Extensão de transições
+
+A decisão autoral distingue `()` (sucessão), `[]` (simultaneidade) e `{}` (transição). Exemplo aprovado para a extensão: `tS{4(e g a)4}`, equivalente relacionalmente a `tS{4e4 4g4 4a4}`. A semântica temporal completa e a implementação ainda estão pendentes. Ver [Transições e técnicas](docs/transicoes.md).
