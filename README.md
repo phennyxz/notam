@@ -27,7 +27,9 @@ BPM estabelece pulsações por minuto; UPM estabelece unidades de referência po
 
 ## Cabeçalho compacto
 
-`BPM48 4.R3 K6c8` indica 48 pulsações por minuto, semínima pontuada, razão multiplicativa 3, Dó maior e compasso 6/8. Os complementos de formato conhecido são justapostos ao identificador, sem dois-pontos ou ponto e vírgula. O ponto em 4. indica figura pontuada. A expressão musical pode omitir contexto harmônico e métrico quando desnecessário.
+`BPM48 4.R3 K6c8` indica 48 pulsações por minuto, semínima pontuada, razão multiplicativa 3, Dó maior e compasso 6/8. Os complementos de formato conhecido são justapostos ao identificador, dispensando dois-pontos e ponto e vírgula, que continuam aceitos como delimitadores auxiliares. O ponto em 4. indica figura pontuada. A expressão musical pode omitir contexto harmônico e métrico quando desnecessário.
+
+A composição pode ocupar uma única linha. Listas podem ser delimitadas por parênteses, como `I(suave,intenso)`, ou por terminador, como `I: suave,intenso;`. A normalização lexical preserva os limites de declaração e é independente da normalização temporal.
 
 ## Documentação
 
