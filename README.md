@@ -12,6 +12,7 @@ A NOTAM existe em favor da música e por seus próprios fundamentos. Sua finalid
 
 ```text
 BPM:120;
+DIV:4;
 I:ataque,intenso;
 X:alegre,eufórico;
 S:4(gfa)4,4(ae)4;
@@ -19,7 +20,11 @@ S:4(gfa)4,4(ae)4;
 i2 x1 4e4 s1 s2 8f4 8g4
 ```
 
-A composição tem 28 tempos (14 segundos nominais a 120 BPM). As referências s1 e s2 inserem acordes de quatro tempos cada.
+A composição tem 28 unidades temporais (3,5 segundos nominais a 120 BPM com DIV:4). As referências s1 e s2 inserem acordes de quatro unidades cada.
+
+## Fundamento temporal
+
+A unidade fundamental pode ser declarada por UPM (unidades por minuto), MDUM (duração em segundos) ou pela relação BPM × DIV. Declarações suficientes e consistentes devem determinar uma única base. O número frontal multiplica essa unidade por um inteiro positivo. Não há frações nas durações nominais dos eventos.
 
 ## Documentação
 
