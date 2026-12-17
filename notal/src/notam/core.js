@@ -25,7 +25,7 @@ export function parseNotam(source){
     if(source[i]==="("){
       const end=closing(i);
       let next=end+1;while(/[ \t\r]/.test(source[next]||""))next++;
-      if(!/[\d,^]/.test(source[next]||"")){
+      if(!/[\d^]/.test(source[end+1]||"")&&source[next]!==","){
         i=end+1;return source.slice(begin+1,end);
       }
     }
