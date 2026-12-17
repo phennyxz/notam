@@ -27,12 +27,21 @@ Restrições semânticas: temporizador inteiro não nulo, sem frações ou decim
 
 ```ebnf
 racional = inteiro, [ ( "." | "/" ), inteiro ] ;
-frequencia = ( "BPM" | "UPM" ), ":", racional, ";" ;
-razao = "R", ":", [ sinal ], racional, ";" ;
+frequencia = ( "BPM" | "UPM" ), racional ;
+figura = inteiro, [ "." ] ;
+razao = [ figura ], "R", [ sinal ], racional ;
+ton_metrica = ( "K" | "k" ), inteiro, tom, inteiro ;
+declaracao_fixa = frequencia | razao | ton_metrica ;
 ```
 
-Valores físicos e magnitude de R positivos, denominador não nulo, aritmética racional exata. R seleciona domínio e relaciona UPM/BPM. BPM isolado implica negativo, UPM isolado positivo, ambos sem R não determinam domínio global. R sozinho não basta. Cada evento deve resolver sua referência; rejeitar inconsistências. Cabeçalhos completos e espaços ainda exigem formalização.
+Valores físicos e magnitude de R positivos, denominador não nulo, aritmética racional exata. R seleciona domínio e relaciona UPM/BPM. BPM isolado implica negativo, UPM isolado positivo, ambos sem R não determinam domínio global. R sem frequência não basta. Cada evento deve resolver sua referência; rejeitar inconsistências. Complementos fixos são contíguos, sem dois-pontos ou ponto e vírgula. Espaço ou quebra de linha separa declarações completas. A figura opcional antes de R é denominador rítmico positivo (figuras binárias usuais); um ponto multiplica seu valor por 3/2. K/k seleciona modo maior/menor; numerador e denominador positivos (denominador métrico binário na convenção inicial). A tônica é um único tom. K/k não muda o alfabeto tonal nem o cálculo físico. Exemplo: BPM48 4.R3 K6c8.
 
 ## Domínio e herança
 
 Sinal em evento ou bloco seleciona domínio absoluto. Um temporizador sinalizado de bloco fornece magnitude e domínio, mas descendentes podem selecionar outro domínio sem substituir a magnitude. Escopo explícito mais próximo prevalece; restaurar ao sair. -4(c d e)4, -(4(c d e)4) e (-4c4 -4d4 -4e4) são equivalentes. Referências S são resolvidas no contexto de invocação, preservando sinais internos. A resolução antecede a álgebra composicional. Ver [Teoria da Dualidade Temporal](dualidade-temporal.md).
+
+## Cabeçalho compacto
+
+Identificadores com complemento de estrutura conhecida formam unidades lexicais por justaposição: BPM48, UPM480, R3, 4.R3, K6c8. Dois-pontos e ponto e vírgula não integram a nova sintaxe. Espaços ou quebras de linha separam declarações completas; BPM48 4.R3 K6c8 pode ocupar uma linha. Não confundir o ponto de uma figura pontuada com pontuação delimitadora, nem a barra de uma razão racional com separador de declarações. A capitalização é significativa. O cabeçalho precede o corpo musical.
+
+Para listas de predefinições, mantém-se a vírgula entre itens no nível superior e usa-se provisoriamente um espaço após I, X ou S para distinguir o identificador do conteúdo. A convenção de trabalho é iniciar cada declaração de lista em linha própria, permitindo continuação após vírgula ou dentro de agrupamentos balanceados; uma linha em branco separa cabeçalho e corpo nos exemplos completos. A sintaxe de textos livres, delimitação definitiva de listas e escapes ainda exige formalização. Não presumir que a remoção de separadores seja segura em toda declaração futura.
