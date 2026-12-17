@@ -162,3 +162,7 @@ Em todos os casos, o prefixo temporal é `BPM120 4R4`, salvo indicação diversa
 | `4c4^0` | inválido: repetição zero |
 
 A comparação deve preservar as durações e os escopos de cada família. Supressão explícita não deve ser descartada ao normalizar uma estrutura reutilizável.
+
+## Restauração do superior imediato
+
+Com `BPM120 4R4 I(suave,intenso) X(sereno,alegre) ix1 (4c4 ix2 (4d4 ix0 (4e4 4f4) 4g4) 4a4)`, exigir pares efetivos (1,1), (2,2), (0,0), (0,0), (2,2), (1,1), duração total de 24 unidades (3 s). Caso proposto, não executado.
