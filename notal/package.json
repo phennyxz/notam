@@ -6,7 +6,18 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "test:lexical": "node tests/homologacao/audit.mjs lexical",
+    "test:syntax": "node tests/homologacao/audit.mjs syntax",
+    "test:semantic": "node tests/homologacao/audit.mjs semantic",
+    "test:techniques": "node tests/homologacao/audit.mjs techniques",
+    "test:temporal": "node tests/homologacao/audit.mjs temporal",
+    "test:interoperability": "node tests/homologacao/audit.mjs interoperability",
+    "test:robustness": "node tests/homologacao/audit.mjs robustness",
+    "test:performance": "node tests/homologacao/audit.mjs performance",
+    "test:browser": "node tests/homologacao/audit.mjs browser",
+    "test:coverage": "node tests/homologacao/audit.mjs coverage",
+    "test:all": "npm test && node tests/homologacao/audit.mjs"
   },
   "devDependencies": {
     "vite": "^6.0.0",
