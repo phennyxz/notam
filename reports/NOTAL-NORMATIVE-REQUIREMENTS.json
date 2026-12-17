@@ -1,0 +1,2874 @@
+{
+  "source": "docs/especificacao-v0.1.md",
+  "base_commit": "da17090",
+  "scope": "Regras normativas identificadas; estados conservadores por evidência de testes",
+  "method": "Testes são evidências parciais; VERIFIED exige plano completo aplicável e revisão, não inferido de um único exemplo.",
+  "statistics": {
+    "total_normative_requirements": 184,
+    "with_any_test": 114,
+    "percent_with_any_test": 61.96,
+    "verified": 0,
+    "percent_verified": 0.0,
+    "partial": 114,
+    "percent_partial": 61.96,
+    "untested": 63,
+    "percent_untested": 34.24,
+    "blocked": 7,
+    "failed": 0
+  },
+  "requirements": [
+    {
+      "id": "NR-001",
+      "section": "1",
+      "source_excerpt": "sensível a maiúsculas e minúsculas",
+      "description": "Distinguir letras maiúsculas e minúsculas na análise",
+      "preconditions": "Fonte NOTAM no núcleo.",
+      "expected": "Distinguir letras maiúsculas e minúsculas na análise",
+      "positive_tests": [
+        "LEX-01",
+        "LEX-02"
+      ],
+      "negative_tests": [
+        "LEX-02",
+        "LEX-03"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-002",
+      "section": "1",
+      "source_excerpt": "alfabeto cromático, em ordem ascendente",
+      "description": "Reconhecer os doze símbolos tonais na ordem cromática",
+      "preconditions": "Fonte NOTAM no núcleo.",
+      "expected": "Reconhecer os doze símbolos tonais na ordem cromática",
+      "positive_tests": [
+        "LEX-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-003",
+      "section": "1",
+      "source_excerpt": "p representa pausa, sem altura",
+      "description": "Resolver p como evento de silêncio sem altura",
+      "preconditions": "Fonte NOTAM no núcleo.",
+      "expected": "Resolver p como evento de silêncio sem altura",
+      "positive_tests": [
+        "SEM-01",
+        "TMP-08"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-004",
+      "section": "1",
+      "source_excerpt": "temporizador frontal em relação à referência do domínio",
+      "description": "Interpretar o temporizador na frente do evento",
+      "preconditions": "Fonte NOTAM no núcleo.",
+      "expected": "Interpretar o temporizador na frente do evento",
+      "positive_tests": [
+        "SEM-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-005",
+      "section": "1",
+      "source_excerpt": "um ou mais grupos de tons",
+      "description": "Permitir um ou mais grupos de tons por evento",
+      "preconditions": "Fonte NOTAM no núcleo.",
+      "expected": "Permitir um ou mais grupos de tons por evento",
+      "positive_tests": [
+        "SYN-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-006",
+      "section": "1",
+      "source_excerpt": "respectivas oitavas posteriores",
+      "description": "Associar ao grupo a oitava escrita após ele",
+      "preconditions": "Fonte NOTAM no núcleo.",
+      "expected": "Associar ao grupo a oitava escrita após ele",
+      "positive_tests": [
+        "SYN-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-007",
+      "section": "1",
+      "source_excerpt": "Não se emprega posicionamento absoluto @",
+      "description": "Não aceitar @ como operador do núcleo sequencial",
+      "preconditions": "Fonte NOTAM no núcleo.",
+      "expected": "Não aceitar @ como operador do núcleo sequencial",
+      "positive_tests": [],
+      "negative_tests": [
+        "conformance: fronteiras e símbolos proibidos"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-008",
+      "section": "1",
+      "source_excerpt": "A posição resulta da composição",
+      "description": "Calcular posição relativa a partir da composição",
+      "preconditions": "Fonte NOTAM no núcleo.",
+      "expected": "Calcular posição relativa a partir da composição",
+      "positive_tests": [
+        "TMP-08"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-009",
+      "section": "1",
+      "source_excerpt": "temporizadores escritos são inteiros não nulos",
+      "description": "Exigir magnitude escrita inteira e não nula",
+      "preconditions": "Fonte NOTAM no núcleo.",
+      "expected": "Exigir magnitude escrita inteira e não nula",
+      "positive_tests": [],
+      "negative_tests": [
+        "SYN-02",
+        "ROB-01"
+      ],
+      "boundary_tests": [
+        "SYN-02"
+      ],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-010",
+      "section": "1",
+      "source_excerpt": "durações nominais resolvidas são positivas",
+      "description": "Produzir duração positiva para eventos resolvidos",
+      "preconditions": "Fonte NOTAM no núcleo.",
+      "expected": "Produzir duração positiva para eventos resolvidos",
+      "positive_tests": [
+        "SEM-01",
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-011",
+      "section": "2",
+      "source_excerpt": "justaposição tonal é simultaneidade elementar",
+      "description": "Resolver tons justapostos como acorde simultâneo",
+      "preconditions": "Evento tonal com grupos de notas.",
+      "expected": "Resolver tons justapostos como acorde simultâneo",
+      "positive_tests": [
+        "SYN-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-012",
+      "section": "2",
+      "source_excerpt": "Cada oitava encerra o grupo tonal anterior",
+      "description": "Encerrar grupo tonal quando sua oitava ocorre",
+      "preconditions": "Evento tonal com grupos de notas.",
+      "expected": "Encerrar grupo tonal quando sua oitava ocorre",
+      "positive_tests": [
+        "SYN-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-013",
+      "section": "2",
+      "source_excerpt": "duração frontal vale para todos os grupos",
+      "description": "Aplicar a todos os grupos do acorde a duração frontal",
+      "preconditions": "Evento tonal com grupos de notas.",
+      "expected": "Aplicar a todos os grupos do acorde a duração frontal",
+      "positive_tests": [
+        "SYN-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-014",
+      "section": "2",
+      "source_excerpt": "ordem textual não altera o conjunto de alturas simultâneas",
+      "description": "Preservar o conjunto de alturas quando reordenados os tons",
+      "preconditions": "Evento tonal com grupos de notas.",
+      "expected": "Preservar o conjunto de alturas quando reordenados os tons",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-015",
+      "section": "3",
+      "source_excerpt": "Espaço separa eventos/expressões",
+      "description": "Separar eventos por espaço",
+      "preconditions": "Expressão musical com agrupamentos.",
+      "expected": "Separar eventos por espaço",
+      "positive_tests": [
+        "LEX-02",
+        "SYN-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-016",
+      "section": "3",
+      "source_excerpt": "Parênteses agrupam sucessivamente",
+      "description": "Resolver parênteses como sequência",
+      "preconditions": "Expressão musical com agrupamentos.",
+      "expected": "Resolver parênteses como sequência",
+      "positive_tests": [
+        "SYN-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-017",
+      "section": "3",
+      "source_excerpt": "Colchetes agrupam em paralelo",
+      "description": "Resolver colchetes como paralelo",
+      "preconditions": "Expressão musical com agrupamentos.",
+      "expected": "Resolver colchetes como paralelo",
+      "positive_tests": [
+        "SYN-01",
+        "TMP-08"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-018",
+      "section": "3",
+      "source_excerpt": "Filhos podem ser eventos ou blocos",
+      "description": "Permitir eventos e blocos como filhos",
+      "preconditions": "Expressão musical com agrupamentos.",
+      "expected": "Permitir eventos e blocos como filhos",
+      "positive_tests": [
+        "SYN-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-019",
+      "section": "3",
+      "source_excerpt": "Acordes elementares não exigem colchetes",
+      "description": "Aceitar acorde elementar sem colchetes",
+      "preconditions": "Expressão musical com agrupamentos.",
+      "expected": "Aceitar acorde elementar sem colchetes",
+      "positive_tests": [
+        "SYN-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-020",
+      "section": "3",
+      "source_excerpt": "origem temporal comum",
+      "description": "Iniciar ramos paralelos na mesma posição",
+      "preconditions": "Expressão musical com agrupamentos.",
+      "expected": "Iniciar ramos paralelos na mesma posição",
+      "positive_tests": [
+        "TMP-08"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-021",
+      "section": "3",
+      "source_excerpt": "máximo das durações dos ramos",
+      "description": "Resolver duração paralela pelo máximo",
+      "preconditions": "Expressão musical com agrupamentos.",
+      "expected": "Resolver duração paralela pelo máximo",
+      "positive_tests": [
+        "SYN-01",
+        "TMP-08"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-022",
+      "section": "4",
+      "source_excerpt": "Magnitude do temporizador antes",
+      "description": "Herdar magnitude do temporizador de bloco",
+      "preconditions": "Objeto dentro de bloco com atributos herdáveis.",
+      "expected": "Herdar magnitude do temporizador de bloco",
+      "positive_tests": [
+        "SEM-01",
+        "conformance: herança de duração e oitava, com sobreposição local"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-023",
+      "section": "4",
+      "source_excerpt": "oitava depois do bloco",
+      "description": "Herdar oitava declarada no fim do bloco",
+      "preconditions": "Objeto dentro de bloco com atributos herdáveis.",
+      "expected": "Herdar oitava declarada no fim do bloco",
+      "positive_tests": [
+        "SEM-01",
+        "conformance: herança de duração e oitava, com sobreposição local"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-024",
+      "section": "4",
+      "source_excerpt": "O valor explícito prevalece",
+      "description": "Dar precedência ao valor explícito no descendente",
+      "preconditions": "Objeto dentro de bloco com atributos herdáveis.",
+      "expected": "Dar precedência ao valor explícito no descendente",
+      "positive_tests": [
+        "SEM-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-025",
+      "section": "4",
+      "source_excerpt": "ancestral mais próximo prevalece",
+      "description": "Dar precedência à herança do ancestral mais próximo",
+      "preconditions": "Objeto dentro de bloco com atributos herdáveis.",
+      "expected": "Dar precedência à herança do ancestral mais próximo",
+      "positive_tests": [
+        "conformance: herança de duração e oitava, com sobreposição local"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-026",
+      "section": "4",
+      "source_excerpt": "Pausas ignoram oitava",
+      "description": "Não atribuir altura a pausas sob herança de oitava",
+      "preconditions": "Objeto dentro de bloco com atributos herdáveis.",
+      "expected": "Não atribuir altura a pausas sob herança de oitava",
+      "positive_tests": [
+        "SEM-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-027",
+      "section": "4",
+      "source_excerpt": "Sem atributos suficientes",
+      "description": "Rejeitar evento tonal sem atributos suficientes",
+      "preconditions": "Objeto dentro de bloco com atributos herdáveis.",
+      "expected": "Rejeitar evento tonal sem atributos suficientes",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-028",
+      "section": "5",
+      "source_excerpt": "concatena N execuções da expressão precedente",
+      "description": "Repetir em sequência a expressão precedente N vezes",
+      "preconditions": "Expressão com repetição.",
+      "expected": "Repetir em sequência a expressão precedente N vezes",
+      "positive_tests": [
+        "SYN-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-029",
+      "section": "5",
+      "source_excerpt": "N é inteiro positivo",
+      "description": "Exigir quantidade de repetição inteira positiva",
+      "preconditions": "Expressão com repetição.",
+      "expected": "Exigir quantidade de repetição inteira positiva",
+      "positive_tests": [],
+      "negative_tests": [
+        "SYN-02"
+      ],
+      "boundary_tests": [
+        "SYN-02"
+      ],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-030",
+      "section": "5",
+      "source_excerpt": "Repetição não se confunde com duração frontal",
+      "description": "Distinguir ataques repetidos de um evento sustentado",
+      "preconditions": "Expressão com repetição.",
+      "expected": "Distinguir ataques repetidos de um evento sustentado",
+      "positive_tests": [
+        "core: pausas, acordes, paralelos e repetição"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-031",
+      "section": "5",
+      "source_excerpt": "* não recebe função normativa",
+      "description": "Não atribuir operação de repetição normativa a asterisco",
+      "preconditions": "Expressão com repetição.",
+      "expected": "Não atribuir operação de repetição normativa a asterisco",
+      "positive_tests": [],
+      "negative_tests": [
+        "conformance: fronteiras e símbolos proibidos"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-032",
+      "section": "6",
+      "source_excerpt": "D(evento)=duração frontal resolvida",
+      "description": "A duração do evento corresponde à duração frontal resolvida",
+      "preconditions": "Expressão resolvível.",
+      "expected": "A duração do evento corresponde à duração frontal resolvida",
+      "positive_tests": [
+        "SEM-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-033",
+      "section": "6",
+      "source_excerpt": "D(pausa)=duração frontal resolvida",
+      "description": "A duração da pausa corresponde à duração frontal resolvida",
+      "preconditions": "Expressão resolvível.",
+      "expected": "A duração da pausa corresponde à duração frontal resolvida",
+      "positive_tests": [
+        "SEM-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-034",
+      "section": "6",
+      "source_excerpt": "D(sequência)=soma dos filhos",
+      "description": "Somar durações sequenciais",
+      "preconditions": "Expressão resolvível.",
+      "expected": "Somar durações sequenciais",
+      "positive_tests": [
+        "SYN-01",
+        "ROB-04"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-035",
+      "section": "6",
+      "source_excerpt": "D(paralelo)=máximo dos filhos",
+      "description": "Usar o máximo para duração do paralelo",
+      "preconditions": "Expressão resolvível.",
+      "expected": "Usar o máximo para duração do paralelo",
+      "positive_tests": [
+        "TMP-08"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-036",
+      "section": "6",
+      "source_excerpt": "D(B^N)=N vezes D(B)",
+      "description": "Multiplicar a duração da expressão por N na repetição",
+      "preconditions": "Expressão resolvível.",
+      "expected": "Multiplicar a duração da expressão por N na repetição",
+      "positive_tests": [
+        "SYN-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-037",
+      "section": "6",
+      "source_excerpt": "conversão física usa a referência correspondente ao domínio efetivo",
+      "description": "Converter usando a referência do domínio efetivo",
+      "preconditions": "Expressão resolvível.",
+      "expected": "Converter usando a referência do domínio efetivo",
+      "positive_tests": [
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-038",
+      "section": "6.1",
+      "source_excerpt": "grandezas positivas racionais exatas",
+      "description": "Tratar BPM como grandeza racional exata positiva",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Tratar BPM como grandeza racional exata positiva",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-039",
+      "section": "6.1",
+      "source_excerpt": "grandezas positivas racionais exatas",
+      "description": "Tratar UPM como grandeza racional exata positiva",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Tratar UPM como grandeza racional exata positiva",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-040",
+      "section": "6.1",
+      "source_excerpt": "U+=60/P e U-=60/B",
+      "description": "Calcular unidade multiplicativa como 60/UPM",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Calcular unidade multiplicativa como 60/UPM",
+      "positive_tests": [
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-041",
+      "section": "6.1",
+      "source_excerpt": "U+=60/P e U-=60/B",
+      "description": "Calcular pulsação divisiva como 60/BPM",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Calcular pulsação divisiva como 60/BPM",
+      "positive_tests": [
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-042",
+      "section": "6.1",
+      "source_excerpt": "R é a razão temporal sinalizada, não nula",
+      "description": "Rejeitar razão R nula",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Rejeitar razão R nula",
+      "positive_tests": [],
+      "negative_tests": [
+        "timing: R zero e grade inválida são rejeitados"
+      ],
+      "boundary_tests": [
+        "timing: R zero e grade inválida são rejeitados"
+      ],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-043",
+      "section": "6.1",
+      "source_excerpt": "P=B×r e B=P/r",
+      "description": "Derivar UPM de BPM e magnitude de R",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Derivar UPM de BPM e magnitude de R",
+      "positive_tests": [
+        "SEM-03"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-044",
+      "section": "6.1",
+      "source_excerpt": "P=B×r e B=P/r",
+      "description": "Derivar BPM de UPM e magnitude de R",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Derivar BPM de UPM e magnitude de R",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-045",
+      "section": "6.1",
+      "source_excerpt": "sinal seleciona o domínio global",
+      "description": "Selecionar domínio global pelo sinal de R",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Selecionar domínio global pelo sinal de R",
+      "positive_tests": [
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-046",
+      "section": "6.1",
+      "source_excerpt": "magnitude pode ser racional positiva",
+      "description": "Permitir magnitude racional positiva de R",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Permitir magnitude racional positiva de R",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-047",
+      "section": "6.1",
+      "source_excerpt": "BPM: negativo; UPM: positivo",
+      "description": "Selecionar domínio negativo quando há somente BPM",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Selecionar domínio negativo quando há somente BPM",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-048",
+      "section": "6.1",
+      "source_excerpt": "BPM: negativo; UPM: positivo",
+      "description": "Selecionar domínio positivo quando há somente UPM",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Selecionar domínio positivo quando há somente UPM",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-049",
+      "section": "6.1",
+      "source_excerpt": "nem inventa a outra frequência",
+      "description": "Não inferir frequência ausente a partir apenas de BPM ou UPM",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Não inferir frequência ausente a partir apenas de BPM ou UPM",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-050",
+      "section": "6.1",
+      "source_excerpt": "magnitude é dedutível, mas não o domínio global",
+      "description": "Não escolher domínio global quando BPM e UPM coexistem sem R",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Não escolher domínio global quando BPM e UPM coexistem sem R",
+      "positive_tests": [],
+      "negative_tests": [
+        "core: erros explícitos"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-051",
+      "section": "6.1",
+      "source_excerpt": "R sem frequência não estabelece duração física",
+      "description": "Rejeitar resolução física quando apenas R está disponível",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Rejeitar resolução física quando apenas R está disponível",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-052",
+      "section": "6.1",
+      "source_excerpt": "Declarações redundantes devem satisfazer a relação exatamente",
+      "description": "Rejeitar BPM, UPM e R inconsistentes",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Rejeitar BPM, UPM e R inconsistentes",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-053",
+      "section": "6.1",
+      "source_excerpt": "sem frequência disponível é irresolúvel",
+      "description": "Rejeitar evento cujo domínio não possui frequência",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Rejeitar evento cujo domínio não possui frequência",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-054",
+      "section": "6.1",
+      "source_excerpt": "Não derivar retroativamente a referência autoral",
+      "description": "Não alterar referência autoral por normalização posterior",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Não alterar referência autoral por normalização posterior",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-055",
+      "section": "6.1",
+      "source_excerpt": "D(+n)=n U+=60n/P",
+      "description": "Calcular duração positiva multiplicando unidade UPM pela magnitude",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Calcular duração positiva multiplicando unidade UPM pela magnitude",
+      "positive_tests": [
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-056",
+      "section": "6.1",
+      "source_excerpt": "D(-n)=U-/n=60/(Bn)",
+      "description": "Calcular duração negativa dividindo pulsação BPM pela magnitude",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Calcular duração negativa dividindo pulsação BPM pela magnitude",
+      "positive_tests": [
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-057",
+      "section": "6.1",
+      "source_excerpt": "seletores absolutos, não inversores relativos",
+      "description": "Tratar sinais locais como seletores absolutos",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Tratar sinais locais como seletores absolutos",
+      "positive_tests": [
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-058",
+      "section": "6.1",
+      "source_excerpt": "escopo explícito mais próximo prevalece",
+      "description": "Aplicar o domínio explícito mais próximo",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Aplicar o domínio explícito mais próximo",
+      "positive_tests": [
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-059",
+      "section": "6.1",
+      "source_excerpt": "fechar o bloco restaura o domínio exterior",
+      "description": "Restaurar domínio ao sair de bloco",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Restaurar domínio ao sair de bloco",
+      "positive_tests": [
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-060",
+      "section": "6.1",
+      "source_excerpt": "sinal em evento vale para ele",
+      "description": "Restringir sinal de evento ao evento",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Restringir sinal de evento ao evento",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-061",
+      "section": "6.1",
+      "source_excerpt": "sinal em temporizador de bloco seleciona o domínio do bloco",
+      "description": "Aplicar domínio sinalizado ao bloco",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Aplicar domínio sinalizado ao bloco",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-062",
+      "section": "6.1",
+      "source_excerpt": "fornece a magnitude herdável",
+      "description": "Herdar magnitude de temporizador de bloco sinalizado",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Herdar magnitude de temporizador de bloco sinalizado",
+      "positive_tests": [
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-063",
+      "section": "6.1",
+      "source_excerpt": "Magnitude e domínio são resolvidos independentemente",
+      "description": "Resolver herança de magnitude independentemente do domínio",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Resolver herança de magnitude independentemente do domínio",
+      "positive_tests": [
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-064",
+      "section": "6.1",
+      "source_excerpt": "temporizador local substitui a magnitude herdada",
+      "description": "Permitir temporizador local substituir magnitude herdada",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Permitir temporizador local substituir magnitude herdada",
+      "positive_tests": [
+        "SEM-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-065",
+      "section": "6.1",
+      "source_excerpt": "herda-se o domínio vigente",
+      "description": "Herdar domínio vigente quando não há sinal local",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Herdar domínio vigente quando não há sinal local",
+      "positive_tests": [
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-066",
+      "section": "6.1",
+      "source_excerpt": "magnitude é distribuída antes da resolução física",
+      "description": "Distribuir magnitude herdada antes da conversão física",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Distribuir magnitude herdada antes da conversão física",
+      "positive_tests": [
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-067",
+      "section": "6.1",
+      "source_excerpt": "Sinais não afetam oitavas, índices ou repetições",
+      "description": "Não modificar oitava, índice ou repetição pelo sinal de domínio",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Não modificar oitava, índice ou repetição pelo sinal de domínio",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-068",
+      "section": "6.1",
+      "source_excerpt": "temporizadores sem sinal são resolvidos no domínio da invocação",
+      "description": "Resolver temporizadores de S sem sinal no domínio da chamada",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Resolver temporizadores de S sem sinal no domínio da chamada",
+      "positive_tests": [
+        "conformance: S resolvida no domínio da chamada e sinal interno prevalece"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-069",
+      "section": "6.1",
+      "source_excerpt": "sinais explícitos internos prevalecem nos seus escopos",
+      "description": "Preservar os sinais internos explícitos de S",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Preservar os sinais internos explícitos de S",
+      "positive_tests": [
+        "conformance: S resolvida no domínio da chamada e sinal interno prevalece"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-070",
+      "section": "6.1",
+      "source_excerpt": "Posições são racionais não negativas",
+      "description": "Produzir posições racionais não negativas",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Produzir posições racionais não negativas",
+      "positive_tests": [
+        "TMP-08"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-071",
+      "section": "6.1",
+      "source_excerpt": "A maior unidade comum exata é MDUM=G/L segundos",
+      "description": "Calcular MDUM exata pelo MDC e MMC temporais",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Calcular MDUM exata pelo MDC e MMC temporais",
+      "positive_tests": [
+        "SEM-03"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-072",
+      "section": "6.1",
+      "source_excerpt": "frequência normalizada é P_N=60/MDUM",
+      "description": "Calcular frequência normalizada a partir da MDUM",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Calcular frequência normalizada a partir da MDUM",
+      "positive_tests": [
+        "SEM-03"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-073",
+      "section": "6.1",
+      "source_excerpt": "Zeros não afetam o MDC",
+      "description": "Excluir zeros do MDC da normalização",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Excluir zeros do MDC da normalização",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-074",
+      "section": "6.1",
+      "source_excerpt": "Preserve posições, durações, ataques e atributos relevantes",
+      "description": "Preservar posições na normalização",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Preservar posições na normalização",
+      "positive_tests": [
+        "timing: R4 para R12 mantém posições e durações"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-075",
+      "section": "6.1",
+      "source_excerpt": "Preserve posições, durações, ataques e atributos relevantes",
+      "description": "Preservar durações na normalização",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Preservar durações na normalização",
+      "positive_tests": [
+        "timing: R4 para R12 mantém posições e durações"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-076",
+      "section": "6.1",
+      "source_excerpt": "Preserve posições, durações, ataques e atributos relevantes",
+      "description": "Preservar ataques na normalização",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Preservar ataques na normalização",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-077",
+      "section": "6.1",
+      "source_excerpt": "Preserve posições, durações, ataques e atributos relevantes",
+      "description": "Preservar atributos relevantes na normalização",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Preservar atributos relevantes na normalização",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-078",
+      "section": "6.1",
+      "source_excerpt": "Se não existe BPM, não se inventa R",
+      "description": "Não criar R normalizado sem BPM",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Não criar R normalizado sem BPM",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-079",
+      "section": "6.1",
+      "source_excerpt": "normalização não altera o andamento",
+      "description": "Preservar andamento ao normalizar",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Preservar andamento ao normalizar",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-080",
+      "section": "6.1",
+      "source_excerpt": "nunca arredondar silenciosamente",
+      "description": "Não arredondar silenciosamente a resolução temporal",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Não arredondar silenciosamente a resolução temporal",
+      "positive_tests": [
+        "SEM-03"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-081",
+      "section": "6.2",
+      "source_excerpt": "K6c8 reúne modo maior",
+      "description": "K maiúsculo indica modo maior",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "K maiúsculo indica modo maior",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-082",
+      "section": "6.2",
+      "source_excerpt": "k6c8 indica modo menor",
+      "description": "k minúsculo indica modo menor",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "k minúsculo indica modo menor",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-083",
+      "section": "6.2",
+      "source_excerpt": "tônica usa o alfabeto cromático sensível à caixa",
+      "description": "Interpretar tônica segundo alfabeto cromático sensível à caixa",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "Interpretar tônica segundo alfabeto cromático sensível à caixa",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-084",
+      "section": "6.2",
+      "source_excerpt": "tonalidade é contexto harmônico, não proibição de cromatismos",
+      "description": "Não proibir tons cromáticos fora da tonalidade",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "Não proibir tons cromáticos fora da tonalidade",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-085",
+      "section": "6.2",
+      "source_excerpt": "K/k não é um evento nem altera alturas ou durações",
+      "description": "Não gerar evento nem alterar alturas por K/k",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "Não gerar evento nem alterar alturas por K/k",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-086",
+      "section": "6.2",
+      "source_excerpt": "K/k não é um evento nem altera alturas ou durações",
+      "description": "Não alterar duração por K/k",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "Não alterar duração por K/k",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-087",
+      "section": "6.2",
+      "source_excerpt": "figura simples de denominador f vale 1/f",
+      "description": "Calcular figura simples como fração 1/f de semibreve",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "Calcular figura simples como fração 1/f de semibreve",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-088",
+      "section": "6.2",
+      "source_excerpt": "com um ponto vale 3/(2f)",
+      "description": "Calcular figura pontuada como 3/(2f)",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "Calcular figura pontuada como 3/(2f)",
+      "positive_tests": [
+        "TMP-07"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-089",
+      "section": "6.2",
+      "source_excerpt": "prefixo não altera ",
+      "description": "Não alterar razão física pelo prefixo de figura",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "Não alterar razão física pelo prefixo de figura",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-090",
+      "section": "6.2",
+      "source_excerpt": "R sem prefixo continua válido",
+      "description": "Aceitar R sem figura de pulsação",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "Aceitar R sem figura de pulsação",
+      "positive_tests": [
+        "SEM-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-091",
+      "section": "6.2",
+      "source_excerpt": "não determina por si uma figura musical",
+      "description": "Não inferir figura de pulsação de R sem prefixo",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "Não inferir figura de pulsação de R sem prefixo",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-092",
+      "section": "6.2",
+      "source_excerpt": "h=(N/d)/v",
+      "description": "Calcular pulsações métricas por compasso segundo N, d e v",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "Calcular pulsações métricas por compasso segundo N, d e v",
+      "positive_tests": [
+        "TMP-07"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-093",
+      "section": "6.2",
+      "source_excerpt": "h×60/BPM segundos",
+      "description": "Calcular duração de compasso em segundos com figura explícita",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "Calcular duração de compasso em segundos com figura explícita",
+      "positive_tests": [
+        "TMP-07"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-094",
+      "section": "6.2",
+      "source_excerpt": "comprimento na grade multiplicativa é h×",
+      "description": "Calcular comprimento métrico na grade multiplicativa",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "Calcular comprimento métrico na grade multiplicativa",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-095",
+      "section": "6.2",
+      "source_excerpt": "Preservar a figura de pulsação e K/k ao normalizar",
+      "description": "Preservar figura de pulsação ao normalizar",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "Preservar figura de pulsação ao normalizar",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-096",
+      "section": "6.2",
+      "source_excerpt": "Preservar a figura de pulsação e K/k ao normalizar",
+      "description": "Preservar tonalidade e métrica K/k ao normalizar",
+      "preconditions": "Contexto de tonalidade, métrica ou figura.",
+      "expected": "Preservar tonalidade e métrica K/k ao normalizar",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-097",
+      "section": "6.3",
+      "source_excerpt": "admitem justaposição",
+      "description": "Aceitar declarações fixas compactas com complemento justaposto",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Aceitar declarações fixas compactas com complemento justaposto",
+      "positive_tests": [
+        "core: formas equivalentes e metadados"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-098",
+      "section": "6.3",
+      "source_excerpt": "Dois-pontos são introdutores auxiliares opcionais",
+      "description": "Aceitar dois-pontos opcionais nas declarações fixas",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Aceitar dois-pontos opcionais nas declarações fixas",
+      "positive_tests": [
+        "core: formas equivalentes e metadados"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-099",
+      "section": "6.3",
+      "source_excerpt": "ponto e vírgula é terminador explícito opcional",
+      "description": "Aceitar terminador opcional nas declarações fixas",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Aceitar terminador opcional nas declarações fixas",
+      "positive_tests": [
+        "core: formas equivalentes e metadados"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-100",
+      "section": "6.3",
+      "source_excerpt": "Espaços, tabulações e quebras de linha separam unidades lexicais",
+      "description": "Aceitar os três tipos de separador lexical",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Aceitar os três tipos de separador lexical",
+      "positive_tests": [
+        "LEX-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-101",
+      "section": "6.3",
+      "source_excerpt": "Listas I, X e S admitem duas formas",
+      "description": "Aceitar listas I/X/S fechadas por parênteses",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Aceitar listas I/X/S fechadas por parênteses",
+      "positive_tests": [
+        "core: formas equivalentes e metadados"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-102",
+      "section": "6.3",
+      "source_excerpt": "conteúdo aberto terminado explicitamente por ponto e vírgula ou quebra de linha",
+      "description": "Aceitar lista aberta terminada por ponto e vírgula",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Aceitar lista aberta terminada por ponto e vírgula",
+      "positive_tests": [
+        "core: formas equivalentes e metadados"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-103",
+      "section": "6.3",
+      "source_excerpt": "conteúdo aberto terminado explicitamente por ponto e vírgula ou quebra de linha",
+      "description": "Aceitar lista aberta terminada por quebra de linha",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Aceitar lista aberta terminada por quebra de linha",
+      "positive_tests": [
+        "core: formas equivalentes e metadados"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-104",
+      "section": "6.3",
+      "source_excerpt": "Dois-pontos após o identificador são opcionais",
+      "description": "Aceitar dois-pontos opcionais em listas",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Aceitar dois-pontos opcionais em listas",
+      "positive_tests": [
+        "core: formas equivalentes e metadados"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-105",
+      "section": "6.3",
+      "source_excerpt": "Vírgulas separam itens no nível da lista",
+      "description": "Separar itens de listas por vírgula externa",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Separar itens de listas por vírgula externa",
+      "positive_tests": [
+        "core: formas equivalentes e metadados"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-106",
+      "section": "6.3",
+      "source_excerpt": "agrupamentos internos mantêm sua função musical",
+      "description": "Preservar agrupamentos internos em listas S",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Preservar agrupamentos internos em listas S",
+      "positive_tests": [
+        "core: formas equivalentes e metadados"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-107",
+      "section": "6.3",
+      "source_excerpt": "quebras de linha dentro de agrupamentos balanceados",
+      "description": "Continuar lista aberta em quebra dentro de agrupamento",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Continuar lista aberta em quebra dentro de agrupamento",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-108",
+      "section": "6.3",
+      "source_excerpt": "imediatamente após vírgula são continuação",
+      "description": "Continuar lista aberta em quebra após vírgula",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Continuar lista aberta em quebra após vírgula",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-109",
+      "section": "6.3",
+      "source_excerpt": "distribuir livremente o texto em uma ou várias linhas",
+      "description": "Aceitar listas fechadas em múltiplas linhas",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Aceitar listas fechadas em múltiplas linhas",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-110",
+      "section": "6.3",
+      "source_excerpt": "Não é necessária linha em branco entre cabeçalho e corpo",
+      "description": "Não exigir linha em branco antes do corpo",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Não exigir linha em branco antes do corpo",
+      "positive_tests": [
+        "core: formas equivalentes e metadados"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-111",
+      "section": "6.3",
+      "source_excerpt": "Não se admite uma lista aberta sem limite inequívoco",
+      "description": "Rejeitar lista aberta sem terminador inequívoco",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Rejeitar lista aberta sem terminador inequívoco",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-112",
+      "section": "6.3",
+      "source_excerpt": "Dois-pontos não autorizam separar componentes arbitrários de um evento",
+      "description": "Rejeitar dois-pontos dentro de evento tonal",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Rejeitar dois-pontos dentro de evento tonal",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-113",
+      "section": "6.4",
+      "source_excerpt": "podem aparecer antes, depois ou entre expressões completas",
+      "description": "Aceitar declarações globais antes, depois e entre expressões externas",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Aceitar declarações globais antes, depois e entre expressões externas",
+      "positive_tests": [
+        "core: formas equivalentes e metadados"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-114",
+      "section": "6.4",
+      "source_excerpt": "Não se admitem declarações globais dentro de blocos musicais ou listas S",
+      "description": "Rejeitar declaração global dentro de bloco musical",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Rejeitar declaração global dentro de bloco musical",
+      "positive_tests": [],
+      "negative_tests": [
+        "core: erros explícitos"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-115",
+      "section": "6.4",
+      "source_excerpt": "Não se admitem declarações globais dentro de blocos musicais ou listas S",
+      "description": "Rejeitar declaração global dentro de item S",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Rejeitar declaração global dentro de item S",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-116",
+      "section": "6.4",
+      "source_excerpt": "nem entre um modificador e seu objeto",
+      "description": "Rejeitar declaração entre modificador e objeto",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Rejeitar declaração entre modificador e objeto",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-117",
+      "section": "6.4",
+      "source_excerpt": "mantém a ordem relativa das expressões musicais",
+      "description": "Preservar a ordem relativa das expressões externas",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Preservar a ordem relativa das expressões externas",
+      "positive_tests": [
+        "conformance: posições, domínios, lista e pontuação equivalentes"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-118",
+      "section": "6.4",
+      "source_excerpt": "Referências i, x e s podem anteceder as respectivas definições",
+      "description": "Aceitar i/x/s antes de suas definições",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Aceitar i/x/s antes de suas definições",
+      "positive_tests": [
+        "SEM-04",
+        "selectors: índices implícitos são resolvidos depois das declarações"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-119",
+      "section": "6.4",
+      "source_excerpt": "desde que não haja ciclos diretos ou indiretos",
+      "description": "Rejeitar ciclos diretos e indiretos de referências S",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Rejeitar ciclos diretos e indiretos de referências S",
+      "positive_tests": [],
+      "negative_tests": [
+        "SYN-03"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-120",
+      "section": "6.4",
+      "source_excerpt": "nem índices inexistentes",
+      "description": "Rejeitar índice S inexistente",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Rejeitar índice S inexistente",
+      "positive_tests": [],
+      "negative_tests": [
+        "core: erros explícitos"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-121",
+      "section": "6.4",
+      "source_excerpt": "ordem dos itens dentro de cada lista permanece significativa",
+      "description": "Preservar ordem dos itens indexados de listas",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Preservar ordem dos itens indexados de listas",
+      "positive_tests": [],
+      "negative_tests": [
+        "core: erros explícitos"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-122",
+      "section": "6.4",
+      "source_excerpt": "Declarações não possuem duração",
+      "description": "Não atribuir duração às declarações",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Não atribuir duração às declarações",
+      "positive_tests": [
+        "conformance: posições, domínios, lista e pontuação equivalentes"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-123",
+      "section": "6.4",
+      "source_excerpt": "Declarações não possuem duração e não interrompem a sequência musical",
+      "description": "Não interromper sequência musical por declarações",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Não interromper sequência musical por declarações",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-124",
+      "section": "6.4",
+      "source_excerpt": "declarações repetidas da mesma família só são aceitas quando semanticamente idênticas",
+      "description": "Aceitar declarações redundantes semanticamente idênticas",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Aceitar declarações redundantes semanticamente idênticas",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-125",
+      "section": "6.4",
+      "source_excerpt": "declarações repetidas da mesma família só são aceitas quando semanticamente idênticas",
+      "description": "Rejeitar declarações globais conflitantes",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Rejeitar declarações globais conflitantes",
+      "positive_tests": [],
+      "negative_tests": [
+        "SYN-03"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-126",
+      "section": "6.4",
+      "source_excerpt": "não concatenar listas nem redefinir índices implicitamente",
+      "description": "Não concatenar declarações repetidas de lista",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Não concatenar declarações repetidas de lista",
+      "positive_tests": [],
+      "negative_tests": [
+        "core: erros explícitos"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-127",
+      "section": "7",
+      "source_excerpt": "I/i define/invoca intenção",
+      "description": "Associar i a item da lista de intenção I",
+      "preconditions": "Listas e referências declaradas.",
+      "expected": "Associar i a item da lista de intenção I",
+      "positive_tests": [
+        "TEC-02"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-128",
+      "section": "7",
+      "source_excerpt": "X/x define/invoca expressão",
+      "description": "Associar x a item da lista de expressão X",
+      "preconditions": "Listas e referências declaradas.",
+      "expected": "Associar x a item da lista de expressão X",
+      "positive_tests": [
+        "selectors: índices implícitos são resolvidos depois das declarações"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-129",
+      "section": "7",
+      "source_excerpt": "S/s define/invoca expressões musicais reutilizáveis",
+      "description": "Resolver s como referência musical a item S",
+      "preconditions": "Listas e referências declaradas.",
+      "expected": "Resolver s como referência musical a item S",
+      "positive_tests": [
+        "SEM-04"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-130",
+      "section": "7",
+      "source_excerpt": "Índices iniciam em 1",
+      "description": "Indexar listas a partir de 1",
+      "preconditions": "Listas e referências declaradas.",
+      "expected": "Indexar listas a partir de 1",
+      "positive_tests": [
+        "TEC-01"
+      ],
+      "negative_tests": [
+        "selectors: índices inválidos, caixa e seletores sem objeto tonal"
+      ],
+      "boundary_tests": [
+        "selectors: índices inválidos, caixa e seletores sem objeto tonal"
+      ],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-131",
+      "section": "7",
+      "source_excerpt": "modificadores de estruturas musicais tonais, sem duração própria",
+      "description": "Não atribuir duração própria aos seletores I/X",
+      "preconditions": "Listas e referências declaradas.",
+      "expected": "Não atribuir duração própria aos seletores I/X",
+      "positive_tests": [
+        "TEC-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-132",
+      "section": "7",
+      "source_excerpt": "exigem objeto tonal de aplicação",
+      "description": "Rejeitar modificador I/X sem objeto tonal",
+      "preconditions": "Listas e referências declaradas.",
+      "expected": "Rejeitar modificador I/X sem objeto tonal",
+      "positive_tests": [],
+      "negative_tests": [
+        "selectors: índices inválidos, caixa e seletores sem objeto tonal"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-133",
+      "section": "7",
+      "source_excerpt": "ciclos diretos ou indiretos e índices inexistentes são rejeitados",
+      "description": "Rejeitar ciclos e referências S inexistentes",
+      "preconditions": "Listas e referências declaradas.",
+      "expected": "Rejeitar ciclos e referências S inexistentes",
+      "positive_tests": [],
+      "negative_tests": [
+        "SYN-03",
+        "core: erros explícitos"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-134",
+      "section": "7",
+      "source_excerpt": "Não há execução arbitrária de código",
+      "description": "Não executar código arbitrário presente na fonte",
+      "preconditions": "Listas e referências declaradas.",
+      "expected": "Não executar código arbitrário presente na fonte",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-135",
+      "section": "9",
+      "source_excerpt": "duração verificável e referências resolvíveis",
+      "description": "Oferecer resolução temporal verificável",
+      "preconditions": "Implementação ou resolução de composição.",
+      "expected": "Oferecer resolução temporal verificável",
+      "positive_tests": [
+        "SEM-03"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-136",
+      "section": "9",
+      "source_excerpt": "Implementadores devem declarar capacidades",
+      "description": "Declarar capacidades da implementação",
+      "preconditions": "Implementação ou resolução de composição.",
+      "expected": "Declarar capacidades da implementação",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-137",
+      "section": "9",
+      "source_excerpt": "não silenciar incompatibilidades",
+      "description": "Explicitar incompatibilidades de implementação",
+      "preconditions": "Implementação ou resolução de composição.",
+      "expected": "Explicitar incompatibilidades de implementação",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-138",
+      "section": "Seletores",
+      "source_excerpt": "I e X são listas independentes",
+      "description": "Manter listas I e X independentes",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Manter listas I e X independentes",
+      "positive_tests": [
+        "selectors: seletores compactos e separados preservam famílias independentes"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-139",
+      "section": "Seletores",
+      "source_excerpt": "não possuem duração e vinculam-se ao objeto tonal subsequente",
+      "description": "Vincular seletor ao objeto tonal subsequente",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Vincular seletor ao objeto tonal subsequente",
+      "positive_tests": [
+        "TEC-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-140",
+      "section": "Seletores",
+      "source_excerpt": "ix1",
+      "description": "Expandir ixN para iN e xN",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Expandir ixN para iN e xN",
+      "positive_tests": [
+        "TEC-01",
+        "selectors: seletores compactos e separados preservam famílias independentes"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-141",
+      "section": "Seletores",
+      "source_excerpt": "i1x2",
+      "description": "Aceitar seletores contíguos iNxM",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Aceitar seletores contíguos iNxM",
+      "positive_tests": [
+        "selectors: seletores compactos e separados preservam famílias independentes"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-142",
+      "section": "Seletores",
+      "source_excerpt": "x2i1",
+      "description": "Aceitar seletores contíguos xMiN",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Aceitar seletores contíguos xMiN",
+      "positive_tests": [
+        "selectors: seletores compactos e separados preservam famílias independentes"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-143",
+      "section": "Seletores",
+      "source_excerpt": "Cada índice positivo deve existir na lista correspondente",
+      "description": "Rejeitar índice positivo inexistente em I/X",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Rejeitar índice positivo inexistente em I/X",
+      "positive_tests": [],
+      "negative_tests": [
+        "selectors: índices inválidos, caixa e seletores sem objeto tonal"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-144",
+      "section": "Seletores",
+      "source_excerpt": "seletores contraditórios da mesma família no mesmo prefixo são rejeitados",
+      "description": "Rejeitar seletores contraditórios da mesma família",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Rejeitar seletores contraditórios da mesma família",
+      "positive_tests": [],
+      "negative_tests": [
+        "TEC-04"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-145",
+      "section": "Seletores",
+      "source_excerpt": "redundâncias semanticamente idênticas são admitidas",
+      "description": "Aceitar seletores redundantes equivalentes",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Aceitar seletores redundantes equivalentes",
+      "positive_tests": [
+        "selectors: redundâncias equivalentes são aceitas e contradições rejeitadas"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-146",
+      "section": "Seletores",
+      "source_excerpt": "somente quando a lista correspondente possui exatamente um item",
+      "description": "Resolver i/x implícito como 1 apenas em lista unitária",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Resolver i/x implícito como 1 apenas em lista unitária",
+      "positive_tests": [
+        "TEC-02"
+      ],
+      "negative_tests": [
+        "selectors: índices implícitos são resolvidos depois das declarações"
+      ],
+      "boundary_tests": [
+        "selectors: índices implícitos são resolvidos depois das declarações"
+      ],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-147",
+      "section": "Seletores",
+      "source_excerpt": "somente quando ambas possuem exatamente um item",
+      "description": "Resolver ix implícito apenas quando ambas as listas são unitárias",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Resolver ix implícito apenas quando ambas as listas são unitárias",
+      "positive_tests": [
+        "selectors: índices implícitos são resolvidos depois das declarações"
+      ],
+      "negative_tests": [
+        "selectors: índices implícitos são resolvidos depois das declarações"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-148",
+      "section": "Seletores",
+      "source_excerpt": "não como item de I/X",
+      "description": "Interpretar índice zero como ausência explícita",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Interpretar índice zero como ausência explícita",
+      "positive_tests": [
+        "TEC-03"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-149",
+      "section": "Seletores",
+      "source_excerpt": "interrompem somente a herança de sua própria família",
+      "description": "Suprimir intenção sem suprimir expressão",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Suprimir intenção sem suprimir expressão",
+      "positive_tests": [
+        "selectors: supressão individual e restauração do contexto superior"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-150",
+      "section": "Seletores",
+      "source_excerpt": "interrompem somente a herança de sua própria família",
+      "description": "Suprimir expressão sem suprimir intenção",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Suprimir expressão sem suprimir intenção",
+      "positive_tests": [
+        "selectors: supressão individual e restauração do contexto superior"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-151",
+      "section": "Seletores",
+      "source_excerpt": "inclusive se a lista correspondente estiver ausente",
+      "description": "Aceitar supressão zero sem lista correspondente",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Aceitar supressão zero sem lista correspondente",
+      "positive_tests": [
+        "selectors: supressão individual e restauração do contexto superior"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-152",
+      "section": "Seletores",
+      "source_excerpt": "Uma seleção positiva interna pode restabelecer o atributo",
+      "description": "Permitir seleção interna restabelecer atributo suprimido",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Permitir seleção interna restabelecer atributo suprimido",
+      "positive_tests": [
+        "selectors: supressão individual e restauração do contexto superior"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-153",
+      "section": "Seletores",
+      "source_excerpt": "ao sair do objeto, o contexto exterior é restaurado",
+      "description": "Restaurar contexto de cada família ao sair do objeto",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Restaurar contexto de cada família ao sair do objeto",
+      "positive_tests": [
+        "selectors: supressão individual e restauração do contexto superior"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-154",
+      "section": "Seletores",
+      "source_excerpt": "não altera altura, duração, domínio temporal ou outros atributos",
+      "description": "Não alterar altura por supressão I/X",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Não alterar altura por supressão I/X",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-155",
+      "section": "Seletores",
+      "source_excerpt": "não altera altura, duração, domínio temporal ou outros atributos",
+      "description": "Não alterar duração ou domínio por supressão I/X",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Não alterar duração ou domínio por supressão I/X",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-156",
+      "section": "Seletores",
+      "source_excerpt": "zero continua inválido como temporizador, índice S ou quantidade de repetição",
+      "description": "Rejeitar zero como temporizador, índice S e repetição",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Rejeitar zero como temporizador, índice S e repetição",
+      "positive_tests": [],
+      "negative_tests": [
+        "selectors: índices inválidos, caixa e seletores sem objeto tonal"
+      ],
+      "boundary_tests": [
+        "selectors: índices inválidos, caixa e seletores sem objeto tonal"
+      ],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-157",
+      "section": "Seletores",
+      "source_excerpt": "sem vazamento entre irmãos",
+      "description": "Evitar vazamento de seletores entre ramos irmãos",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Evitar vazamento de seletores entre ramos irmãos",
+      "positive_tests": [
+        "selectors: supressão individual e restauração do contexto superior"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-158",
+      "section": "Seletores",
+      "source_excerpt": "deve preservar supressões explícitas e a fonte autoral",
+      "description": "Preservar supressão explícita na normalização sintática",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Preservar supressão explícita na normalização sintática",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-159",
+      "section": "Seletores",
+      "source_excerpt": "deve preservar supressões explícitas e a fonte autoral",
+      "description": "Preservar fonte autoral na normalização sintática",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Preservar fonte autoral na normalização sintática",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-160",
+      "section": "6.1",
+      "source_excerpt": "inclua 60/B no conjunto de valores antes de determinar a MDUM",
+      "description": "Incluir pulsação ao determinar MDUM quando alinhamento métrico for exigido",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Incluir pulsação ao determinar MDUM quando alinhamento métrico for exigido",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-161",
+      "section": "6.1",
+      "source_excerpt": "P'_N=b×P_N",
+      "description": "Refinar frequência normalizada pelo denominador da razão com BPM para alinhar pulsação",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Refinar frequência normalizada pelo denominador da razão com BPM para alinhar pulsação",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-162",
+      "section": "6.1",
+      "source_excerpt": "A magnitude de R normalizado é P'_N/B",
+      "description": "Calcular razão normalizada pela frequência normalizada dividida por BPM",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Calcular razão normalizada pela frequência normalizada dividida por BPM",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-163",
+      "section": "6.1",
+      "source_excerpt": "o sinal é positivo",
+      "description": "Atribuir sinal positivo à razão normalizada",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Atribuir sinal positivo à razão normalizada",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-164",
+      "section": "6.1",
+      "source_excerpt": "Preserve posições, durações, ataques e atributos relevantes",
+      "description": "Preservar atributos na conversão de grade temporal",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Preservar atributos na conversão de grade temporal",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-165",
+      "section": "6.1",
+      "source_excerpt": "Uma grade mais fina também é válida",
+      "description": "Admitir grade temporal mais fina que a maior unidade comum",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Admitir grade temporal mais fina que a maior unidade comum",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-166",
+      "section": "6.1",
+      "source_excerpt": "a magnitude é dedutível, mas não o domínio global",
+      "description": "Deduzir magnitude da razão de BPM e UPM sem inferir sinal global",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Deduzir magnitude da razão de BPM e UPM sem inferir sinal global",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-167",
+      "section": "6.1",
+      "source_excerpt": "D(+r)=D(-1) quando r é inteiro",
+      "description": "Preservar equivalência temporal entre +r e -1 quando r é inteiro",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Preservar equivalência temporal entre +r e -1 quando r é inteiro",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-168",
+      "section": "6.1",
+      "source_excerpt": "se não inteiro, refinar a grade",
+      "description": "Refinar grade quando conversão de divisor não resulta em multiplicador inteiro",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Refinar grade quando conversão de divisor não resulta em multiplicador inteiro",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-169",
+      "section": "6.1",
+      "source_excerpt": "só é possível se r/m for inteiro positivo",
+      "description": "Restringir conversão inversa elementar a divisor inteiro positivo",
+      "preconditions": "Referências e domínios temporais aplicáveis.",
+      "expected": "Restringir conversão inversa elementar a divisor inteiro positivo",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-170",
+      "section": "6.3",
+      "source_excerpt": "Não confundir ponto de figura pontuada",
+      "description": "Distinguir ponto de figura de separador e decimal",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Distinguir ponto de figura de separador e decimal",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-171",
+      "section": "6.3",
+      "source_excerpt": "pontuação auxiliar não introduz operações algébricas",
+      "description": "Não atribuir operações algébricas à pontuação auxiliar",
+      "preconditions": "Declaração ou unidade lexical.",
+      "expected": "Não atribuir operações algébricas à pontuação auxiliar",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-172",
+      "section": "6.4",
+      "source_excerpt": "nem entre um modificador e seu objeto ou dentro de uma unidade lexical",
+      "description": "Rejeitar declaração global dentro de unidade lexical",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Rejeitar declaração global dentro de unidade lexical",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-173",
+      "section": "6.4",
+      "source_excerpt": "não concatenar listas nem redefinir índices implicitamente",
+      "description": "Não redefinir índices implicitamente em declarações repetidas",
+      "preconditions": "Documento com declarações globais.",
+      "expected": "Não redefinir índices implicitamente em declarações repetidas",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Criar casos objetivos positivos, negativos e de fronteira aplicáveis.",
+      "implementation_status": "Não demonstrada pelos testes inventariados.",
+      "homologation_status": "UNTESTED"
+    },
+    {
+      "id": "NR-174",
+      "section": "7",
+      "source_excerpt": "S pode representar acordes, sequências, paralelismo e repetições",
+      "description": "Permitir acordes, sequências, paralelos e repetições como itens S",
+      "preconditions": "Listas e referências declaradas.",
+      "expected": "Permitir acordes, sequências, paralelos e repetições como itens S",
+      "positive_tests": [
+        "conformance: acorde, paralelo, repetição, referências e seletores"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-175",
+      "section": "Seletores",
+      "source_excerpt": "ausência de seletor mantém o contexto herdado",
+      "description": "Herdar contexto por família quando não houver seletor local",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Herdar contexto por família quando não houver seletor local",
+      "positive_tests": [
+        "selectors: supressão individual e restauração do contexto superior"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-176",
+      "section": "Seletores",
+      "source_excerpt": "Modificadores, inclusive seletores zero, exigem objeto tonal",
+      "description": "Rejeitar modificadores em blocos sem tons",
+      "preconditions": "Objeto tonal com seletores I/X.",
+      "expected": "Rejeitar modificadores em blocos sem tons",
+      "positive_tests": [],
+      "negative_tests": [
+        "selectors: índices inválidos, caixa e seletores sem objeto tonal"
+      ],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-177",
+      "section": "Metadados",
+      "source_excerpt": "Não constituem dependências para a validade ou resolução algébrica",
+      "description": "Não exigir metadados instrumentais para validade da composição",
+      "preconditions": "Composição e contexto de apresentação/intercâmbio.",
+      "expected": "Não exigir metadados instrumentais para validade da composição",
+      "positive_tests": [
+        "LEX-01"
+      ],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.",
+      "implementation_status": "Exercitada nos casos citados; conformidade geral não estabelecida.",
+      "homologation_status": "PARTIAL"
+    },
+    {
+      "id": "NR-178",
+      "section": "Metadados",
+      "source_excerpt": "R_res(N,M) = R_res(N)",
+      "description": "Preservar resolução musical ao alterar metadados instrumentais",
+      "preconditions": "Composição e contexto de apresentação/intercâmbio.",
+      "expected": "Preservar resolução musical ao alterar metadados instrumentais",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Formato e interface de associação/intercâmbio de metadados não foram especificados ou disponibilizados.",
+      "implementation_status": "Sem mecanismo disponível para validação completa.",
+      "homologation_status": "BLOCKED"
+    },
+    {
+      "id": "NR-179",
+      "section": "Metadados",
+      "source_excerpt": "A clave não transpõe as alturas explícitas",
+      "description": "Não transpor altura por mudança de clave",
+      "preconditions": "Composição e contexto de apresentação/intercâmbio.",
+      "expected": "Não transpor altura por mudança de clave",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Formato e interface de associação/intercâmbio de metadados não foram especificados ou disponibilizados.",
+      "implementation_status": "Sem mecanismo disponível para validação completa.",
+      "homologation_status": "BLOCKED"
+    },
+    {
+      "id": "NR-180",
+      "section": "Metadados",
+      "source_excerpt": "afinação instrumental não redefine a referência acústica das alturas",
+      "description": "Não redefinir referência acústica por afinação instrumental",
+      "preconditions": "Composição e contexto de apresentação/intercâmbio.",
+      "expected": "Não redefinir referência acústica por afinação instrumental",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Formato e interface de associação/intercâmbio de metadados não foram especificados ou disponibilizados.",
+      "implementation_status": "Sem mecanismo disponível para validação completa.",
+      "homologation_status": "BLOCKED"
+    },
+    {
+      "id": "NR-181",
+      "section": "Metadados",
+      "source_excerpt": "Incompatibilidades instrumentais devem ser sinalizadas pelo adaptador",
+      "description": "Sinalizar incompatibilidade instrumental no adaptador",
+      "preconditions": "Composição e contexto de apresentação/intercâmbio.",
+      "expected": "Sinalizar incompatibilidade instrumental no adaptador",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Formato e interface de associação/intercâmbio de metadados não foram especificados ou disponibilizados.",
+      "implementation_status": "Sem mecanismo disponível para validação completa.",
+      "homologation_status": "BLOCKED"
+    },
+    {
+      "id": "NR-182",
+      "section": "Metadados",
+      "source_excerpt": "sem alterar silenciosamente a música",
+      "description": "Não alterar música silenciosamente por incompatibilidade instrumental",
+      "preconditions": "Composição e contexto de apresentação/intercâmbio.",
+      "expected": "Não alterar música silenciosamente por incompatibilidade instrumental",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Formato e interface de associação/intercâmbio de metadados não foram especificados ou disponibilizados.",
+      "implementation_status": "Sem mecanismo disponível para validação completa.",
+      "homologation_status": "BLOCKED"
+    },
+    {
+      "id": "NR-183",
+      "section": "Metadados",
+      "source_excerpt": "devem ser preservados quando possível no intercâmbio",
+      "description": "Preservar metadados possíveis no intercâmbio",
+      "preconditions": "Composição e contexto de apresentação/intercâmbio.",
+      "expected": "Preservar metadados possíveis no intercâmbio",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Formato e interface de associação/intercâmbio de metadados não foram especificados ou disponibilizados.",
+      "implementation_status": "Sem mecanismo disponível para validação completa.",
+      "homologation_status": "BLOCKED"
+    },
+    {
+      "id": "NR-184",
+      "section": "Metadados",
+      "source_excerpt": "perdas ou incompatibilidades devem ser explicitadas",
+      "description": "Explicitar perdas de metadados no intercâmbio",
+      "preconditions": "Composição e contexto de apresentação/intercâmbio.",
+      "expected": "Explicitar perdas de metadados no intercâmbio",
+      "positive_tests": [],
+      "negative_tests": [],
+      "boundary_tests": [],
+      "validation_gaps": "Formato e interface de associação/intercâmbio de metadados não foram especificados ou disponibilizados.",
+      "implementation_status": "Sem mecanismo disponível para validação completa.",
+      "homologation_status": "BLOCKED"
+    }
+  ],
+  "non_normative": [
+    "Distinção enarmônica para edição de partituras: aberta (§1).",
+    "Multiplicidade de vozes, duplicações e atributos individuais de acorde: abertas (§2).",
+    "Catálogo de efeitos e M/m: não aprovado; r/v são exemplos experimentais (§8).",
+    "Afinação, mudanças locais de andamento e fechamento de compassos: regras em aberto (§6 e §6.4).",
+    "Gramática de texto livre e escapes: aberta (§6.3).",
+    "Associação e intercâmbio de metadados: formato em estudo; o princípio de independência permanece normativo.",
+    "Timbre e síntese idêntica em motores: não são exigidos (§9).",
+    "Exemplos ilustram regras mas não criam requisitos adicionais; forma canônica parentetizada é candidata, não obrigação (§6.3)."
+  ],
+  "caveats": [
+    "O formato de metadados permanece em estudo; bloqueio de teste não é falha de implementação.",
+    "A ausência de sintaxe normativa não torna automaticamente inválida toda sintaxe proposta.",
+    "A completude do inventário depende de revisão humana independente; a especificação contém regras conceituais e obrigações condicionais."
+  ]
+}

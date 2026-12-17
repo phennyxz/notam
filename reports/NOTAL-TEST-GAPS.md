@@ -1,0 +1,209 @@
+# Lacunas de testes dos requisitos
+
+A lista é derivada do inventário. PARTIAL requer ampliação; UNTESTED não tem caso identificado; BLOCKED requer uma interface, formato ou critério verificável. “Fronteira” só é aplicável onde existir limite normativo definido. Não se interpreta ausência de teste como falha.
+
+## PARTIAL
+
+- **NR-001** (§1): Distinguir letras maiúsculas e minúsculas na análise. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-002** (§1): Reconhecer os doze símbolos tonais na ordem cromática. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-003** (§1): Resolver p como evento de silêncio sem altura. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-004** (§1): Interpretar o temporizador na frente do evento. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-005** (§1): Permitir um ou mais grupos de tons por evento. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-006** (§1): Associar ao grupo a oitava escrita após ele. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-007** (§1): Não aceitar @ como operador do núcleo sequencial. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-008** (§1): Calcular posição relativa a partir da composição. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-009** (§1): Exigir magnitude escrita inteira e não nula. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-010** (§1): Produzir duração positiva para eventos resolvidos. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-011** (§2): Resolver tons justapostos como acorde simultâneo. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-012** (§2): Encerrar grupo tonal quando sua oitava ocorre. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-013** (§2): Aplicar a todos os grupos do acorde a duração frontal. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-015** (§3): Separar eventos por espaço. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-016** (§3): Resolver parênteses como sequência. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-017** (§3): Resolver colchetes como paralelo. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-018** (§3): Permitir eventos e blocos como filhos. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-019** (§3): Aceitar acorde elementar sem colchetes. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-020** (§3): Iniciar ramos paralelos na mesma posição. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-021** (§3): Resolver duração paralela pelo máximo. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-022** (§4): Herdar magnitude do temporizador de bloco. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-023** (§4): Herdar oitava declarada no fim do bloco. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-024** (§4): Dar precedência ao valor explícito no descendente. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-025** (§4): Dar precedência à herança do ancestral mais próximo. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-026** (§4): Não atribuir altura a pausas sob herança de oitava. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-028** (§5): Repetir em sequência a expressão precedente N vezes. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-029** (§5): Exigir quantidade de repetição inteira positiva. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-030** (§5): Distinguir ataques repetidos de um evento sustentado. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-031** (§5): Não atribuir operação de repetição normativa a asterisco. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-032** (§6): A duração do evento corresponde à duração frontal resolvida. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-033** (§6): A duração da pausa corresponde à duração frontal resolvida. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-034** (§6): Somar durações sequenciais. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-035** (§6): Usar o máximo para duração do paralelo. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-036** (§6): Multiplicar a duração da expressão por N na repetição. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-037** (§6): Converter usando a referência do domínio efetivo. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-040** (§6.1): Calcular unidade multiplicativa como 60/UPM. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-041** (§6.1): Calcular pulsação divisiva como 60/BPM. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-042** (§6.1): Rejeitar razão R nula. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-043** (§6.1): Derivar UPM de BPM e magnitude de R. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-045** (§6.1): Selecionar domínio global pelo sinal de R. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-050** (§6.1): Não escolher domínio global quando BPM e UPM coexistem sem R. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-055** (§6.1): Calcular duração positiva multiplicando unidade UPM pela magnitude. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-056** (§6.1): Calcular duração negativa dividindo pulsação BPM pela magnitude. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-057** (§6.1): Tratar sinais locais como seletores absolutos. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-058** (§6.1): Aplicar o domínio explícito mais próximo. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-059** (§6.1): Restaurar domínio ao sair de bloco. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-062** (§6.1): Herdar magnitude de temporizador de bloco sinalizado. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-063** (§6.1): Resolver herança de magnitude independentemente do domínio. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-064** (§6.1): Permitir temporizador local substituir magnitude herdada. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-065** (§6.1): Herdar domínio vigente quando não há sinal local. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-066** (§6.1): Distribuir magnitude herdada antes da conversão física. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-068** (§6.1): Resolver temporizadores de S sem sinal no domínio da chamada. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-069** (§6.1): Preservar os sinais internos explícitos de S. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-070** (§6.1): Produzir posições racionais não negativas. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-071** (§6.1): Calcular MDUM exata pelo MDC e MMC temporais. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-072** (§6.1): Calcular frequência normalizada a partir da MDUM. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-074** (§6.1): Preservar posições na normalização. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-075** (§6.1): Preservar durações na normalização. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-080** (§6.1): Não arredondar silenciosamente a resolução temporal. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-088** (§6.2): Calcular figura pontuada como 3/(2f). Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-090** (§6.2): Aceitar R sem figura de pulsação. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-092** (§6.2): Calcular pulsações métricas por compasso segundo N, d e v. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-093** (§6.2): Calcular duração de compasso em segundos com figura explícita. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-097** (§6.3): Aceitar declarações fixas compactas com complemento justaposto. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-098** (§6.3): Aceitar dois-pontos opcionais nas declarações fixas. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-099** (§6.3): Aceitar terminador opcional nas declarações fixas. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-100** (§6.3): Aceitar os três tipos de separador lexical. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-101** (§6.3): Aceitar listas I/X/S fechadas por parênteses. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-102** (§6.3): Aceitar lista aberta terminada por ponto e vírgula. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-103** (§6.3): Aceitar lista aberta terminada por quebra de linha. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-104** (§6.3): Aceitar dois-pontos opcionais em listas. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-105** (§6.3): Separar itens de listas por vírgula externa. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-106** (§6.3): Preservar agrupamentos internos em listas S. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-110** (§6.3): Não exigir linha em branco antes do corpo. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-113** (§6.4): Aceitar declarações globais antes, depois e entre expressões externas. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-114** (§6.4): Rejeitar declaração global dentro de bloco musical. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-117** (§6.4): Preservar a ordem relativa das expressões externas. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-118** (§6.4): Aceitar i/x/s antes de suas definições. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-119** (§6.4): Rejeitar ciclos diretos e indiretos de referências S. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-120** (§6.4): Rejeitar índice S inexistente. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-121** (§6.4): Preservar ordem dos itens indexados de listas. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-122** (§6.4): Não atribuir duração às declarações. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-125** (§6.4): Rejeitar declarações globais conflitantes. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-126** (§6.4): Não concatenar declarações repetidas de lista. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-127** (§7): Associar i a item da lista de intenção I. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-128** (§7): Associar x a item da lista de expressão X. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-129** (§7): Resolver s como referência musical a item S. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-130** (§7): Indexar listas a partir de 1. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-131** (§7): Não atribuir duração própria aos seletores I/X. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-132** (§7): Rejeitar modificador I/X sem objeto tonal. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-133** (§7): Rejeitar ciclos e referências S inexistentes. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-135** (§9): Oferecer resolução temporal verificável. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-138** (§Seletores): Manter listas I e X independentes. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-139** (§Seletores): Vincular seletor ao objeto tonal subsequente. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-140** (§Seletores): Expandir ixN para iN e xN. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-141** (§Seletores): Aceitar seletores contíguos iNxM. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-142** (§Seletores): Aceitar seletores contíguos xMiN. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-143** (§Seletores): Rejeitar índice positivo inexistente em I/X. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-144** (§Seletores): Rejeitar seletores contraditórios da mesma família. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-145** (§Seletores): Aceitar seletores redundantes equivalentes. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-146** (§Seletores): Resolver i/x implícito como 1 apenas em lista unitária. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-147** (§Seletores): Resolver ix implícito apenas quando ambas as listas são unitárias. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-148** (§Seletores): Interpretar índice zero como ausência explícita. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-149** (§Seletores): Suprimir intenção sem suprimir expressão. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-150** (§Seletores): Suprimir expressão sem suprimir intenção. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-151** (§Seletores): Aceitar supressão zero sem lista correspondente. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-152** (§Seletores): Permitir seleção interna restabelecer atributo suprimido. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-153** (§Seletores): Restaurar contexto de cada família ao sair do objeto. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-156** (§Seletores): Rejeitar zero como temporizador, índice S e repetição. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-157** (§Seletores): Evitar vazamento de seletores entre ramos irmãos. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-174** (§7): Permitir acordes, sequências, paralelos e repetições como itens S. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-175** (§Seletores): Herdar contexto por família quando não houver seletor local. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-176** (§Seletores): Rejeitar modificadores em blocos sem tons. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+- **NR-177** (§Metadados): Não exigir metadados instrumentais para validade da composição. Cobrir variantes, limites e combinações; o teste associado demonstra apenas os casos citados.
+
+## UNTESTED
+
+- **NR-014** (§2): Preservar o conjunto de alturas quando reordenados os tons. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-027** (§4): Rejeitar evento tonal sem atributos suficientes. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-038** (§6.1): Tratar BPM como grandeza racional exata positiva. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-039** (§6.1): Tratar UPM como grandeza racional exata positiva. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-044** (§6.1): Derivar BPM de UPM e magnitude de R. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-046** (§6.1): Permitir magnitude racional positiva de R. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-047** (§6.1): Selecionar domínio negativo quando há somente BPM. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-048** (§6.1): Selecionar domínio positivo quando há somente UPM. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-049** (§6.1): Não inferir frequência ausente a partir apenas de BPM ou UPM. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-051** (§6.1): Rejeitar resolução física quando apenas R está disponível. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-052** (§6.1): Rejeitar BPM, UPM e R inconsistentes. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-053** (§6.1): Rejeitar evento cujo domínio não possui frequência. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-054** (§6.1): Não alterar referência autoral por normalização posterior. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-060** (§6.1): Restringir sinal de evento ao evento. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-061** (§6.1): Aplicar domínio sinalizado ao bloco. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-067** (§6.1): Não modificar oitava, índice ou repetição pelo sinal de domínio. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-073** (§6.1): Excluir zeros do MDC da normalização. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-076** (§6.1): Preservar ataques na normalização. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-077** (§6.1): Preservar atributos relevantes na normalização. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-078** (§6.1): Não criar R normalizado sem BPM. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-079** (§6.1): Preservar andamento ao normalizar. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-081** (§6.2): K maiúsculo indica modo maior. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-082** (§6.2): k minúsculo indica modo menor. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-083** (§6.2): Interpretar tônica segundo alfabeto cromático sensível à caixa. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-084** (§6.2): Não proibir tons cromáticos fora da tonalidade. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-085** (§6.2): Não gerar evento nem alterar alturas por K/k. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-086** (§6.2): Não alterar duração por K/k. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-087** (§6.2): Calcular figura simples como fração 1/f de semibreve. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-089** (§6.2): Não alterar razão física pelo prefixo de figura. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-091** (§6.2): Não inferir figura de pulsação de R sem prefixo. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-094** (§6.2): Calcular comprimento métrico na grade multiplicativa. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-095** (§6.2): Preservar figura de pulsação ao normalizar. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-096** (§6.2): Preservar tonalidade e métrica K/k ao normalizar. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-107** (§6.3): Continuar lista aberta em quebra dentro de agrupamento. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-108** (§6.3): Continuar lista aberta em quebra após vírgula. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-109** (§6.3): Aceitar listas fechadas em múltiplas linhas. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-111** (§6.3): Rejeitar lista aberta sem terminador inequívoco. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-112** (§6.3): Rejeitar dois-pontos dentro de evento tonal. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-115** (§6.4): Rejeitar declaração global dentro de item S. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-116** (§6.4): Rejeitar declaração entre modificador e objeto. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-123** (§6.4): Não interromper sequência musical por declarações. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-124** (§6.4): Aceitar declarações redundantes semanticamente idênticas. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-134** (§7): Não executar código arbitrário presente na fonte. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-136** (§9): Declarar capacidades da implementação. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-137** (§9): Explicitar incompatibilidades de implementação. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-154** (§Seletores): Não alterar altura por supressão I/X. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-155** (§Seletores): Não alterar duração ou domínio por supressão I/X. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-158** (§Seletores): Preservar supressão explícita na normalização sintática. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-159** (§Seletores): Preservar fonte autoral na normalização sintática. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-160** (§6.1): Incluir pulsação ao determinar MDUM quando alinhamento métrico for exigido. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-161** (§6.1): Refinar frequência normalizada pelo denominador da razão com BPM para alinhar pulsação. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-162** (§6.1): Calcular razão normalizada pela frequência normalizada dividida por BPM. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-163** (§6.1): Atribuir sinal positivo à razão normalizada. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-164** (§6.1): Preservar atributos na conversão de grade temporal. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-165** (§6.1): Admitir grade temporal mais fina que a maior unidade comum. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-166** (§6.1): Deduzir magnitude da razão de BPM e UPM sem inferir sinal global. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-167** (§6.1): Preservar equivalência temporal entre +r e -1 quando r é inteiro. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-168** (§6.1): Refinar grade quando conversão de divisor não resulta em multiplicador inteiro. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-169** (§6.1): Restringir conversão inversa elementar a divisor inteiro positivo. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-170** (§6.3): Distinguir ponto de figura de separador e decimal. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-171** (§6.3): Não atribuir operações algébricas à pontuação auxiliar. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-172** (§6.4): Rejeitar declaração global dentro de unidade lexical. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+- **NR-173** (§6.4): Não redefinir índices implicitamente em declarações repetidas. Criar casos objetivos positivos, negativos e de fronteira aplicáveis.
+
+## BLOCKED
+
+- **NR-178** (§Metadados): Preservar resolução musical ao alterar metadados instrumentais. Formato e interface de associação/intercâmbio de metadados não foram especificados ou disponibilizados.
+- **NR-179** (§Metadados): Não transpor altura por mudança de clave. Formato e interface de associação/intercâmbio de metadados não foram especificados ou disponibilizados.
+- **NR-180** (§Metadados): Não redefinir referência acústica por afinação instrumental. Formato e interface de associação/intercâmbio de metadados não foram especificados ou disponibilizados.
+- **NR-181** (§Metadados): Sinalizar incompatibilidade instrumental no adaptador. Formato e interface de associação/intercâmbio de metadados não foram especificados ou disponibilizados.
+- **NR-182** (§Metadados): Não alterar música silenciosamente por incompatibilidade instrumental. Formato e interface de associação/intercâmbio de metadados não foram especificados ou disponibilizados.
+- **NR-183** (§Metadados): Preservar metadados possíveis no intercâmbio. Formato e interface de associação/intercâmbio de metadados não foram especificados ou disponibilizados.
+- **NR-184** (§Metadados): Explicitar perdas de metadados no intercâmbio. Formato e interface de associação/intercâmbio de metadados não foram especificados ou disponibilizados.
+
+## FAILED
+
+Nenhum registro.
+
+
+## Prioridades transversais
+
+- Inventariar casos positivos, negativos e fronteiras para os itens UNTESTED e ampliar cada PARTIAL sem presumir limites não definidos.
+- Testar mudanças de domínio, herança e referências com combinações e profundidades variadas; comparar eventos e atributos, não apenas totais.
+- Definir uma interface de metadados e capacidade de intercâmbio antes de exercitar os itens bloqueados, sem introduzir sintaxe na especificação por teste.
+- Avaliar critérios objetivos de notificação de perdas e compatibilidade, sem supor uma interface normativa inexistente.
+- Revisar independentemente a decomposição e as referências antes de tratar a contagem como exaustiva.
