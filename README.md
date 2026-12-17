@@ -2,7 +2,7 @@
 
 **Notação Ordenada de Tons por Álgebra Musical** — pronúncia oficial: *notami*.
 
-Sistema de cifragem algébrica musical: linguagem declarativa e formal para representar música, independente de instrumento, sintetizador ou editor. O termo Musical qualifica tanto a álgebra quanto a finalidade da notação.
+Linguagem declarativa, formal e algébrica para representar música, independente de instrumento, sintetizador ou editor. O termo Musical qualifica tanto a álgebra quanto a finalidade da notação.
 
 A NOTAM existe em favor da música e por seus próprios fundamentos. Sua finalidade é estabelecer uma ligação lógica entre a música e a programação musical, por meio de uma representação simbólica, composicional e matematicamente verificável. Sua definição não depende de qualquer plataforma, produto ou implementação.
 
@@ -27,7 +27,7 @@ BPM estabelece pulsações por minuto; UPM estabelece unidades de referência po
 
 ## Cabeçalho compacto
 
-`BPM48 4.R3 K6c8` indica 48 pulsações por minuto, semínima pontuada, razão multiplicativa 3, Dó maior e compasso 6/8. Os complementos de formato conhecido são justapostos ao identificador, sem dois-pontos ou ponto e vírgula. O ponto em 4. indica figura pontuada. A cifra pode omitir contexto harmônico e métrico quando desnecessário.
+`BPM48 4.R3 K6c8` indica 48 pulsações por minuto, semínima pontuada, razão multiplicativa 3, Dó maior e compasso 6/8. Os complementos de formato conhecido são justapostos ao identificador, sem dois-pontos ou ponto e vírgula. O ponto em 4. indica figura pontuada. A expressão musical pode omitir contexto harmônico e métrico quando desnecessário.
 
 ## Documentação
 
