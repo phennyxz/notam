@@ -65,3 +65,19 @@ test('corpus alpha combina T, I/X, técnicas e transição com resultados indepe
  assert.ok(r.events.every(e=>e.intention==='suave'&&e.expression==='sereno'));
  assert.equal(serializeNotam(r),source);
 });
+
+test('aplicações individuais, paralelas e simultâneas preservam estrutura e notas',()=>{
+ const seq=parse('ts(4(e g a)4)');assert.deepEqual(seq.events.map(e=>e.pitches[0]),[64,67,69]);assert.ok(seq.events.every(e=>e.techniques?.[0].name==='staccato'));
+ const par=parse('tv[4e4 4g4]');assert.deepEqual(par.events.map(e=>e.at),['0','0']);assert.equal(par.total,'1/2');
+ const left=parse('tsv(4e4)'),right=parse('tvs(4e4)');assert.deepEqual(left.events[0].techniques?.map(t=>t.name).sort(),right.events[0].techniques?.map(t=>t.name).sort());assert.notDeepEqual(left.ast.body,right.ast.body);
+});
+
+test('referência S contém transição; casos não formalizados não inventam pareamentos',()=>{
+ const r=parse('S(tS{4(e g a)4}) s1');assert.deepEqual(r.transitions[0].states.map(s=>s.pitch),[64,67,69]);assert.equal(r.transitions[0].source,'{4(e g a)4}');
+ for(const text of ['tS{4ceg4 4d4}','tS{4c4 4p 4d4}','tS{[4c4 4e4] 4d4}'])assert.throws(()=>parse(text),/ainda não possui regra/);
+});
+
+test('transição preserva alturas iguais e alteração de direção',()=>{
+ const r=parse('tS{4(e g e a)4}');assert.deepEqual(r.transitions[0].relations.map(x=>x.direction),['ascending','descending','ascending']);
+ const equal=parse('tS{4c4 4c4}');assert.equal(equal.transitions[0].relations[0].direction,'equal');assert.equal(equal.events.length,2);
+});

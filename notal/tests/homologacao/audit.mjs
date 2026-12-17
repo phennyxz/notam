@@ -34,16 +34,16 @@ let seed=0x12345678;const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>
 check('ROB-04','robustness','§6 propriedade de sequência reproduzível semente 0x12345678',()=>{for(let k=0;k<100;k++){const n=1+rand()%15;const notes=Array.from({length:n},()=>`1${'cdefgab'[rand()%7]}4`);const r=parse('BPM120 R4 '+notes.join(' '));eq(r.events.length,n);assert.ok(Math.abs(r.totalSeconds-n/8)<1e-12)}});
 for(const n of [100,1000,10000,100000]){const id='PERF-'+n;const start=performance.now();const child=spawnSync(process.execPath,['--input-type=module','-e',`import {parseNotam} from './src/notam/core.js'; try {const r=parseNotam('BPM120 R4 '+ '1c4 '.repeat(${n})); console.log(JSON.stringify({events:r.events.length,total:r.total}));}catch(e){console.log(JSON.stringify({error:e.message})); process.exitCode=2}`],{cwd:process.cwd(),timeout:10000,encoding:'utf8',maxBuffer:1024*1024});let data={};try{data=JSON.parse(child.stdout)}catch{}const elapsedMs=Math.round(performance.now()-start);results.push({id,area:'performance',requirement:'Limites experimentais e medição isolada',status:child.status===0&&data.events===n?'PASS':child.error?.code==='ETIMEDOUT'?'FAIL':'BLOCKED',detail:JSON.stringify({elapsedMs,exit:child.status,timeout:child.error?.code,...data})})}
 for(const [id,area,req,status,detail] of [
- ['TEC-05','techniques','t1, ts, tt, tS, tv, tsv e T:', 'UNSPECIFIED','Nenhum catálogo normativo de técnicas ou sintaxe t/T foi aprovado (§8).'],
+ ['TEC-05','techniques','Perfil inicial t/T e transições', 'BLOCKED','Núcleo parcial implementado; edição gráfica e casos de transição ainda não homologados.'],
  ['SEM-05','semantic','Enarmonia, frequência, transposição e afinação','UNSPECIFIED','Distinção enarmônica e afinação estão em aberto; transposição não possui produção normativa.'],
  ['SEM-06','semantic','Ligadura, dinâmica, articulação e quiálteras','UNSPECIFIED','Sintaxe e semântica específicas não foram formalizadas.'],
  ['TMP-09','temporal','Anacruse, fechamento e mudanças locais de compasso e andamento','UNSPECIFIED','Validação de anacruse e mudanças locais estão em estudo; conflitos globais são erros.'],
- ['INT-01','interoperability','NOTAM → AST → NOTAM','BLOCKED','AST e serializador reverso não são interfaces públicas disponíveis.'],
- ['INT-02','interoperability','NOTAM → representação musical → NOTAM','BLOCKED','Projeção é unidirecional e perde descritores; README do NOTAL.'],
+ ['INT-01','interoperability','NOTAM → AST → NOTAM','BLOCKED','API expõe árvore e serializa somente a fonte original; edição arbitrária da AST não é serializada.'],
+ ['INT-02','interoperability','NOTAM → representação musical → NOTAM','BLOCKED','Projeção da grade é unidirecional e rejeita técnicas/transições que não consegue preservar.'],
  ['INT-03','interoperability','Associação e transporte de metadados instrumentais','BLOCKED','Formato de associação e intercâmbio não especificado; não há interface para comparar instrumentos.'],
  ['INT-04','interoperability','Caixa, Capela, Batuta e Atril','BLOCKED','Integrações e contratos de intercâmbio não estão disponíveis neste repositório.'],
- ['BROW-01','browser','Navegador, controles, responsividade e áudio','SKIPPED','Não executado nesta rodada; não há infraestrutura de automação de navegador no projeto.'],
- ['COV-01','coverage','Cobertura de código','SKIPPED','Instrumentação de cobertura não configurada; não confundir com rastreabilidade normativa.'],
+ ['BROW-01','browser','Navegador, controles, responsividade e áudio','SKIPPED','A auditoria de núcleo não inicia navegador; execute test:browser e test:techniques:browser separadamente.'],
+ ['COV-01','coverage','Cobertura de código','SKIPPED','A auditoria de núcleo não mede cobertura; execute test:coverage separadamente.'],
  ['CORP-01','interoperability','Corpus completo de 15 composições','BLOCKED','Mudanças locais, técnicas e metadados instrumentais não têm sintaxe normativa; demais peças ainda não foram produzidas.']])unavailable(id,area,req,status,detail);
 const selected=process.argv[2];const subset=selected?results.filter(x=>x.area===selected):results;
 const counts=Object.fromEntries(['PASS','FAIL','BLOCKED','AMBIGUOUS','UNSPECIFIED','SKIPPED'].map(s=>[s,subset.filter(r=>r.status===s).length]));
