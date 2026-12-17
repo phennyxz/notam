@@ -4,12 +4,12 @@
 Identidade e pronúncia; duração frontal; alfabeto cromático cCdDefFgGaAb; pausa p; acorde por justaposição; múltiplos grupos de oitava; manutenção da blocagem; predefinições I/i, X/x, referências temporais e S/s. Dualidade temporal: temporizador inteiro não nulo, domínio multiplicativo referido a UPM e divisivo referido a BPM, R sinalizado explícito ou domínio implícito por frequência única, normalização inteira. A evolução da NOTAM deve ser orientada por seus fundamentos e pelas necessidades da música e da programação musical.
 
 ## Convenções de trabalho
-Parênteses sequenciais e colchetes simultâneos; herança de atributos; ^ como repetição; índices a partir de 1; temporizadores escritos inteiros; referências S acíclicas, anteriores ou antecipadas. Estas convenções estão documentadas para revisão, não congeladas como padrão estável.
+Parênteses sequenciais e colchetes simultâneos; herança de atributos; ^ como repetição; itens indexados a partir de 1, zero reservado à supressão de i/x; temporizadores escritos inteiros; referências S acíclicas, anteriores ou antecipadas. Estas convenções estão documentadas para revisão, não congeladas como padrão estável.
 
 ## Pendências prioritárias
 1. Fechamento de compassos/ciclos: agrupamento métrico implícito, acentuação, anacruse e validação; K/k e figura da pulsação já declarados.
 2. Continuidade: ligaduras, legato, glissando, ataque e sustentação.
-3. Escopo e precedência restantes: vinculação e persistência de i/x, repetição; política para ramos paralelos desiguais.
+3. Escopo e precedência restantes: persistência além do objeto tonal, repetição; política para ramos paralelos desiguais.
 4. Efeitos: catálogo fixo versus predefinições, proposta M/m, parâmetros e unidades; não reservar r/v antes de decisão.
 5. Dinâmica, intensidade, valores absolutos e referenciais, afinação e andamento variável.
 6. Letras, fonética, alinhamento silábico, uníssono e coral; ruído e percussão.
@@ -38,3 +38,7 @@ Escrita linear ou expandida, introdutor opcional ':' e terminador ';' são admit
 Consolidada a liberdade posicional de declarações globais no nível externo e de referências antecipadas válidas e acíclicas. A resolução exige coleta global e validação de dependências antes de calcular a composição. A ordem interna das listas, dos eventos sequenciais e o escopo de modificadores permanecem significativos. Redundâncias não podem introduzir conflitos nem redefinições implícitas. Mudanças locais permanecem em estudo.
 
 NOTAL é o nome do ambiente experimental de teste e validação da NOTAM. A implementação experimental inicial está em notal/, separada da especificação. Ainda não é interpretador de conformidade. A linguagem e sua especificação não dependem do NOTAL; o ambiente deve servir à validação da especificação, não determinar suas regras.
+
+## Seletores compactos e supressão
+
+Consolidadas as formas ixN, iNxM, xMiN, índices implícitos somente para listas unitárias e os seletores i0/x0/ix0 como negativa de aplicação, com interrupção explícita de herança e restauração lexical. As listas continuam independentes e indexadas a partir de 1. A ausência não representa inversão de significado. ! e índices negativos não são adotados. A implementação no NOTAL ainda requer atualização e testes.
