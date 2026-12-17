@@ -21,8 +21,7 @@ export function project(r:ResolvedScore):Score{
    let t=tracks.get(e.path);if(!t){t={name:'Voz '+e.path,program:0,drums:false,volume:80,notes:[],intentions:[],expressions:[]};tracks.set(e.path,t)}
    for(const pitch of e.pitches){if(pitch<0||pitch>127)throw Error('Altura fora do intervalo MIDI.');if(t.notes.some(v=>v.pitch===pitch&&v.step<step+length&&step<v.step+v.length))throw Error('Sobreposição de mesma altura na grade visual.');t.notes.push({pitch,step,length,velocity:90})}
    if(e.intention)t.intentions!.push({text:e.intention,step,offset:0,duration:length,intensity:0,profile:Object.hasOwn(intentProfiles,e.intention)?e.intention:'neutro'});
-   // Only known expression names are representable in the legacy editor. Free descriptors stay in NOTAM.
-   if(e.expression&&['normal','legato','staccato','accent','crescendo','decrescendo','vibrato','tremolo','slide'].includes(e.expression))t.expressions!.push({kind:e.expression,step,offset:0,duration:length,intensity:0});
+   if(e.expression!==null)t.expressions!.push({text:e.expression,step,offset:0,duration:length,intensity:0});
  }
  if(tracks.size>8)throw Error('Mais de oito ramos na grade visual.');
  return parseScore({version:1,bpm,timing,steps,tracks:tracks.size?[...tracks.values()]:[{name:'Pausas',program:0,drums:false,volume:80,notes:[]}]});

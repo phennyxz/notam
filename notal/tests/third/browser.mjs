@@ -21,4 +21,13 @@ const playback=await evaluate(`document.querySelector('.notam-dialog output').te
 await evaluate(`document.querySelector('[data-stop]').click()`);
 assert.match(await evaluate(`document.querySelector('.notam-dialog output').textContent`),/interrompida/);
 assert.deepEqual(errors,[]);
-console.log(JSON.stringify({initialization:'PASS',edit:'PASS',validation:'PASS',rows:'PASS',error:'PASS',playbackStatus:playback,stop:'PASS',runtimeExceptions:errors,acousticTiming:'NOT_MEASURED'}));ws.close();
+await evaluate(`(()=>{window.confirm=()=>true;let t=document.querySelector('.notam-dialog textarea');t.value='BPM120 4R4 I(suave) X(sereno) ix1 4c4';t.dispatchEvent(new Event('input'));document.querySelector('[data-import]').click()})()`);
+await evaluate(`document.querySelector('#timeline .trackname').click()`);
+assert.equal(await evaluate(`document.querySelector('.expression-block .lane-block-caption')?.textContent`),'sereno');
+assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('#notation-view .vocal-lane-label')).map(x=>x.textContent.trim())`),['Code','Letra','Intenção','Expressão']);
+await evaluate(`document.querySelector('.expression-block .lane-dropdown').click()`);
+assert.equal(await evaluate(`Array.from(document.querySelectorAll('.lane-popover label')).find(x=>x.textContent.startsWith('Expressão'))?.querySelector('input')?.value`),'sereno');
+await evaluate(`(()=>{let p=document.querySelector('.lane-popover');p.querySelector('label:nth-of-type(4) input').value='calmo';Array.from(p.querySelectorAll('button')).find(b=>b.textContent==='Aplicar').click()})()`);
+assert.equal(await evaluate(`document.querySelector('.expression-block .lane-block-caption')?.textContent`),'calmo');
+assert.deepEqual(errors,[]);
+console.log(JSON.stringify({initialization:'PASS',edit:'PASS',validation:'PASS',rows:'PASS',error:'PASS',playbackStatus:playback,stop:'PASS',expressionProjectionAndEditing:'PASS',laneOrder:'PASS',runtimeExceptions:errors,acousticTiming:'NOT_MEASURED'}));ws.close();
