@@ -183,3 +183,9 @@ ix1 (4c4 i0 4d4 x0 4e4 ix0 4f4 4g4)
 | G4 | suave | alegre |
 
 As regras valem para estruturas S no contexto de invocação, blocos sequenciais e paralelos, sem vazamento entre irmãos. Modificadores, inclusive seletores zero, exigem objeto tonal; não são eventos independentes. A normalização sintática pode expandir aglutinações e índices implícitos, mas deve preservar supressões explícitas e a fonte autoral. A interpretação acústica e as futuras formas de persistência além do objeto continuam abertas.
+
+### Restauração imediata do contexto superior
+
+Ao encerrar um objeto ou bloco interno, restaura-se imediatamente o contexto efetivo de seu bloco superior imediato, separadamente para i e x. Não se retorna necessariamente ao contexto global, nem ao último índice aplicado a um evento interno. Cada entrada de escopo preserva o contexto exterior e cada saída o restaura; não há propagação residual entre irmãos. Se um bloco superior possui supressão explícita, a saída de um bloco interno que reativou um atributo restaura essa supressão. Esta regra vale em qualquer profundidade, para sequências, paralelismo e invocações S.
+
+Exemplo: `I(suave,intenso) X(sereno,alegre) ix1 (4c4 ix2 (4d4 ix0 (4e4 4f4) 4g4) 4a4)`, com referência temporal válida. Os pares de índices efetivos são (1,1), (2,2), (0,0), (0,0), (2,2), (1,1). Zero representa ausência explícita, não um item da lista.
