@@ -56,3 +56,7 @@ NOTAL é o ambiente experimental de teste e validação da NOTAM. A primeira ver
 Economia simbólica; ordenação temporal; determinação estrutural; integridade matemática; composição recursiva; independência instrumental; extensibilidade sem desperdício de símbolos.
 
 A dimensão estrutural deve ser determinística; a dimensão interpretativa pode depender das capacidades do executor. A licença da especificação e de futuras implementações ainda não foi escolhida.
+
+## Independência instrumental e metadados
+
+Instrumento, clave, corda, casa e digitação são metadados opcionais de apresentação ou realização, não componentes obrigatórios da expressão musical. Alterá-los ou removê-los não modifica sua resolução algébrica. Ver a [especificação](docs/especificacao-v0.1.md#independência-dos-metadados-instrumentais-e-de-apresentação).
