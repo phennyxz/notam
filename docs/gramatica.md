@@ -16,12 +16,15 @@ paralelo = "[", lista, "]" ;
 bloco = [ duracao ], ( sequencial | paralelo ), [ oitava ] ;
 dominio_local = sinal, ( sequencial | paralelo ) ;
 referencia = "s", inteiro ;
-modificador = ("i" | "x"), inteiro ;
+modificador = seletor_duplo | seletor_simples, [ seletor_simples ] ;
+seletor_duplo = "ix", [ indice_ix ] ;
+seletor_simples = ("i" | "x"), [ indice_ix ] ;
+indice_ix = "0" | inteiro ;
 expressao = { modificador, espaco }, ( evento | bloco | referencia | dominio_local ), [ "^", inteiro ] ;
 lista = expressao, { espaco, expressao } ;
 ```
 
-Restrições semânticas: temporizador inteiro não nulo, sem frações ou decimais na escrita; duração resolvida racional positiva; índices e repetições positivos; resolver herança antes de calcular duração. Agrupar tons contíguos maximamente até a oitava ou fim do evento; a produção grupo isoladamente admite partições equivalentes, que o lexer deve eliminar. Rejeitar valores ausentes sem herança. Oitavas negativas, limites numéricos, separadores precisos (incluindo quebras de linha), escopo de modificadores, gramática de cabeçalho e modificadores ainda não estão fechados. Modificadores i/x exigem objeto tonal (evento, bloco ou referência que contenha tons); blocos exclusivamente de modificadores e modificadores sem objeto são inválidos. Persistência e distribuição de i/x ainda exigem definição adicional. Não usar esta gramática como promessa de compatibilidade futura.
+Restrições semânticas: temporizador inteiro não nulo, sem frações ou decimais na escrita; duração resolvida racional positiva; índices de S e repetições positivos; índices de i/x não negativos, com zero reservado à supressão; resolver herança antes de calcular duração. Agrupar tons contíguos maximamente até a oitava ou fim do evento; a produção grupo isoladamente admite partições equivalentes, que o lexer deve eliminar. Rejeitar valores ausentes sem herança. Oitavas negativas, limites numéricos, separadores precisos (incluindo quebras de linha), escopo de modificadores, gramática de cabeçalho e modificadores ainda não estão fechados. Modificadores i/x exigem objeto tonal (evento, bloco ou referência que contenha tons); blocos exclusivamente de modificadores e modificadores sem objeto são inválidos. A herança de i/x é resolvida por família no objeto tonal, com restauração ao sair; outras formas de persistência permanecem abertas. Não usar esta gramática como promessa de compatibilidade futura.
 
 ## Cabeçalho temporal
 
@@ -97,3 +100,48 @@ elemento_externo = declaracao_global | expressao ;
 declaracao_global = declaracao_fixa | lista_declarada ;
 ```
 Separação externa respeita os limites de cada declaração e expressão. Uma lista aberta exige terminador conforme as regras anteriores. Modificadores e seus objetos compõem uma expressão indivisível para esta finalidade. A validade das dependências é semântica, não restrição de ordem textual da gramática.
+
+## Seletores de intenção e expressão: aglutinação, índice implícito e supressão
+
+I e X são listas independentes, com itens indexados a partir de 1. Os seletores i e x não possuem duração e vinculam-se ao objeto tonal subsequente (evento, bloco ou referência tonal). As formas aglutinadas são abreviações dos seletores existentes, não novos operadores:
+
+| Forma | Expansão |
+|---|---|
+| `ix1` | `i1 x1` |
+| `ix2` | `i2 x2` |
+| `i1x2` | `i1 x2` |
+| `x2i1` | `x2 i1` |
+| `i0` | Ausência explícita de intenção |
+| `x0` | Ausência explícita de expressão |
+| `ix0` | `i0 x0` |
+| `i0x2` | Supressão de intenção e aplicação da expressão 2 |
+
+A forma ixN distribui o mesmo índice N independentemente às duas famílias; não cria uma lista de pares nem exige listas de igual comprimento. Cada índice positivo deve existir na lista correspondente. A aglutinação de seletores distintos preserva a semântica da forma separada. Para evitar ambiguidade, seletores contraditórios da mesma família no mesmo prefixo são rejeitados; redundâncias semanticamente idênticas são admitidas.
+
+i ou x sem índice equivale ao índice 1 somente quando a lista correspondente possui exatamente um item. ix sem índice equivale a i1 x1 somente quando ambas possuem exatamente um item. Lista ausente ou com múltiplos itens torna a seleção implícita irresolúvel. A resolução ocorre após a coleta de todas as declarações globais, inclusive quando as listas aparecem após o uso.
+
+O índice zero é reservado como seletor explícito de ausência, não como item de I/X. i0 e x0 interrompem somente a herança de sua própria família, inclusive se a lista correspondente estiver ausente; ix0 interrompe ambas. A ausência de seletor mantém o contexto herdado; um seletor zero constitui uma decisão explícita e distinta. O escopo explícito mais próximo prevalece por família. Uma seleção positiva interna pode restabelecer o atributo em um escopo suprimido; ao sair do objeto, o contexto exterior é restaurado. A supressão (negativa de aplicação) não inverte o significado do descritor, não exige interpretação acústica neutra e não altera altura, duração, domínio temporal ou outros atributos. Não se atribui função normativa a ! nem a índices negativos. O zero continua inválido como temporizador, índice S ou quantidade de repetição.
+
+Exemplo:
+
+```text
+BPM120 4R4
+I(suave,intenso)
+X(alegre,sereno)
+
+ix1 (4c4 i0 4d4 x0 4e4 ix0 4f4 4g4)
+```
+
+| Evento | Intenção | Expressão |
+|---|---|---|
+| C4 | suave | alegre |
+| D4 | ausente | alegre |
+| E4 | suave | ausente |
+| F4 | ausente | ausente |
+| G4 | suave | alegre |
+
+As regras valem para estruturas S no contexto de invocação, blocos sequenciais e paralelos, sem vazamento entre irmãos. Modificadores, inclusive seletores zero, exigem objeto tonal; não são eventos independentes. A normalização sintática pode expandir aglutinações e índices implícitos, mas deve preservar supressões explícitas e a fonte autoral. A interpretação acústica e as futuras formas de persistência além do objeto continuam abertas.
+
+### Fronteiras lexicais dos seletores
+
+Reconhecer ix como forma dupla quando seguido de índice ou fronteira de seletor; reconhecer i1x2 e x2i1 como dois seletores simples contíguos. Preservar a fronteira com o objeto tonal; as formas separadas por espaço continuam válidas. Não interpretar ixN como identificador de uma terceira lista. A expansão dos índices omitidos depende das declarações globais já coletadas.
