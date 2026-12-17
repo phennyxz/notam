@@ -37,4 +37,4 @@ Escrita linear ou expandida, introdutor opcional ':' e terminador ';' são admit
 
 Consolidada a liberdade posicional de declarações globais no nível externo e de referências antecipadas válidas e acíclicas. A resolução exige coleta global e validação de dependências antes de calcular a composição. A ordem interna das listas, dos eventos sequenciais e o escopo de modificadores permanecem significativos. Redundâncias não podem introduzir conflitos nem redefinições implícitas. Mudanças locais permanecem em estudo.
 
-NOTAL é o nome do ambiente experimental de teste e validação da NOTAM. Está planejado, não implementado nesta revisão. A linguagem e sua especificação não dependem do NOTAL; o ambiente deve servir à validação da especificação, não determinar suas regras.
+NOTAL é o nome do ambiente experimental de teste e validação da NOTAM. A implementação experimental inicial está em notal/, separada da especificação. Ainda não é interpretador de conformidade. A linguagem e sua especificação não dependem do NOTAL; o ambiente deve servir à validação da especificação, não determinar suas regras.
