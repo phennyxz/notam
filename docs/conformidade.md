@@ -133,3 +133,32 @@ Ambas as entradas têm a mesma estrutura resolvida e duração de 18 unidades (9
 | `BPM120 R4 (4c4 BPM90 4d4)` | Inválido: declaração dentro de bloco musical |
 
 Testar também inversão de itens I/X/S e inversão de eventos sequenciais: essas alterações não são equivalências posicionais. Os casos são propostas, não testes executados.
+
+## Aglutinação, seleção implícita e supressão I/X
+
+Em todos os casos, o prefixo temporal é `BPM120 4R4`, salvo indicação diversa. Estes são casos de conformidade propostos, ainda não executados no NOTAL.
+
+| Entrada adicional | Resultado esperado |
+|---|---|
+| `I(a,b) X(c,d) ix2 4c4` | intenção b, expressão d |
+| `I(a,b) X(c,d) i1x2 4c4` | intenção a, expressão d |
+| `I(a,b) X(c,d) x2i1 4c4` | equivalente ao anterior |
+| `ix 4c4 I(a) X(b)` | intenção a, expressão b; referência antecipada |
+| `i 4c4 I(a)` | intenção a |
+| `x 4c4 X(b)` | expressão b |
+| `I(a,b) X(c) ix 4c4` | inválido: intenção ambígua |
+| `ix 4c4 I(a)` | inválido: X ausente |
+| `I(a) X(b,c) ix2 4c4` | inválido: i2 inexistente |
+| `ix0 4c4` | válido, ambas ausentes, sem exigir listas |
+| `I(a) X(b) ix1 (4c4 i0 4d4 x0 4e4 ix0 4f4 4g4)` | pares (a,b), (ausente,b), (a,ausente), (ausente,ausente), (a,b); 20 unidades |
+| `I(a,b) X(c) ix1 (i0 (4c4 i2 4d4 4e4) 4f4)` | pares (ausente,c), (b,c), (ausente,c), (a,c) |
+| `I(a) X(b) ix1 [i0 s1 s1] S(4c4)` | dois ramos simultâneos, (ausente,b) e (a,b) |
+| `I(a) X(b) i0x1 4c4` | ausência de intenção, expressão b |
+| `I(a) i0 i1 4c4` | inválido: seletores contraditórios no mesmo prefixo |
+| `I(a) i1 i1 4c4` | redundância válida |
+| `ix0 4p` | inválido: ausência de objeto tonal |
+| `s0 S(4c4)` | inválido: zero não é índice S |
+| `0c4` | inválido: temporizador zero |
+| `4c4^0` | inválido: repetição zero |
+
+A comparação deve preservar as durações e os escopos de cada família. Supressão explícita não deve ser descartada ao normalizar uma estrutura reutilizável.
