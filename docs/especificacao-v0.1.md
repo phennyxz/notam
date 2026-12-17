@@ -7,8 +7,8 @@ Notação Ordenada de Tons por Álgebra Musical. Musical qualifica a álgebra e 
 A notação é sensível a maiúsculas e minúsculas. O alfabeto cromático, em ordem ascendente, é cCdDefFgGaAb: Dó, Dó sustenido/Ré bemol, Ré, Ré sustenido/Mi bemol, Mi, Fá, Fá sustenido/Sol bemol, Sol, Sol sustenido/Lá bemol, Lá, Lá sustenido/Si bemol, Si. A distinção enarmônica para edição de partituras fica em aberto.
 p representa pausa, sem altura.
 
-Um evento contém duração frontal em unidades fundamentais, um ou mais grupos de tons e respectivas oitavas posteriores. 1e4 é uma unidade temporal de Mi na quarta oitava. 5p é cinco unidades temporais de silêncio. Não se emprega posicionamento absoluto @ no núcleo sequencial. A posição resulta da composição.
-Durações frontais são exclusivamente inteiros positivos. Não confundir duração algébrica e duração física.
+Um evento contém temporizador frontal em relação à UTR, um ou mais grupos de tons e respectivas oitavas posteriores. 1e4 é uma unidade temporal de Mi na quarta oitava. 5p é cinco unidades temporais de silêncio no domínio multiplicativo. Não se emprega posicionamento absoluto @ no núcleo sequencial. A posição resulta da composição.
+Os temporizadores escritos são inteiros não nulos. O domínio selecionado determina multiplicação ou divisão da UTR; as durações nominais resolvidas são positivas. Salvo indicação contrária, os exemplos desta especificação usam explicitamente ou por contexto demonstrativo o domínio multiplicativo; o padrão da linguagem ainda está em revisão.
 
 ## 2. Acordes
 A justaposição tonal é simultaneidade elementar: 1ceg4 é um acorde de uma unidade. Cada oitava encerra o grupo tonal anterior: 1ceg3ce4 é o Dó maior aberto do violão em afinação padrão (C3 E3 G3 C4 E4). A duração frontal vale para todos os grupos. A duplicação de uma altura e sua eventual multiplicidade de vozes permanecem abertas.
@@ -23,67 +23,51 @@ Duração antes e oitava depois do bloco fornecem atributos aos descendentes que
 O operador provisório ^N concatena N execuções da expressão precedente. 1ceg4^4 dura 4 unidades e difere de 4ceg4, que é sustentado. (1c4 2e4)^3 dura 9 unidades. N é inteiro positivo na proposta inicial. Repetição não se confunde com duração frontal; * não recebe função normativa.
 
 ## 6. Álgebra temporal
-D(evento)=duração frontal resolvida; D(pausa)=duração frontal; D(sequência)=soma dos filhos; D(paralelo)=máximo dos filhos; D(B^N)=N vezes D(B). A conversão física usa a unidade fundamental resolvida. Afinação, mudanças de andamento e fechamento de compassos ainda exigem regras. Igualdade temporal não implica igualdade musical.
+D(evento)=duração frontal resolvida; D(pausa)=duração frontal resolvida; D(sequência)=soma dos filhos; D(paralelo)=máximo dos filhos; D(B^N)=N vezes D(B). A conversão física usa a unidade fundamental resolvida. Afinação, mudanças de andamento e fechamento de compassos ainda exigem regras. Igualdade temporal não implica igualdade musical.
 
-## Base temporal fundamental
+## 6.1 Dualidade temporal
 
-A NOTAM distingue a pulsação musical da unidade discreta de sua álgebra. Toda duração nominal de evento ou pausa é um múltiplo inteiro positivo de uma unidade fundamental indivisível (MDUM). O temporizador frontal n expressa a quantidade dessas unidades; não é divisor, frequência ou figura rítmica. Nenhum evento nominal pode durar menos de uma unidade. Posições são inteiros não negativos.
+A teoria completa está em [Teoria da Dualidade Temporal](dualidade-temporal.md), que substitui a antiga exigência de indivisibilidade da unidade durante a autoria.
 
-### Grandezas e relações
+A UTR (U) é a duração positiva da referência em segundos, não necessariamente a menor duração representável. UPM é sua frequência por minuto; BPM é a frequência da pulsação; DIV é a quantidade inteira positiva de unidades de referência por pulsação. U=60/UPM=60/(BPM×DIV), quando as grandezas estiverem disponíveis. A referência pode ser declarada diretamente (UTR:0.125; por exemplo) ou derivada das outras grandezas. Declarações redundantes devem ser consistentes; DIV sozinho não basta. BPM isolado depende da convenção ainda em discussão sobre DIV:1. Valores de referência são tratados como racionais exatos. A antiga sintaxe MDUM no cabeçalho de autoria permanece em revisão, pois MDUM agora designa a unidade comum da representação normalizada.
 
-- UPM: unidades fundamentais por minuto, frequência da base.
-- MDUM: menor duração da unidade musical, em segundos.
-- BPM: pulsações musicais por minuto.
-- DIV: quantidade inteira positiva de unidades fundamentais por pulsação (subdivisor da pulsação, ou agrupador das unidades).
+Para magnitude inteira positiva n, o domínio positivo resolve D(+n)=nU e o negativo resolve D(-n)=U/n. Zero é inválido, e nenhuma duração resolvida é negativa. D(+n)D(-n)=U². A aritmética de composição opera sobre durações resolvidas, não sobre os números escritos.
 
-MDUM = 60/UPM; UPM = 60/MDUM; UPM = BPM × DIV; BPM = UPM/DIV; DIV = UPM/BPM.
-A duração física nominal de n unidades é n × MDUM = 60n/UPM = 60n/(BPM × DIV), quando essas referências estão disponíveis.
+Proposta de sintaxe: T:+; ou T:-; seleciona domínio global; +(bloco) ou -(bloco) seleciona domínio local. A colocação em evidência afeta apenas temporizadores. Exemplo: -(4c4 2d4 1e4) equivale a (-4c4 -2d4 -1e4). A precedência de sinais explícitos e escopos aninhados, o domínio padrão e a distinção entre seleção e inversão relativa ainda exigem formalização.
 
-Os modelos de frequência da base, duração da base e subdivisão da pulsação são formas equivalentes de declarar a mesma unidade. A escolha da declaração não altera a álgebra. A pulsação não precisa existir em uma composição sem métrica regular.
-
-### Declarações e determinação inequívoca
-
-Pode-se informar todas as grandezas ou somente as suficientes para resolver uma única base positiva. Não há prioridade silenciosa entre declarações: as redundantes devem ser consistentes. Proposta de política de declaração: UPM ou MDUM isoladas bastam; BPM e DIV juntos bastam; BPM isolado só basta se for explicitamente definido que a pulsação é a unidade (DIV:1), sem presumir subdivisão desconhecida. DIV isolado não basta. Caso UPM e BPM coexistam, DIV deve ser inteiro positivo se representarem o mesmo agrupamento regular. Valores físicos de cabeçalho podem ser racionais exatos; isso não autoriza durações fracionárias de eventos. MDUM usa segundos; decimal com ponto ou razão exata, sem arredondamento na validação. A sintaxe precisa do cabeçalho permanece preliminar.
-
-Exemplos equivalentes de base (125 ms):
-```text
-UPM:480;
-```
-```text
-MDUM:0.125;
-```
+Exemplo de autoria mista:
 ```text
 BPM:120;
-DIV:4;
+DIV:1;
+T:+;
+
+-(4c4 3d4 2e4) +(2f4)
 ```
+
+Razões resolvidas: 1/4, 1/3, 1/2, 2. MMC dos denominadores=12. A normalização correspondente é:
 ```text
-UPM:480;
-MDUM:0.125;
-BPM:120;
-DIV:4;
+UPM:1440;
+T:+;
+
+3c4 4d4 6e4 24f4
 ```
-Em qualquer deles, 1c4 dura 125 ms; 4c4 dura 500 ms. As formas que não declaram pulsação não a determinam por si.
+Total de 37 unidades normalizadas, ou 37/24 segundos. A unidade normalizada vale 1/24 segundo. Para preservar a pulsação declarada, pode-se acrescentar BPM:120; DIV:12; à representação normalizada. O MDC permite reduzir uma grade comum quando todos os valores relevantes permanecem inteiros. A MDUM corresponde à maior unidade comum compatível com os valores a preservar, não a um limite físico absoluto nem necessariamente à nota mais curta.
 
-BPM:120; DIV:4; UPM:240; é inconsistente. DIV:4; sozinho é insuficiente. Uma expressão sem base resolvida pode ser analisada em unidades abstratas, mas não possui duração física determinada.
-
-### Resolução e normalização
-
-Se forem necessárias subdivisões de uma pulsação em 2, 3 e 4 partes, DIV=mmc(2,3,4)=12 admite todas com durações inteiras de 6, 4 e 3 unidades. Refinar a resolução por um fator inteiro k exige multiplicar UPM, DIV (quando presente), durações e posições em unidades por k e dividir MDUM por k; BPM permanece constante. Uma redução pelo máximo divisor comum é possível se preservar todos os valores temporais e agrupamentos declarados. A unidade mínima representável não precisa ocorrer efetivamente como uma nota de duração 1.
-
-O princípio vale para durações nominais; ataques, caudas acústicas e modulações de execução não são automaticamente limitados à grade. Mudanças de base ao longo da obra e métrica permanecem questões abertas.
+A escrita autoral, a resolução racional e a representação normalizada são estados da mesma expressão. A fonte autoral deve poder ser preservada. Durações arbitrárias como 3/2 U não possuem temporizador elementar direto nessa função; a continuidade de notas e as transformações de duração permanecem abertas. A normalização deve preservar ataques, alturas e atributos relevantes. A grade nominal não limita automaticamente os fenômenos interpretativos ou acústicos contínuos.
 
 ## 7. Predefinições
 Declarações precedem a execução. Dois-pontos introduzem valores, vírgula separa itens no nível superior e ponto e vírgula termina a declaração. Identificadores de declaração são distintos do alfabeto tonal por contexto.
 ```text
 BPM:120;
 DIV:4;
+T:+;
 I:ataque,intenso;
 X:alegre,eufórico;
 S:4(gfa)4,4(ae)4;
 
 i2 x1 4e4 s1 s2 8f4 8g4
 ```
-I/i define/invoca intenção; X/x define/invoca expressão; S/s define/invoca expressões musicais reutilizáveis. Índices iniciam em 1. As referências temporais devem determinar inequivocamente a base conforme a seção anterior. i2 e x1 selecionam contextos sem duração; s1 insere expressão com duração própria. O exemplo dura 28 unidades. Escopo e restauração de i/x são provisórios: seleção persistente no escopo corrente, com possível aplicação local a bloco ou evento a formalizar.
+I/i define/invoca intenção; X/x define/invoca expressão; S/s define/invoca expressões musicais reutilizáveis. Índices iniciam em 1. As referências temporais devem determinar inequivocamente a base conforme a seção 6.1. i2 e x1 selecionam contextos sem duração; s1 insere expressão com duração própria. O exemplo dura 28 unidades. Escopo e restauração de i/x são provisórios: seleção persistente no escopo corrente, com possível aplicação local a bloco ou evento a formalizar.
 S pode representar acordes, sequências, paralelismo e repetições; s1^2 repete a expressão referenciada. Como política preliminar, referências internas a S apontam somente a itens anteriormente declarados; ciclos e índices inexistentes são rejeitados. Não há execução arbitrária de código.
 
 ## 8. Modificadores
