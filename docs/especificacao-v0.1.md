@@ -86,14 +86,28 @@ Para compasso N/d e figura de pulsação de valor v em semibreves, o número de 
 
 Exemplo: BPM48 4.R3 K6c8 determina pulsação de semínima pontuada (3/8), duas pulsações por compasso, UPM=144, unidade=5/12 s, seis unidades por compasso e 2,5 s por compasso. BPM120 4R12 K6c8 determina pulsação de semínima, três pulsações por compasso, 36 unidades e 1,5 s por compasso; isso não equivale ao agrupamento composto usual do 6/8. Preservar a figura de pulsação e K/k ao normalizar, quando declarados, alterando apenas a razão e os temporizadores necessários. Clave e instrumentação não recebem novos identificadores nesta revisão.
 
-## 6.3 Cabeçalho compacto
+## 6.3 Cabeçalho compacto e flexibilidade lexical
 
-Identificadores com complemento de estrutura conhecida formam unidades lexicais por justaposição: BPM48, UPM480, R3, 4.R3, K6c8. Dois-pontos e ponto e vírgula não integram a nova sintaxe. Espaços ou quebras de linha separam declarações completas; BPM48 4.R3 K6c8 pode ocupar uma linha. Não confundir o ponto de uma figura pontuada com pontuação delimitadora, nem a barra de uma razão racional com separador de declarações. A capitalização é significativa. O cabeçalho precede o corpo musical.
+Identificadores com complemento de estrutura conhecida admitem justaposição: BPM48, UPM480, R3, 4.R3, K6c8. Dois-pontos são introdutores auxiliares opcionais entre o identificador e seu complemento; ponto e vírgula é terminador explícito opcional quando a estrutura já determina o fim da declaração. Assim BPM120, BPM:120, BPM120; e BPM:120; são equivalentes. Espaços, tabulações e quebras de linha separam unidades lexicais; não alteram a estrutura musical. A capitalização é significativa. O cabeçalho precede o corpo. Não confundir ponto de figura pontuada, ponto decimal ou barra de razão com separadores auxiliares.
 
-Para listas de predefinições, mantém-se a vírgula entre itens no nível superior e usa-se provisoriamente um espaço após I, X ou S para distinguir o identificador do conteúdo. A convenção de trabalho é iniciar cada declaração de lista em linha própria, permitindo continuação após vírgula ou dentro de agrupamentos balanceados; uma linha em branco separa cabeçalho e corpo nos exemplos completos. A sintaxe de textos livres, delimitação definitiva de listas e escapes ainda exige formalização. Não presumir que a remoção de separadores seja segura em toda declaração futura.
+Listas I, X e S admitem duas formas: conteúdo delimitado por parênteses externos, ou conteúdo aberto terminado explicitamente por ponto e vírgula ou quebra de linha no nível externo. Dois-pontos após o identificador são opcionais em ambas. Vírgulas separam itens no nível da lista; agrupamentos internos mantêm sua função musical. Na forma aberta, quebras de linha dentro de agrupamentos balanceados ou imediatamente após vírgula são continuação, não término. A forma delimitada por parênteses permite distribuir livremente o texto em uma ou várias linhas. Não é necessária linha em branco entre cabeçalho e corpo. Não se admite uma lista aberta sem limite inequívoco.
+
+Exemplos equivalentes:
+```text
+BPM120 4R4 K4c4 I(suave,intenso) X(alegre,sereno) S(4(c d e)4,2(g f e)4) i1 x2 (s1 s2)
+```
+```text
+BPM120; 4R4; K4c4; I suave, intenso; X alegre, sereno; S 4(c d e)4, 2(g f e)4; i1 x2 (s1 s2)
+```
+```text
+BPM120 4R4 K4c4 I: suave, intenso; X: alegre, sereno; S: 4(c d e)4, 2(g f e)4; i1 x2 (s1 s2)
+```
+A forma parentetizada é candidata à representação sintática canônica, não uma obrigação autoral.
+
+Um parser especializado pode normalizar ':' para separação por espaço e ';' para um marcador de fim de declaração, representável por quebra de linha. A transformação deve ser contextual: reconhecer primeiro o identificador, os níveis de agrupamento e a posição do delimitador, preservando o término de listas abertas antes de reduzir espaços. Não substituir caracteres dentro de futuros textos literais ou de outros contextos em que tenham significado próprio. Dois-pontos não autorizam separar componentes arbitrários de um evento. A pontuação auxiliar não introduz operações algébricas. A normalização lexical/sintática preserva a estrutura; a normalização temporal opera depois da resolução semântica. A gramática de textos livres e escapes permanece aberta.
 
 ## 7. Predefinições
-Identificadores de declaração são distintos do alfabeto tonal por contexto. As listas I, X e S seguem a convenção preliminar da seção 6.3.
+Identificadores de declaração são distintos do alfabeto tonal por contexto. As listas I, X e S seguem a formas equivalentes da seção 6.3.
 ```text
 BPM120
 R4
