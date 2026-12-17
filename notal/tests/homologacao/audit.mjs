@@ -49,5 +49,5 @@ const selected=process.argv[2];const subset=selected?results.filter(x=>x.area===
 const counts=Object.fromEntries(['PASS','FAIL','BLOCKED','AMBIGUOUS','UNSPECIFIED','SKIPPED'].map(s=>[s,subset.filter(r=>r.status===s).length]));
 for(const r of subset)console.log(`${r.status} ${r.id} ${r.requirement}${r.detail?' — '+r.detail:''}`);
 console.log(JSON.stringify(counts));
-if(!selected){mkdirSync('../reports',{recursive:true});writeFileSync('../reports/NOTAL-SELECTORS-REPORT.json',JSON.stringify({version:'0.1.0-alpha.1',baseCommit:'ae43d2a',revision:'correção de seletores I/X na árvore de trabalho',node:process.version,platform:process.platform,architecture:process.arch,counts,results},null,2)+'\n')}
+if(!selected){mkdirSync('../reports',{recursive:true});writeFileSync('../reports/NOTAL-THIRD-AUDIT.json',JSON.stringify({version:'0.1.0-alpha.1',baseCommit:'da17090',revision:'terceira rodada de homologação',node:process.version,platform:process.platform,architecture:process.arch,counts,results},null,2)+'\n')}
 if(subset.some(r=>r.status==='FAIL'))process.exitCode=1;

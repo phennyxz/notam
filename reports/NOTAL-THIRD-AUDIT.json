@@ -1,0 +1,312 @@
+{
+  "version": "0.1.0-alpha.1",
+  "baseCommit": "da17090",
+  "revision": "terceira rodada de homologação",
+  "node": "v22.23.2",
+  "platform": "linux",
+  "architecture": "x64",
+  "counts": {
+    "PASS": 30,
+    "FAIL": 0,
+    "BLOCKED": 6,
+    "AMBIGUOUS": 0,
+    "UNSPECIFIED": 4,
+    "SKIPPED": 2
+  },
+  "results": [
+    {
+      "id": "LEX-01",
+      "area": "lexical",
+      "requirement": "§1 alfabeto cromático",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "LEX-02",
+      "area": "lexical",
+      "requirement": "§6.3 espaços e caixa",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "LEX-03",
+      "area": "lexical",
+      "requirement": "§1 caracteres fora do alfabeto",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "SYN-01",
+      "area": "syntax",
+      "requirement": "§2–5 acorde, sequência, paralelo e repetição",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "SYN-02",
+      "area": "syntax",
+      "requirement": "§3–5 delimitadores, operadores e referências inválidos",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "SYN-03",
+      "area": "syntax",
+      "requirement": "§6.4 conflito global e referências cíclicas",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "SEM-01",
+      "area": "semantic",
+      "requirement": "§4 herança e pausa",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "SEM-02",
+      "area": "semantic",
+      "requirement": "§6.1 domínios absolutos e restauração",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "SEM-03",
+      "area": "semantic",
+      "requirement": "§6.1 normalização exata",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "SEM-04",
+      "area": "semantic",
+      "requirement": "§6.4 declaração antecipada",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "TEC-01",
+      "area": "techniques",
+      "requirement": "Seletores: aglutinação ix1",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "TEC-02",
+      "area": "techniques",
+      "requirement": "Seletores: índice implícito",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "TEC-03",
+      "area": "techniques",
+      "requirement": "Seletores: supressão zero",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "TEC-04",
+      "area": "techniques",
+      "requirement": "Seletores: rejeição de seletores contraditórios",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "TMP-4-60-4",
+      "area": "temporal",
+      "requirement": "§6.1–6.2 duração com semínima como pulsação",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "TMP-4-120-4",
+      "area": "temporal",
+      "requirement": "§6.1–6.2 duração com semínima como pulsação",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "TMP-8-120-4",
+      "area": "temporal",
+      "requirement": "§6.1–6.2 duração com semínima como pulsação",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "TMP-8-180-4",
+      "area": "temporal",
+      "requirement": "§6.1–6.2 duração com semínima como pulsação",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "TMP-8-120-3",
+      "area": "temporal",
+      "requirement": "§6.1–6.2 duração com semínima como pulsação",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "TMP-8-120-2",
+      "area": "temporal",
+      "requirement": "§6.1–6.2 duração com semínima como pulsação",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "TMP-07",
+      "area": "temporal",
+      "requirement": "§6.2 6/8 pulsação pontuada",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "TMP-08",
+      "area": "temporal",
+      "requirement": "§3 simultaneidade e pausas",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "ROB-01",
+      "area": "robustness",
+      "requirement": "§9 entradas inválidas",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "ROB-02",
+      "area": "robustness",
+      "requirement": "§9 Unicode em descritor",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "ROB-03",
+      "area": "robustness",
+      "requirement": "§9 aninhamento limitado",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "CORP-02",
+      "area": "semantic",
+      "requirement": "Corpus: alturas e duração independentes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "ROB-04",
+      "area": "robustness",
+      "requirement": "§6 propriedade de sequência reproduzível semente 0x12345678",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "PERF-100",
+      "area": "performance",
+      "requirement": "Limites experimentais e medição isolada",
+      "status": "PASS",
+      "detail": "{\"elapsedMs\":138,\"exit\":0,\"events\":100,\"total\":\"25/2\"}"
+    },
+    {
+      "id": "PERF-1000",
+      "area": "performance",
+      "requirement": "Limites experimentais e medição isolada",
+      "status": "PASS",
+      "detail": "{\"elapsedMs\":171,\"exit\":0,\"events\":1000,\"total\":\"125\"}"
+    },
+    {
+      "id": "PERF-10000",
+      "area": "performance",
+      "requirement": "Limites experimentais e medição isolada",
+      "status": "PASS",
+      "detail": "{\"elapsedMs\":526,\"exit\":0,\"events\":10000,\"total\":\"1250\"}"
+    },
+    {
+      "id": "PERF-100000",
+      "area": "performance",
+      "requirement": "Limites experimentais e medição isolada",
+      "status": "BLOCKED",
+      "detail": "{\"elapsedMs\":111,\"exit\":2,\"error\":\"Fonte ausente ou acima do limite experimental.\"}"
+    },
+    {
+      "id": "TEC-05",
+      "area": "techniques",
+      "requirement": "t1, ts, tt, tS, tv, tsv e T:",
+      "status": "UNSPECIFIED",
+      "detail": "Nenhum catálogo normativo de técnicas ou sintaxe t/T foi aprovado (§8)."
+    },
+    {
+      "id": "SEM-05",
+      "area": "semantic",
+      "requirement": "Enarmonia, frequência, transposição e afinação",
+      "status": "UNSPECIFIED",
+      "detail": "Distinção enarmônica e afinação estão em aberto; transposição não possui produção normativa."
+    },
+    {
+      "id": "SEM-06",
+      "area": "semantic",
+      "requirement": "Ligadura, dinâmica, articulação e quiálteras",
+      "status": "UNSPECIFIED",
+      "detail": "Sintaxe e semântica específicas não foram formalizadas."
+    },
+    {
+      "id": "TMP-09",
+      "area": "temporal",
+      "requirement": "Anacruse, fechamento e mudanças locais de compasso e andamento",
+      "status": "UNSPECIFIED",
+      "detail": "Validação de anacruse e mudanças locais estão em estudo; conflitos globais são erros."
+    },
+    {
+      "id": "INT-01",
+      "area": "interoperability",
+      "requirement": "NOTAM → AST → NOTAM",
+      "status": "BLOCKED",
+      "detail": "AST e serializador reverso não são interfaces públicas disponíveis."
+    },
+    {
+      "id": "INT-02",
+      "area": "interoperability",
+      "requirement": "NOTAM → representação musical → NOTAM",
+      "status": "BLOCKED",
+      "detail": "Projeção é unidirecional e perde descritores; README do NOTAL."
+    },
+    {
+      "id": "INT-03",
+      "area": "interoperability",
+      "requirement": "Associação e transporte de metadados instrumentais",
+      "status": "BLOCKED",
+      "detail": "Formato de associação e intercâmbio não especificado; não há interface para comparar instrumentos."
+    },
+    {
+      "id": "INT-04",
+      "area": "interoperability",
+      "requirement": "Caixa, Capela, Batuta e Atril",
+      "status": "BLOCKED",
+      "detail": "Integrações e contratos de intercâmbio não estão disponíveis neste repositório."
+    },
+    {
+      "id": "BROW-01",
+      "area": "browser",
+      "requirement": "Navegador, controles, responsividade e áudio",
+      "status": "SKIPPED",
+      "detail": "Não executado nesta rodada; não há infraestrutura de automação de navegador no projeto."
+    },
+    {
+      "id": "COV-01",
+      "area": "coverage",
+      "requirement": "Cobertura de código",
+      "status": "SKIPPED",
+      "detail": "Instrumentação de cobertura não configurada; não confundir com rastreabilidade normativa."
+    },
+    {
+      "id": "CORP-01",
+      "area": "interoperability",
+      "requirement": "Corpus completo de 15 composições",
+      "status": "BLOCKED",
+      "detail": "Mudanças locais, técnicas e metadados instrumentais não têm sintaxe normativa; demais peças ainda não foram produzidas."
+    }
+  ]
+}

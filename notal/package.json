@@ -15,9 +15,12 @@
     "test:interoperability": "node tests/homologacao/audit.mjs interoperability",
     "test:robustness": "node tests/homologacao/audit.mjs robustness",
     "test:performance": "node tests/homologacao/audit.mjs performance",
-    "test:browser": "node tests/homologacao/audit.mjs browser",
-    "test:coverage": "node tests/homologacao/audit.mjs coverage",
-    "test:all": "npm test && node tests/homologacao/audit.mjs"
+    "test:browser": "node tests/third/browser.mjs",
+    "test:coverage": "node --experimental-test-coverage --test --test-coverage-include=src/notam/core.js tests/third/*.test.mjs",
+    "test:all": "npm test && npm run test:third && node tests/homologacao/audit.mjs",
+    "test:third": "node --test tests/third/*.test.mjs",
+    "test:third:performance": "node --expose-gc tests/third/performance.mjs",
+    "test:third:browser": "node tests/third/browser.mjs"
   },
   "devDependencies": {
     "vite": "^6.0.0",
