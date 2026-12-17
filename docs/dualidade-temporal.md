@@ -82,3 +82,7 @@ A escrita compacta, expandida ou com delimitadores auxiliares não modifica as r
 ## Independência posicional das referências globais
 
 BPM, UPM e R podem ocorrer antes, depois ou entre expressões completas no nível externo. As referências físicas são resolvidas após a coleta global e a validação de consistência; sua posição textual não altera as durações. A ordem dos eventos e a precedência dos seletores locais continuam significativas. Declarações globais conflitantes não representam mudanças de andamento. Ver a [especificação](especificacao-v0.1.md#64-independência-posicional-declarativa).
+
+## Independência entre seletores temporais e I/X
+
+O zero reservado nos seletores i0, x0 e ix0 representa ausência explícita de atributo interpretativo, não duração zero. A aglutinação e a seleção implícita de I/X não interferem nos domínios temporais nem nas frequências. A supressão de intenção ou expressão não modifica a duração nominal nem a MDUM. Ver a especificação de seletores I/X.
