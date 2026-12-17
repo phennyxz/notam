@@ -1,6 +1,6 @@
 # Casos de conformidade propostos
 
-Não executados: ainda não existe interpretador de referência. Durações em unidades da UTR, com domínio multiplicativo nos exemplos iniciais, salvo indicação contrária.
+Não executados: ainda não existe interpretador de referência. Durações em unidades da referência multiplicativa, com domínio multiplicativo nos exemplos iniciais, salvo indicação contrária.
 
 | Entrada | Resultado esperado |
 |---|---|
@@ -17,13 +17,12 @@ Não executados: ainda não existe interpretador de referência. Durações em u
 | `(1c4 2e4)^3` | nove unidades |
 | `1c4^4` | quatro ataques, 4 |
 | `4c4` | um evento sustentado, 4 |
-| `4(c d e)4` | 12 unidades; uma pulsação quando DIV:12 |
+| `4(c d e)4` | 12 unidades; uma pulsação quando R:12 |
 
 Exemplo de referência (28 unidades; 3,5 segundos a 120 BPM e DIV:4):
 ```text
 BPM:120;
-DIV:4;
-T:+;
+R:4;
 I:ataque,intenso;
 X:alegre,eufórico;
 S:4(gfa)4,4(ae)4;
@@ -33,25 +32,26 @@ i2 x1 4e4 s1 s2 8f4 8g4
 
 Casos negativos propostos: 1/3e4 e 0.5e4 (temporizadores escritos não inteiros), 0e4 (duração zero), e4 fora de herança (duração ausente), 1e fora de herança (oitava ausente), 1p4 (oitava em pausa explícita), s0 ou referência inexistente, S com referência circular, bloco não fechado, repetição negativa. As regras definitivas de diagnóstico e limites de expansão serão elaboradas antes da implementação.
 
-## Referência temporal
+## Referências e razão
 
 | Cabeçalho | Resultado esperado |
 |---|---|
-| `UPM:480;` | UTR=1/8 s |
-| `UTR:0.125;` | UPM=480 |
-| `BPM:120; DIV:4;` | UPM=480, UTR=1/8 s |
-| `UPM:480; UTR:0.125; BPM:120; DIV:4;` | consistente |
-| `BPM:120; DIV:4; UPM:240;` | inconsistente |
-| `DIV:4;` | referência insuficiente |
-| `BPM:120; DIV:1;` | UTR=1/2 s |
-| `UPM:720; UTR:1/12;` | consistente, sem arredondamento |
-| `UPM:0;` | inválido |
+| `BPM:120;` | negativo, pulsação 1/2 s, UPM não definida |
+| `UPM:480;` | positivo, unidade 1/8 s, BPM não definido |
+| `BPM:120; R:12;` | positivo, UPM=1440 |
+| `BPM:120; R:-12;` | negativo, UPM=1440 |
+| `UPM:480; R:4;` | positivo, BPM=120 |
+| `UPM:480; R:-4;` | negativo, BPM=120 |
+| `BPM:120; UPM:480; R:-4;` | consistente |
+| `BPM:120; UPM:480;` | razão de magnitude 4, domínio global indeterminado |
+| `BPM:120; UPM:480; R:2;` | inconsistente |
+| `R:4;` | referência física insuficiente |
+| `BPM:120; R:3/2;` | positivo, UPM=180 |
+| `R:0;`, `UPM:0;` | inválidos |
 
-A política preliminar exige explicitar DIV:1 para uso da pulsação como referência quando apenas BPM é fornecido. A declaração direta UTR é sintaxe proposta.
+## Dualidade e escopo
 
-## Dualidade temporal
-
-Com UTR=1/2 s:
+Com BPM:120; R:1;:
 
 | Expressão | Duração nominal |
 |---|---|
@@ -65,7 +65,17 @@ Com UTR=1/2 s:
 | `[-4c4 +2e4]` | 1 s |
 | `(-3c4)^3` | 1/2 s (três ataques) |
 | `-0c4`, `+0c4` | inválidos |
+| `4(c -(d e) f)4` | 17/4 s, herança da magnitude |
+| `-4(c d e)4`, `-(4(c d e)4)`, `(-4c4 -4d4 -4e4)` | 3/8 s cada |
+| `-(-4c4)` | 1/8 s, seleção absoluta |
+| `(i1 x2)` | inválido, modificadores sem objeto |
 
-Com cabeçalho BPM:120; DIV:1; T:+;, a expressão `-(4c4 3d4 2e4) +(2f4)` normaliza para `3c4 4d4 6e4 24f4` sob UPM:1440; T:+;. Verificar posições, alturas, ataques e duração total 37/24 s, não apenas igualdade de duração.
+Com BPM:120; R:1; S:4(c d e)4;, s1 -(s1) dura 6 s + 3/8 s. Com BPM:120; R:4;, +4c4 e -1c4 duram 1/2 s, mas +1c4 dura 1/8 s. BPM:120; com +2c4 é irresolúvel sem UPM ou R. UPM:480; com -2c4 é irresolúvel sem BPM ou R. BPM:120; UPM:480; com 4c4 é ambíguo, com +4c4 é resolúvel.
 
-Testes de escopo, restauração, sinais aninhados e domínio global devem ser consolidados após a definição da precedência. Nenhum caso foi executado.
+## Normalização
+
+BPM:120; R:1; com `-(4c4 3d4 2e4) +(2f4)` normaliza para `3c4 4d4 6e4 24f4` sob BPM:120; R:12; (UPM=1440), total 37/24 s.
+BPM:120; com `4c4 4d4 2e4 1f4` equivale a UPM:480; R:4; com `1c4 1d4 2e4 4f4`, total 1 s.
+BPM:120; com `2c4 3d4 4e4 8f4` normaliza para UPM:2880; R:24; com `12c4 8d4 6e4 3f4`, total 29/48 s.
+Nota sustentada de 3/2 pulsação: BPM:120; R:2; com `3c4`, 3/4 s e um ataque.
+Grade preliminar P_N=180, B=120: alinhamento métrico refina P_N para 360, R=3. Sem exigência métrica, R=3/2 permanece válido. Verificar posições, alturas, ataques e atributos, não apenas duração total. Nenhum caso foi executado por interpretador.
