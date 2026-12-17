@@ -19,7 +19,7 @@ Não executados: ainda não existe interpretador de referência. Durações em u
 | `4c4` | um evento sustentado, 4 |
 | `4(c d e)4` | 12 unidades; uma pulsação quando R:12 |
 
-Exemplo de referência (28 unidades; 3,5 segundos a 120 BPM e DIV:4):
+Exemplo de referência (28 unidades; 3,5 segundos a 120 BPM e R:4):
 ```text
 BPM:120;
 R:4;
