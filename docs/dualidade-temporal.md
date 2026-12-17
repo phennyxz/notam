@@ -74,3 +74,7 @@ São estados de uma mesma expressão, não linguagens distintas. A normalizaçã
 A discretização diz respeito ao tempo nominal; rubato, vibrato, glissando, ataques, caudas e interpretação acústica podem exigir referências próprias e comportamento contínuo. Não se presume equivalência acústica ou artística pela mera equivalência temporal.
 Determinação, positividade, dualidade, reciprocidade, herança, composição, normalização, liberdade autoral e independência constituem os fundamentos desta proposta. A complexidade matemática não deve ser obrigatoriamente transferida ao músico.
 A teoria não depende de plataformas, instrumentos ou implementações. A razão sinalizada e a precedência temporal estão consolidadas conceitualmente; gramática completa, limites e implementação permanecem em desenvolvimento.
+
+## Independência da forma lexical
+
+A escrita compacta, expandida ou com delimitadores auxiliares não modifica as relações desta teoria. A normalização lexical e sintática precede a resolução temporal e não modifica a álgebra. Ver as formas equivalentes na [especificação](especificacao-v0.1.md#63-cabeçalho-compacto-e-flexibilidade-lexical).
