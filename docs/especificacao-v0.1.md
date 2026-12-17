@@ -134,7 +134,7 @@ S 4(gfa)4,4(ae)4
 
 i2 x1 (4e4 s1 s2 8f4 8g4)
 ```
-I/i define/invoca intenção; X/x define/invoca expressão; S/s define/invoca expressões musicais reutilizáveis. Índices iniciam em 1. As referências temporais devem determinar inequivocamente a base conforme a seção 6.1. i2 e x1 são modificadores de estruturas musicais tonais, sem duração própria; s1 insere expressão com duração resolvida no contexto da invocação. O exemplo dura 28 unidades. Intenções e expressões exigem objeto tonal de aplicação, diretamente ou por bloco/referência. Um bloco constituído apenas por modificadores é inválido. A forma exata de vinculação, persistência e restauração de i/x ainda está em revisão.
+I/i define/invoca intenção; X/x define/invoca expressão; S/s define/invoca expressões musicais reutilizáveis. Índices iniciam em 1. As referências temporais devem determinar inequivocamente a base conforme a seção 6.1. i2 e x1 são modificadores de estruturas musicais tonais, sem duração própria; s1 insere expressão com duração resolvida no contexto da invocação. O exemplo dura 28 unidades. Intenções e expressões exigem objeto tonal de aplicação, diretamente ou por bloco/referência. Um bloco constituído apenas por modificadores é inválido. A vinculação ao objeto tonal, a herança por família e a restauração de contexto seguem as regras de seletores de intenção e expressão abaixo; outras formas de persistência permanecem em estudo.
 S pode representar acordes, sequências, paralelismo e repetições; suas magnitudes não sinalizadas são interpretadas no domínio da invocação, preservando sinais internos explícitos; s1^2 repete a expressão referenciada. Referências internas a S podem apontar a itens anteriores ou posteriores; ciclos diretos ou indiretos e índices inexistentes são rejeitados. Não há execução arbitrária de código.
 
 ## 8. Modificadores
@@ -142,3 +142,44 @@ Não há catálogo normativo de efeitos. r e v foram exemplos experimentais, nã
 
 ## 9. Conformidade
 O núcleo estrutural deve ter interpretação inequívoca, duração verificável e referências resolvíveis. Intenção e expressão não garantem síntese idêntica em motores diferentes. Implementadores devem declarar capacidades e não silenciar incompatibilidades. Os casos publicados são especificações de teste, não testes já executados.
+
+## Seletores de intenção e expressão: aglutinação, índice implícito e supressão
+
+I e X são listas independentes, com itens indexados a partir de 1. Os seletores i e x não possuem duração e vinculam-se ao objeto tonal subsequente (evento, bloco ou referência tonal). As formas aglutinadas são abreviações dos seletores existentes, não novos operadores:
+
+| Forma | Expansão |
+|---|---|
+| `ix1` | `i1 x1` |
+| `ix2` | `i2 x2` |
+| `i1x2` | `i1 x2` |
+| `x2i1` | `x2 i1` |
+| `i0` | Ausência explícita de intenção |
+| `x0` | Ausência explícita de expressão |
+| `ix0` | `i0 x0` |
+| `i0x2` | Supressão de intenção e aplicação da expressão 2 |
+
+A forma ixN distribui o mesmo índice N independentemente às duas famílias; não cria uma lista de pares nem exige listas de igual comprimento. Cada índice positivo deve existir na lista correspondente. A aglutinação de seletores distintos preserva a semântica da forma separada. Para evitar ambiguidade, seletores contraditórios da mesma família no mesmo prefixo são rejeitados; redundâncias semanticamente idênticas são admitidas.
+
+i ou x sem índice equivale ao índice 1 somente quando a lista correspondente possui exatamente um item. ix sem índice equivale a i1 x1 somente quando ambas possuem exatamente um item. Lista ausente ou com múltiplos itens torna a seleção implícita irresolúvel. A resolução ocorre após a coleta de todas as declarações globais, inclusive quando as listas aparecem após o uso.
+
+O índice zero é reservado como seletor explícito de ausência, não como item de I/X. i0 e x0 interrompem somente a herança de sua própria família, inclusive se a lista correspondente estiver ausente; ix0 interrompe ambas. A ausência de seletor mantém o contexto herdado; um seletor zero constitui uma decisão explícita e distinta. O escopo explícito mais próximo prevalece por família. Uma seleção positiva interna pode restabelecer o atributo em um escopo suprimido; ao sair do objeto, o contexto exterior é restaurado. A supressão (negativa de aplicação) não inverte o significado do descritor, não exige interpretação acústica neutra e não altera altura, duração, domínio temporal ou outros atributos. Não se atribui função normativa a ! nem a índices negativos. O zero continua inválido como temporizador, índice S ou quantidade de repetição.
+
+Exemplo:
+
+```text
+BPM120 4R4
+I(suave,intenso)
+X(alegre,sereno)
+
+ix1 (4c4 i0 4d4 x0 4e4 ix0 4f4 4g4)
+```
+
+| Evento | Intenção | Expressão |
+|---|---|---|
+| C4 | suave | alegre |
+| D4 | ausente | alegre |
+| E4 | suave | ausente |
+| F4 | ausente | ausente |
+| G4 | suave | alegre |
+
+As regras valem para estruturas S no contexto de invocação, blocos sequenciais e paralelos, sem vazamento entre irmãos. Modificadores, inclusive seletores zero, exigem objeto tonal; não são eventos independentes. A normalização sintática pode expandir aglutinações e índices implícitos, mas deve preservar supressões explícitas e a fonte autoral. A interpretação acústica e as futuras formas de persistência além do objeto continuam abertas.
