@@ -151,3 +151,7 @@ Reconhecer ix como forma dupla quando seguido de índice ou fronteira de seletor
 Ao encerrar um objeto ou bloco interno, restaura-se imediatamente o contexto efetivo de seu bloco superior imediato, separadamente para i e x. Não se retorna necessariamente ao contexto global, nem ao último índice aplicado a um evento interno. Cada entrada de escopo preserva o contexto exterior e cada saída o restaura; não há propagação residual entre irmãos. Se um bloco superior possui supressão explícita, a saída de um bloco interno que reativou um atributo restaura essa supressão. Esta regra vale em qualquer profundidade, para sequências, paralelismo e invocações S.
 
 Exemplo: `I(suave,intenso) X(sereno,alegre) ix1 (4c4 ix2 (4d4 ix0 (4e4 4f4) 4g4) 4a4)`, com referência temporal válida. Os pares de índices efetivos são (1,1), (2,2), (0,0), (0,0), (2,2), (1,1). Zero representa ausência explícita, não um item da lista.
+
+## Metadados externos à gramática musical
+
+Instrumento, clave, afinação instrumental, corda, casa e digitação são informações opcionais que não integram a gramática musical normativa desta revisão. Nenhum novo símbolo é reservado. O mecanismo de associação a documentos, estruturas e eventos permanece em estudo. A resolução da expressão não depende desses metadados. Ver a [especificação](especificacao-v0.1.md#independência-dos-metadados-instrumentais-e-de-apresentação).
