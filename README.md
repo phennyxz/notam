@@ -35,6 +35,10 @@ A composição pode ocupar uma única linha. Listas podem ser delimitadas por pa
 
 Declarações globais podem aparecer antes, depois ou entre expressões completas no nível externo. Referências podem anteceder suas definições, desde que válidas e acíclicas. A ordem das declarações é livre; a ordem dos eventos, dos itens indexados e o escopo dos modificadores continuam significativos. Conflitos globais são erros.
 
+## Seletores compactos I/X
+
+`ix1` equivale a `i1 x1`; `i1x2` e `x2i1` equivalem a `i1 x2`. `i`, `x` e `ix` omitem índices somente quando cada lista solicitada contém um único item. `i0`, `x0` e `ix0` suprimem explicitamente a herança correspondente no objeto tonal, restaurando o contexto exterior ao sair. Zero não é item de lista nem temporizador válido. A supressão não é inversão semântica. Ver a [especificação](docs/especificacao-v0.1.md#seletores-de-intenção-e-expressão-aglutinação-índice-implícito-e-supressão).
+
 ## NOTAL
 
 NOTAL é o ambiente experimental de teste e validação da NOTAM. A primeira versão alpha está em [notal/](notal/README.md). A especificação da linguagem é independente desse ambiente e de qualquer implementação. O NOTAL é consumidor da linguagem, não fonte normativa.
