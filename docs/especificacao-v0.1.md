@@ -88,7 +88,7 @@ Exemplo: BPM48 4.R3 K6c8 determina pulsação de semínima pontuada (3/8), duas 
 
 ## 6.3 Cabeçalho compacto e flexibilidade lexical
 
-Identificadores com complemento de estrutura conhecida admitem justaposição: BPM48, UPM480, R3, 4.R3, K6c8. Dois-pontos são introdutores auxiliares opcionais entre o identificador e seu complemento; ponto e vírgula é terminador explícito opcional quando a estrutura já determina o fim da declaração. Assim BPM120, BPM:120, BPM120; e BPM:120; são equivalentes. Espaços, tabulações e quebras de linha separam unidades lexicais; não alteram a estrutura musical. A capitalização é significativa. O cabeçalho precede o corpo. Não confundir ponto de figura pontuada, ponto decimal ou barra de razão com separadores auxiliares.
+Identificadores com complemento de estrutura conhecida admitem justaposição: BPM48, UPM480, R3, 4.R3, K6c8. Dois-pontos são introdutores auxiliares opcionais entre o identificador e seu complemento; ponto e vírgula é terminador explícito opcional quando a estrutura já determina o fim da declaração. Assim BPM120, BPM:120, BPM120; e BPM:120; são equivalentes. Espaços, tabulações e quebras de linha separam unidades lexicais; não alteram a estrutura musical. A capitalização é significativa. As declarações globais podem ocorrer em qualquer posição externa inequívoca do documento; cabeçalho é um conjunto lógico, não uma posição obrigatória. Não confundir ponto de figura pontuada, ponto decimal ou barra de razão com separadores auxiliares.
 
 Listas I, X e S admitem duas formas: conteúdo delimitado por parênteses externos, ou conteúdo aberto terminado explicitamente por ponto e vírgula ou quebra de linha no nível externo. Dois-pontos após o identificador são opcionais em ambas. Vírgulas separam itens no nível da lista; agrupamentos internos mantêm sua função musical. Na forma aberta, quebras de linha dentro de agrupamentos balanceados ou imediatamente após vírgula são continuação, não término. A forma delimitada por parênteses permite distribuir livremente o texto em uma ou várias linhas. Não é necessária linha em branco entre cabeçalho e corpo. Não se admite uma lista aberta sem limite inequívoco.
 
@@ -106,6 +106,23 @@ A forma parentetizada é candidata à representação sintática canônica, não
 
 Um parser especializado pode normalizar ':' para separação por espaço e ';' para um marcador de fim de declaração, representável por quebra de linha. A transformação deve ser contextual: reconhecer primeiro o identificador, os níveis de agrupamento e a posição do delimitador, preservando o término de listas abertas antes de reduzir espaços. Não substituir caracteres dentro de futuros textos literais ou de outros contextos em que tenham significado próprio. Dois-pontos não autorizam separar componentes arbitrários de um evento. A pontuação auxiliar não introduz operações algébricas. A normalização lexical/sintática preserva a estrutura; a normalização temporal opera depois da resolução semântica. A gramática de textos livres e escapes permanece aberta.
 
+## 6.4 Independência posicional declarativa
+
+A posição de uma declaração global não interfere na resolução da expressão musical, desde que suas dependências sejam determináveis, consistentes e acíclicas. BPM, UPM, R (incluindo figura de pulsação), K/k, I, X e S são declarações globais desta revisão: podem aparecer antes, depois ou entre expressões completas no nível externo do documento. O termo cabeçalho designa o conjunto lógico dessas declarações, não uma região textual obrigatória. Não se admitem declarações globais dentro de blocos musicais ou listas S, nem entre um modificador e seu objeto ou dentro de uma unidade lexical. Mudanças locais de contexto musical são questão distinta, ainda aberta.
+
+O analisador reconhece as declarações e expressões preservando os limites sintáticos, coleta as declarações globais do documento inteiro e mantém a ordem relativa das expressões musicais. Depois valida a consistência das declarações, resolve índices e dependências, aplica heranças e domínios e calcula a composição. Não se exige execução durante a leitura. Referências i, x e s podem anteceder as respectivas definições; referências internas a S podem apontar para itens posteriores ou anteriores, desde que não haja ciclos diretos ou indiretos nem índices inexistentes. A ordem dos itens dentro de cada lista permanece significativa: índices iniciam em 1. A posição e o escopo de aplicação de i/x, a ordem sequencial dos eventos e a hierarquia dos blocos continuam significativos. Declarações não possuem duração e não interrompem a sequência musical.
+
+Declarações globais redundantes devem ser consistentes, nunca prevalecer por serem as últimas. Como regra conservadora desta revisão, declarações repetidas da mesma família só são aceitas quando semanticamente idênticas (inclusive ordem dos itens nas listas); não concatenar listas nem redefinir índices implicitamente. BPM, UPM e R devem satisfazer sua relação matemática quando coexistentes. Conflitos são erros, não mudanças locais de andamento ou tonalidade.
+
+Exemplos equivalentes:
+```text
+BPM120 4R4 K4c4 I(suave,intenso) X(alegre,sereno) S(4(c d e)4,2(g f e)4) i1 x2 (s1 s2)
+```
+```text
+i1 x2 (s1 s2) S(4(c d e)4,2(g f e)4) X(alegre,sereno) I(suave,intenso) K4c4 4R4 BPM120
+```
+A ordenação declarativa é livre; a ordenação composicional é significativa. A normalização sintática pode reunir declarações no início sem alterar a semântica. A fonte autoral permanece preservada.
+
 ## 7. Predefinições
 Identificadores de declaração são distintos do alfabeto tonal por contexto. As listas I, X e S seguem a formas equivalentes da seção 6.3.
 ```text
@@ -118,7 +135,7 @@ S 4(gfa)4,4(ae)4
 i2 x1 (4e4 s1 s2 8f4 8g4)
 ```
 I/i define/invoca intenção; X/x define/invoca expressão; S/s define/invoca expressões musicais reutilizáveis. Índices iniciam em 1. As referências temporais devem determinar inequivocamente a base conforme a seção 6.1. i2 e x1 são modificadores de estruturas musicais tonais, sem duração própria; s1 insere expressão com duração resolvida no contexto da invocação. O exemplo dura 28 unidades. Intenções e expressões exigem objeto tonal de aplicação, diretamente ou por bloco/referência. Um bloco constituído apenas por modificadores é inválido. A forma exata de vinculação, persistência e restauração de i/x ainda está em revisão.
-S pode representar acordes, sequências, paralelismo e repetições; suas magnitudes não sinalizadas são interpretadas no domínio da invocação, preservando sinais internos explícitos; s1^2 repete a expressão referenciada. Como política preliminar, referências internas a S apontam somente a itens anteriormente declarados; ciclos e índices inexistentes são rejeitados. Não há execução arbitrária de código.
+S pode representar acordes, sequências, paralelismo e repetições; suas magnitudes não sinalizadas são interpretadas no domínio da invocação, preservando sinais internos explícitos; s1^2 repete a expressão referenciada. Referências internas a S podem apontar a itens anteriores ou posteriores; ciclos diretos ou indiretos e índices inexistentes são rejeitados. Não há execução arbitrária de código.
 
 ## 8. Modificadores
 Não há catálogo normativo de efeitos. r e v foram exemplos experimentais, não palavras reservadas. M/m é uma proposta de família indexada para efeitos parametrizados com identificadores semânticos padronizados, ainda não aprovada. Escopo, ordenação, caudas acústicas e parâmetros permanecem abertos. Preservar letras disponíveis e preferir famílias extensíveis a alocações individuais.
