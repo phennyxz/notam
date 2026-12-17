@@ -31,6 +31,14 @@ BPM estabelece pulsações por minuto; UPM estabelece unidades de referência po
 
 A composição pode ocupar uma única linha. Listas podem ser delimitadas por parênteses, como `I(suave,intenso)`, ou por terminador, como `I: suave,intenso;`. A normalização lexical preserva os limites de declaração e é independente da normalização temporal.
 
+## Independência posicional declarativa
+
+Declarações globais podem aparecer antes, depois ou entre expressões completas no nível externo. Referências podem anteceder suas definições, desde que válidas e acíclicas. A ordem das declarações é livre; a ordem dos eventos, dos itens indexados e o escopo dos modificadores continuam significativos. Conflitos globais são erros.
+
+## NOTAL
+
+NOTAL é o nome do ambiente experimental de teste e validação da NOTAM, ainda planejado. A especificação da linguagem é independente desse ambiente e de qualquer implementação. O NOTAL será consumidor da linguagem, não fonte normativa.
+
 ## Documentação
 
 - [Especificação v0.1](docs/especificacao-v0.1.md)
