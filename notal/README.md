@@ -22,4 +22,4 @@ A compilação e a experiência no navegador precisam ser confirmadas. Os testes
 
 ## Evolução da especificação
 
-A especificação agora prevê aglutinação de i/x, índices implícitos para listas unitárias e supressão explícita por zero. O núcleo alpha ainda não implementa integralmente essas formas; não interpretar rejeições nesta versão como invalidade normativa. Consultar os casos de conformidade em ../docs/conformidade.md.
+A especificação agora prevê aglutinação de i/x, índices implícitos para listas unitárias e supressão explícita por zero. O núcleo alpha implementa essas formas e suas regras de supressão e restauração nos casos cobertos pelos testes de regressão; isso não representa homologação integral da linguagem. Consultar os casos de conformidade em ../docs/conformidade.md.

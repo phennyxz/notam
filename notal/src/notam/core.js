@@ -60,7 +60,14 @@ export function parseNotam(source){
   function parseExpr(depth=0){
     if(depth>100||++count>20000)fail("Limite estrutural experimental");
     ws();const mods={};let m;
-    while((m=/^([ix])(\d+)(?=\s|\(|\[)/.exec(source.slice(i)))){mods[m[1]]=integer(m[2],"Índice");i+=m[0].length;ws()}
+    const selectors=[];
+    while((m=/^(ix|i|x)(\d*)(?=\s|\(|\[|[ix]\d)/.exec(source.slice(i)))){
+      const digits=m[2];
+      if(digits.length>12|| (digits && !Number.isSafeInteger(Number(digits))))fail("Índice inválido");
+      const index=digits===""?null:Number(digits);
+      for(const family of m[1])selectors.push([family,index]);
+      i+=m[0].length;ws();
+    }
     const start=i;
     const prefix=/^([+-]?)(\d*)/.exec(source.slice(i));const sign=prefix[1]==="-"?-1:prefix[1]==="+"?1:null;
     const magnitude=prefix[2]?integer(prefix[2],"Temporizador"):null;
@@ -83,6 +90,7 @@ export function parseNotam(source){
         node={kind:"tone",groups,sign,magnitude,mods};
       }
     }
+    node.selectors=selectors;
     if(source[i]==="^"){i++;const n=/^\d+/.exec(source.slice(i));if(!n)fail("Repetição inválida");node.repeat=integer(n[0],"Repetição");i+=n[0].length}
     if(!delim(source[i]))fail("Fronteira de expressão inválida: "+source.slice(i,i+20));
     return node;
@@ -99,7 +107,13 @@ export function parseNotam(source){
   const checked=new Set(), visiting=new Set();
   function validateRef(n){
     if(n.kind==="ref")checkDef(n.index);
-    for(const k of ["i","x"])if(n.mods[k]!==undefined&&n.mods[k]>descriptors[k].length)fail("Índice "+k+n.mods[k]+" inexistente");
+    for(const [k,raw] of n.selectors){
+      if(raw===null&&descriptors[k].length!==1)fail("Índice implícito "+k+" irresolúvel");
+      const index=raw===null?1:raw;
+      if(index>descriptors[k].length)fail("Índice "+k+index+" inexistente");
+      if(n.mods[k]!==undefined&&n.mods[k]!==index)fail("Seletores "+k+" contraditórios");
+      n.mods[k]=index;
+    }
   }
   function checkDef(n){if(n<1||n>defs.length)fail("Referência s"+n+" inexistente");if(visiting.has(n))fail("Ciclo em S: s"+n);if(checked.has(n))return;visiting.add(n);visit(defs[n-1],validateRef);visiting.delete(n);checked.add(n)}
   defs.forEach((_,j)=>checkDef(j+1));body.forEach(n=>visit(n,validateRef));
