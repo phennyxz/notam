@@ -107,3 +107,29 @@ BPM120; 4R4; K4c4; I suave, intenso; X alegre, sereno; S 4(c d e)4, 2(g f e)4; i
 BPM120 4R4 K4c4 I: suave, intenso; X: alegre, sereno; S: 4(c d e)4, 2(g f e)4; i1 x2 (s1 s2)
 ```
 As três entradas devem gerar a mesma estrutura semântica: BPM120, razão +4, semínima, Dó maior, 4/4, dois descritores I, dois X, dois S e corpo com s1 seguido de s2. Duração nominal de 18 unidades (9/4 s). Comparar árvores após normalização lexical, não apenas duração. Testar também BPM120, BPM:120, BPM120; e BPM:120; como equivalentes; lista aberta encerrada por quebra de linha; lista fechada distribuída em múltiplas linhas; vírgula de continuação e agrupamentos internos. Rejeitar lista aberta sem término inequívoco, S; antes de conteúdo e delimitadores desequilibrados. Preservar o ponto de 4.R3 e o sinal de R-3. Casos propostos, não executados.
+
+## Independência posicional declarativa
+
+Exemplos equivalentes:
+```text
+BPM120 4R4 K4c4 I(suave,intenso) X(alegre,sereno) S(4(c d e)4,2(g f e)4) i1 x2 (s1 s2)
+```
+```text
+i1 x2 (s1 s2) S(4(c d e)4,2(g f e)4) X(alegre,sereno) I(suave,intenso) K4c4 4R4 BPM120
+```
+
+Ambas as entradas têm a mesma estrutura resolvida e duração de 18 unidades (9/4 s). Casos adicionais:
+
+| Entrada | Resultado esperado |
+|---|---|
+| `4c4 BPM120 R4 4d4` | C4 seguido de D4; 1 s |
+| `s1 S(s2,4c4) BPM120 R4` | Referência antecipada válida; C4, 1/2 s |
+| `s1 S(s2,s1) BPM120 R4` | Inválido: ciclo indireto |
+| `s1 S(s1) BPM120 R4` | Inválido: ciclo direto |
+| `s2 S(4c4) BPM120 R4` | Inválido: índice inexistente |
+| `BPM120 4c4 BPM120 R4` | Redundância consistente; 1/2 s |
+| `BPM120 4c4 BPM90 R4` | Inválido: conflito global |
+| `I(suave,intenso) I(intenso,suave) BPM120 R4 i1 4c4` | Inválido: conflito de lista indexada |
+| `BPM120 R4 (4c4 BPM90 4d4)` | Inválido: declaração dentro de bloco musical |
+
+Testar também inversão de itens I/X/S e inversão de eventos sequenciais: essas alterações não são equivalências posicionais. Os casos são propostas, não testes executados.
