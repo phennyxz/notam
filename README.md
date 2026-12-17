@@ -6,7 +6,7 @@ Linguagem declarativa, formal e algébrica para representar música, independent
 
 A NOTAM existe em favor da música e por seus próprios fundamentos. Sua finalidade é estabelecer uma ligação lógica entre a música e a programação musical, por meio de uma representação simbólica, composicional e matematicamente verificável. Sua definição não depende de qualquer plataforma, produto ou implementação.
 
-**Estado:** rascunho de especificação v0.1, 17/12/2026. Não há interpretador de referência nem garantia de conformidade em produção.
+**Estado:** rascunho de especificação v0.1, 17/12/2026. Há um núcleo experimental no NOTAL, ainda sem garantia de conformidade em produção.
 
 ## Exemplo
 
@@ -37,7 +37,7 @@ Declarações globais podem aparecer antes, depois ou entre expressões completa
 
 ## NOTAL
 
-NOTAL é o nome do ambiente experimental de teste e validação da NOTAM, ainda planejado. A especificação da linguagem é independente desse ambiente e de qualquer implementação. O NOTAL será consumidor da linguagem, não fonte normativa.
+NOTAL é o ambiente experimental de teste e validação da NOTAM. A primeira versão alpha está em [notal/](notal/README.md). A especificação da linguagem é independente desse ambiente e de qualquer implementação. O NOTAL é consumidor da linguagem, não fonte normativa.
 
 ## Documentação
 
