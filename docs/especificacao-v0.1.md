@@ -138,6 +138,7 @@ I/i define/invoca intenção; X/x define/invoca expressão; S/s define/invoca ex
 S pode representar acordes, sequências, paralelismo e repetições; suas magnitudes não sinalizadas são interpretadas no domínio da invocação, preservando sinais internos explícitos; s1^2 repete a expressão referenciada. Referências internas a S podem apontar a itens anteriores ou posteriores; ciclos diretos ou indiretos e índices inexistentes são rejeitados. Não há execução arbitrária de código.
 
 ## 8. Modificadores
+A extensão t/T e a estrutura de transição possuem decisões autorais registradas na seção final desta especificação; o catálogo e a execução permanecem em consolidação.
 Não há catálogo normativo de efeitos. r e v foram exemplos experimentais, não palavras reservadas. M/m é uma proposta de família indexada para efeitos parametrizados com identificadores semânticos padronizados, ainda não aprovada. Escopo, ordenação, caudas acústicas e parâmetros permanecem abertos. Preservar letras disponíveis e preferir famílias extensíveis a alocações individuais.
 
 ## 9. Conformidade
@@ -199,3 +200,26 @@ Se N é a composição, M são seus metadados e R_res é a função de resoluç�
 Por exemplo, em violão de afinação padrão, Mi4 pode ser tocado na primeira corda solta, segunda corda na casa 5 ou terceira corda na casa 9. A expressão 4e4 permanece a mesma. O músico ou adaptador de tablatura escolhe a digitação adequada; uma indicação opcional de corda/casa não substitui a altura escrita. Incompatibilidades instrumentais devem ser sinalizadas pelo adaptador, sem alterar silenciosamente a música.
 
 Metadados devem ser preservados quando possível no intercâmbio; perdas ou incompatibilidades devem ser explicitadas. A ausência de metadados não invalida a composição. A distinção entre composição, interpretação (incluindo I/X) e apresentação instrumental permanece fundamental. A NOTAM não depende de editor, sintetizador ou plataforma.
+
+## Estrutura de transição e técnicas — extensão em consolidação
+
+Decisão autoral de 17/12/2026: a álgebra distingue sucessão `()`, simultaneidade `[]` e transição `{}`. O operador `^N` permanece repetição. Chaves representam domínio relacional ordenado entre estados musicais, não um alias de sequência. A técnica associada determina a propriedade afetada; a estrutura não se restringe a altura ou slide.
+
+São formas aprovadas para a extensão:
+```text
+BPM120 R4
+tS{4e4 4g4 4a4}
+```
+```text
+BPM120 R4
+tS{4(e g a)4}
+```
+Ambas resolvem Mi4, Sol4, Lá4 com duração nominal individual de 1/2 s e relações dirigidas E4→G4 e G4→A4. A herança de duração, domínio e oitava segue as regras existentes; o agrupamento sequencial interno fornece os estados na ordem resolvida. Preservar a fonte, a hierarquia e a proveniência; equivalência relacional não implica identidade da árvore.
+
+A duração nominal de referência dos três estados é 3/2 s, pela soma das durações de origem; esta referência não estabelece ataques efetivos, momento de interpolação ou duração sonora. A definição geral de D(transição), a semântica de chaves desacompanhadas de técnica, ataques/reataques, sustentação final, curvas, pausas, acordes, paralelos, estados de mesma altura e relações com pontos de controle continuam pendentes de decisão. Não interpretar chaves como sequência comum nem assumir interpolação linear. Não inferir pareamentos de vozes ou alturas de acordes. A normalização deve preservar relações e escopos, não apenas eventos achatados.
+
+A família t/T está em consolidação: candidatos ts (staccato), tv (vibrato), tt (tremolo), tS (slide), tN (referência a T). Aplicações individuais, contínuas e relacionais são semanticamente distintas; composições simultâneas e aninhadas, inclusive tSv{4e4 4g4 4a4}, devem ser investigadas sem rejeitar apenas por diferença de natureza dos alvos. Aglutinação de índices/letras, supressão, parâmetros, catálogo extensível e compatibilidade de técnicas ainda exigem formalização. A forma tS(...) da proposta anterior deve ser revista em relação a tS{...}; não se estabelece equivalência automática.
+
+I/i e X/x permanecem descritores autorais independentes. Técnicas pertencem à própria notação Code; interfaces que usam as quatro linhas Code, Letra, Intenção e Expressão não devem acrescentar uma quinta linha. Metadados instrumentais permanecem externos. Capacidade acústica não determina validade estrutural; preservar informação e diagnosticar incompatibilidades.
+
+Estado: decisão estrutural aprovada; extensão gramatical e temporal ainda em consolidação, não implementada nem homologada nesta revisão. A base v0.1 existente continua válida. Ver [registro da extensão](transicoes.md).

@@ -23,3 +23,7 @@ A compilação e a experiência no navegador precisam ser confirmadas. Os testes
 ## Evolução da especificação
 
 A especificação agora prevê aglutinação de i/x, índices implícitos para listas unitárias e supressão explícita por zero. O núcleo alpha implementa essas formas e suas regras de supressão e restauração nos casos cobertos pelos testes de regressão; isso não representa homologação integral da linguagem. Consultar os casos de conformidade em ../docs/conformidade.md.
+
+## Extensão NOTAM em consolidação
+
+A especificação registra a decisão de usar chaves para transições, incluindo `tS{4(e g a)4}`. O ambiente desta revisão não anuncia suporte à extensão t/T ou chaves; consulte [a decisão normativa em consolidação](../docs/transicoes.md). Não confundir exemplos candidatos com funcionalidades implementadas.

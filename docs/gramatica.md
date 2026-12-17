@@ -155,3 +155,14 @@ Exemplo: `I(suave,intenso) X(sereno,alegre) ix1 (4c4 ix2 (4d4 ix0 (4e4 4f4) 4g4)
 ## Metadados externos à gramática musical
 
 Instrumento, clave, afinação instrumental, corda, casa e digitação são informações opcionais que não integram a gramática musical normativa desta revisão. Nenhum novo símbolo é reservado. O mecanismo de associação a documentos, estruturas e eventos permanece em estudo. A resolução da expressão não depende desses metadados. Ver a [especificação](especificacao-v0.1.md#independência-dos-metadados-instrumentais-e-de-apresentação).
+
+## Extensão de transição (esboço em consolidação)
+
+A decisão autoral reserva chaves para transição, não para sucessão. A produção abaixo é candidata e não integra ainda a gramática executável:
+
+```ebnf
+transicao = "{", lista, "}" ;
+slide_transicao = "tS", transicao ;
+```
+
+A integração deve permitir `slide_transicao` como expressão e preservar a herança de blocos internos, os limites de listas S e o balanceamento de chaves em contexto musical. A forma isolada de transição, aplicações técnicas gerais, parâmetros e semântica temporal permanecem em consolidação. Ver [transições](transicoes.md). Não tratar chaves como alias de parênteses.

@@ -170,3 +170,16 @@ Com `BPM120 4R4 I(suave,intenso) X(sereno,alegre) ix1 (4c4 ix2 (4d4 ix0 (4e4 4f4
 ## Independência dos metadados
 
 Casos de conformidade conceituais (sem impor formato de serialização, ainda em estudo): resolver `BPM120 4R4 4e4` sem metadados e com cada uma das indicações de violão padrão (corda 1/casa 0; corda 2/casa 5; corda 3/casa 9). Exigir Mi4, ataque zero, duração nominal 1/2 s e a mesma estrutura em todos os casos. Alterar clave ou instrumento, ou remover os metadados, preserva a resolução. Uma digitação incompatível deve gerar diagnóstico do adaptador, não alteração silenciosa da altura. A reprodução pode variar em timbre. Casos propostos, não executados.
+
+## Transições — casos candidatos ainda não executados
+
+Com BPM120 R4:
+
+| Entrada | Expectativa |
+|---|---|
+| `tS{4e4 4g4 4a4}` | E4→G4→A4; três estados nominais de 1/2 s |
+| `tS{4(e g a)4}` | Mesmas alturas, durações de origem e relações; árvore distinta |
+| `tS{4a4 4g4 4e4}` | Direção inversa |
+| `tS{4e4 4g4` | Delimitador não fechado: erro |
+
+A soma nominal de referência é 3/2 s nos três exemplos completos; não é medição de áudio nem definição geral da duração de transição. Testar ainda composição com técnicas individuais, aninhamento e referências S; decisões sobre ataques, curvas e pareamento de vozes permanecem pendentes. Ver [transições](transicoes.md).

@@ -46,3 +46,7 @@ Consolidadas as formas ixN, iNxM, xMiN, índices implícitos somente para listas
 ## Independência dos metadados instrumentais
 
 Consolidado o princípio de que instrumento, clave, afinação instrumental, corda, casa e digitação são metadados opcionais, sem efeito na resolução algébrica. Podem orientar apresentação e realização acústica. O formato de associação e intercâmbio permanece aberto; não reservar símbolos musicais para tais campos nesta revisão. O princípio não altera as regras I/X nem a independência da NOTAM em relação a aplicações.
+
+## Decisão autoral: transições
+
+Chaves representam transição na álgebra em extensão; parênteses e colchetes conservam seus papéis. As duas formas `tS{4e4 4g4 4a4}` e `tS{4(e g a)4}` são aprovadas quanto à estrutura relacional e herança. Detalhes temporais, catálogo t/T, parâmetros, combinações, gramática integrada e realização ainda exigem consolidação. Técnicas pertencem a Code, não à linha X. Ver [transições](transicoes.md).
