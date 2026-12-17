@@ -42,3 +42,7 @@ NOTAL é o nome do ambiente experimental de teste e validação da NOTAM. A impl
 ## Seletores compactos e supressão
 
 Consolidadas as formas ixN, iNxM, xMiN, índices implícitos somente para listas unitárias e os seletores i0/x0/ix0 como negativa de aplicação, com interrupção explícita de herança e restauração lexical. As listas continuam independentes e indexadas a partir de 1. A ausência não representa inversão de significado. ! e índices negativos não são adotados. A implementação no NOTAL ainda requer atualização e testes.
+
+## Independência dos metadados instrumentais
+
+Consolidado o princípio de que instrumento, clave, afinação instrumental, corda, casa e digitação são metadados opcionais, sem efeito na resolução algébrica. Podem orientar apresentação e realização acústica. O formato de associação e intercâmbio permanece aberto; não reservar símbolos musicais para tais campos nesta revisão. O princípio não altera as regras I/X nem a independência da NOTAM em relação a aplicações.
