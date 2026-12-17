@@ -90,6 +90,20 @@ Grade preliminar P_N=180, B=120: alinhamento métrico refina P_N para 360, R=3. 
 | `UPM480 R4 K4F4` | BPM120; Fá sustenido maior; 4/4; figura da pulsação não determinada |
 | `BPM120 K4c4` | domínio −; figura e duração do compasso não determinadas sem convenção adicional |
 | `BPM0`, `R0`, `0R3`, `K0c8`, `K6c0` | inválidos |
-| `BPM:48;` | sintaxe anterior, não pertence à revisão compacta |
+| `BPM:48;` | equivalente a BPM48 |
 
 A figura de pulsação não altera a resolução física de eventos: com BPM48 4.R3, 1c4 dura 5/12 s e -1c4 dura 5/4 s. Com BPM48 4.R-3, 1c4 dura 5/4 s. A métrica não implica automaticamente acentos, limites de compassos ou validação de anacruse. Preservar K/k e figura ao normalizar. O exemplo de cabeçalho não valida por si uma transcrição musical completa.
+
+## Flexibilidade lexical e escrita linear
+
+Exemplos equivalentes:
+```text
+BPM120 4R4 K4c4 I(suave,intenso) X(alegre,sereno) S(4(c d e)4,2(g f e)4) i1 x2 (s1 s2)
+```
+```text
+BPM120; 4R4; K4c4; I suave, intenso; X alegre, sereno; S 4(c d e)4, 2(g f e)4; i1 x2 (s1 s2)
+```
+```text
+BPM120 4R4 K4c4 I: suave, intenso; X: alegre, sereno; S: 4(c d e)4, 2(g f e)4; i1 x2 (s1 s2)
+```
+As três entradas devem gerar a mesma estrutura semântica: BPM120, razão +4, semínima, Dó maior, 4/4, dois descritores I, dois X, dois S e corpo com s1 seguido de s2. Duração nominal de 18 unidades (9/4 s). Comparar árvores após normalização lexical, não apenas duração. Testar também BPM120, BPM:120, BPM120; e BPM:120; como equivalentes; lista aberta encerrada por quebra de linha; lista fechada distribuída em múltiplas linhas; vírgula de continuação e agrupamentos internos. Rejeitar lista aberta sem término inequívoco, S; antes de conteúdo e delimitadores desequilibrados. Preservar o ponto de 4.R3 e o sinal de R-3. Casos propostos, não executados.
