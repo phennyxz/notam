@@ -78,7 +78,7 @@
       "id": "TA-12",
       "description": "Serialização reversível da representação",
       "status": "PARTIAL",
-      "evidence_and_criterion": "serializeNotam preserva apenas fonte original; não serializa edições de AST"
+      "evidence_and_criterion": "serializeNotamAst cobre árvore e edições do subconjunto testado; combinações completas ainda não homologadas"
     },
     {
       "id": "TA-13",

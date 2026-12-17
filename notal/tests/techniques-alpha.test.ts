@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {parseNotam,serializeNotam} from '../src/notam/core.js';
+import {parseNotam,serializeNotam,serializeNotamAst} from '../src/notam/core.js';
 import {project} from '../src/workstation/notam-panel';
 const parse=(s:string)=>parseNotam('BPM120 R4 '+s);
 
@@ -86,4 +86,28 @@ test('efeitos técnicos não alteram ataques ou alturas nominais',()=>{
  const base=parse('4e4 4g4');const decorated=parse('tsv(4e4) tt(4g4)');
  assert.deepEqual(decorated.events.map(e=>[e.at,e.duration,e.pitches]),base.events.map(e=>[e.at,e.duration,e.pitches]));
  assert.equal(decorated.events.length,2);
+});
+
+test('árvore serializa e recupera semântica, inclusive alterações e declarações',()=>{
+ for(const source of [
+  'BPM120 R4 T: vibrato(rate=5Hz,depth=20ct); I(a) X(b) S(4e4) ix1 t1v(s1)',
+  'BPM120 R4 tS{4(e g a)4}',
+  'BPM48 4.R3 K6c8 3(c d e)4',
+  'BPM120 R4 ts(4c4)^2',
+ ]){
+  const original=parseNotam(source);const restored=parseNotam(serializeNotamAst(original.ast));
+  assert.deepEqual(restored.events,original.events);assert.deepEqual(restored.transitions.map(t=>[t.states,t.relations,t.nominalDuration]),original.transitions.map(t=>[t.states,t.relations,t.nominalDuration]));
+ }
+ const edited=parse('4c4').ast;const first=edited.body[0] as {groups:{tones:string}[]};first.groups[0].tones='d';
+ assert.deepEqual(parseNotam(serializeNotamAst(edited)).events[0].pitches,[62]);
+});
+
+test('corpus NOTAM preserva eventos e relações na serialização estrutural',async()=>{
+ const {readFileSync,readdirSync}=await import('node:fs');
+ for(const file of readdirSync('tests/fixtures/compositions').filter(f=>f.endsWith('.notam'))){
+  const input=parseNotam(readFileSync('tests/fixtures/compositions/'+file,'utf8'));
+  const output=parseNotam(serializeNotamAst(input.ast));
+  assert.deepEqual(output.events,input.events,file);
+  assert.deepEqual(output.transitions.map(t=>[t.states,t.relations,t.nominalDuration]),input.transitions.map(t=>[t.states,t.relations,t.nominalDuration]),file);
+ }
 });

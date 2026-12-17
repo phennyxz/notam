@@ -195,3 +195,37 @@ export function parseNotam(source){
 
 // A serialização preserva integralmente a fonte original; não serializa edições arbitrárias da AST.
 export function serializeNotam(result){if(!result||typeof result.source!=='string')throw Error('Representação NOTAM sem fonte');parseNotam(result.source);return result.source}
+
+/** Serializa a árvore do subconjunto suportado; valida a fonte produzida antes de devolvê-la. */
+export function serializeNotamAst(ast){
+  if(!ast||!Array.isArray(ast.body)||!Array.isArray(ast.definitions)||!ast.declarations||typeof ast.declarations!=='object')throw Error('Árvore NOTAM inválida');
+  const node=n=>{
+    if(!n||typeof n!=='object')throw Error('Nó NOTAM inválido');
+    const selectors=(n.selectors||[]).map(([family,index])=>family+(index===null?'':String(index))).join(' ');
+    const prefix=(n.sign===1?'+':n.sign===-1?'-':'')+(n.magnitude??'');
+    let core;
+    if(n.kind==='tone')core=prefix+(n.groups||[]).map(g=>g.tones+(g.octave??'')).join('');
+    else if(n.kind==='pause')core=prefix+'p';
+    else if(n.kind==='ref')core='s'+n.index;
+    else if(n.kind==='tech')core='t'+(n.atoms||[]).map(a=>a.code??a.index).join('')+node(n.children?.[0]);
+    else if(['seq','par','transition'].includes(n.kind)){
+      const marks=n.kind==='seq'?['(',')']:n.kind==='par'?['[',']']:['{','}'];
+      core=prefix+marks[0]+(n.children||[]).map(node).join(' ')+marks[1]+(n.octave??'');
+    }else throw Error('Nó NOTAM não suportado: '+String(n.kind));
+    return (selectors?selectors+' ':'')+core+(n.repeat===undefined?'':'^'+n.repeat);
+  };
+  const d=ast.declarations, lines=[];
+  if(d.BPM!==undefined)lines.push('BPM'+d.BPM);
+  if(d.UPM!==undefined)lines.push('UPM'+d.UPM);
+  if(d.R!==undefined){
+    const r=d.R;let figure='';
+    if(r.figure!==null){const parts=String(r.figure).split('/').map(Number),a=parts[0],b=parts[1]??1;if(a===1)figure=String(b);else if(a===3&&b%2===0)figure=String(b/2)+'.';else throw Error('Figura não serializável');}
+    lines.push(figure+'R'+(r.sign===-1?'-':'')+r.value);
+  }
+  if(d.K!==undefined){const k=d.K;lines.push((k.mode==='major'?'K':'k')+k.numerator+k.tonic+k.denominator)}
+  for(const key of ['I','X'])if(d[key]!==undefined)lines.push(key+'('+d[key].join(',')+')');
+  if(d.T!==undefined)lines.push('T: '+d.T.map(t=>t.name+(Object.keys(t.params).length?'('+Object.entries(t.params).map(([k,v])=>k+'='+v.value+v.unit).join(',')+')':'')).join(',')+';');
+  if(d.S!==undefined)lines.push('S('+ast.definitions.map(node).join(',')+')');
+  lines.push(ast.body.map(node).join(' '));
+  const result=lines.join('\n');parseNotam(result);return result;
+}

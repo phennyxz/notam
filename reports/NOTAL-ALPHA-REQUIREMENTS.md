@@ -15,7 +15,7 @@ Os 184 requisitos históricos não foram alterados. Esta matriz adicional cobre 
 | TA-09 | Preservar técnica desconhecida com diagnóstico | VERIFIED | tests/techniques-alpha.test.ts: técnica desconhecida |
 | TA-10 | Projeção gráfica sem perda | BLOCKED | Grade/partitura rejeitam explicitamente técnica e transição; sem edição estruturada |
 | TA-11 | Realização acústica experimental | PARTIAL | tests/third/audio-browser.mjs: OfflineAudioContext; dispositivo e todas as combinações não medidos |
-| TA-12 | Serialização reversível da representação | PARTIAL | serializeNotam preserva apenas fonte original; não serializa edições de AST |
+| TA-12 | Serialização reversível da representação | PARTIAL | serializeNotamAst cobre árvore e edições do subconjunto testado; combinações completas ainda não homologadas |
 | TA-13 | Compatibilidade instrumental explícita | BLOCKED | Não existe validador de instrumento para o novo perfil |
 | TA-14 | Compatibilidade de arquivos e som legados | PARTIAL | tests/projection-third.test.ts cobre staccato legado; demais combinações não foram homologadas |
 | TA-15 | Interface Code com edição estrutural | BLOCKED | Painel NOTAM edita texto; grade Code não edita escopos t/T ou transições |

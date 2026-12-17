@@ -38,7 +38,7 @@ for(const [id,area,req,status,detail] of [
  ['SEM-05','semantic','Enarmonia, frequência, transposição e afinação','UNSPECIFIED','Distinção enarmônica e afinação estão em aberto; transposição não possui produção normativa.'],
  ['SEM-06','semantic','Ligadura, dinâmica, articulação e quiálteras','UNSPECIFIED','Sintaxe e semântica específicas não foram formalizadas.'],
  ['TMP-09','temporal','Anacruse, fechamento e mudanças locais de compasso e andamento','UNSPECIFIED','Validação de anacruse e mudanças locais estão em estudo; conflitos globais são erros.'],
- ['INT-01','interoperability','NOTAM → AST → NOTAM','BLOCKED','API expõe árvore e serializa somente a fonte original; edição arbitrária da AST não é serializada.'],
+ ['INT-01','interoperability','NOTAM → AST → NOTAM','BLOCKED','API serializa a árvore do subconjunto implementado; não há garantia de cobertura de todas as estruturas ou de integrações externas.'],
  ['INT-02','interoperability','NOTAM → representação musical → NOTAM','BLOCKED','Projeção da grade é unidirecional e rejeita técnicas/transições que não consegue preservar.'],
  ['INT-03','interoperability','Associação e transporte de metadados instrumentais','BLOCKED','Formato de associação e intercâmbio não especificado; não há interface para comparar instrumentos.'],
  ['INT-04','interoperability','Caixa, Capela, Batuta e Atril','BLOCKED','Integrações e contratos de intercâmbio não estão disponíveis neste repositório.'],
