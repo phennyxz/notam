@@ -70,7 +70,7 @@ Com BPM120 R1:
 | `-(-4c4)` | 1/8 s, seleção absoluta |
 | `(i1 x2)` | inválido, modificadores sem objeto |
 
-Com BPM120 R1 S:4(c d e)4;, s1 -(s1) dura 6 s + 3/8 s. Com BPM120 R4, +4c4 e -1c4 duram 1/2 s, mas +1c4 dura 1/8 s. BPM120 com +2c4 é irresolúvel sem UPM ou R. UPM480 com -2c4 é irresolúvel sem BPM ou R. BPM120 UPM480 com 4c4 é ambíguo, com +4c4 é resolúvel.
+Com BPM120 R1 e declaração `S 4(c d e)4` em linha própria, `s1 -(s1)` dura 6 s + 3/8 s. Com BPM120 R4, +4c4 e -1c4 duram 1/2 s, mas +1c4 dura 1/8 s. BPM120 com +2c4 é irresolúvel sem UPM ou R. UPM480 com -2c4 é irresolúvel sem BPM ou R. BPM120 UPM480 com 4c4 é ambíguo, com +4c4 é resolúvel.
 
 ## Normalização
 
