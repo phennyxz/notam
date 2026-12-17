@@ -19,3 +19,7 @@ A projeção para Code/Partitura é uma cópia de trabalho explícita. A grade h
 O núcleo experimental em src/notam/core.js usa frações BigInt e resolve referências antecipadas, heranças, domínios, acordes, pausas, paralelos, repetições e MDUM. Limites de expansão são experimentais. A vinculação de modificadores a descendentes tonais é uma hipótese de implementação, não alteração da especificação; a semântica final de I/X, letras, mudanças locais e continuidade ainda está em estudo. Descritores livres e equivalência de declarações redundantes complexas não estão plenamente implementados. A figura métrica é exibida no painel; a partitura legada não implementa todos os compassos NOTAM. Não publicar como implementação conforme antes de validar os casos da especificação.
 
 A compilação e a experiência no navegador precisam ser confirmadas. Os testes de núcleo são incluídos para execução local/CI.
+
+## Evolução da especificação
+
+A especificação agora prevê aglutinação de i/x, índices implícitos para listas unitárias e supressão explícita por zero. O núcleo alpha ainda não implementa integralmente essas formas; não interpretar rejeições nesta versão como invalidade normativa. Consultar os casos de conformidade em ../docs/conformidade.md.
