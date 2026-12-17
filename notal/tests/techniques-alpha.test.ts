@@ -81,3 +81,9 @@ test('transição preserva alturas iguais e alteração de direção',()=>{
  const r=parse('tS{4(e g e a)4}');assert.deepEqual(r.transitions[0].relations.map(x=>x.direction),['ascending','descending','ascending']);
  const equal=parse('tS{4c4 4c4}');assert.equal(equal.transitions[0].relations[0].direction,'equal');assert.equal(equal.events.length,2);
 });
+
+test('efeitos técnicos não alteram ataques ou alturas nominais',()=>{
+ const base=parse('4e4 4g4');const decorated=parse('tsv(4e4) tt(4g4)');
+ assert.deepEqual(decorated.events.map(e=>[e.at,e.duration,e.pitches]),base.events.map(e=>[e.at,e.duration,e.pitches]));
+ assert.equal(decorated.events.length,2);
+});
