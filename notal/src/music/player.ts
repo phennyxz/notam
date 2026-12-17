@@ -1,3 +1,4 @@
+import {unitSeconds} from './timing';
 import {SourceEngine} from './source';
 import {TrackMix,readMix} from './mix';
 import {GMEngine} from '../instruments/engines';
@@ -10,7 +11,7 @@ export class ScorePlayer {
  async play(input:Score,onStep:(step:number)=>void=()=>{},loop=false,offset=0){this.stop();const token=this.generation,s=parseScore(input);const context=this.context??=new AudioContext();await context.resume();if(token!==this.generation)return;
  try{this.master=new TrackMix(context,context.destination);for(const t of s.tracks){const m=new TrackMix(context,this.master.input);this.mixers.push(m);const e=t.source?new SourceEngine(context,m.input,t.source):await GMEngine.create(context,m.input);if(token!==this.generation){e.dispose();m.dispose();return}if(e instanceof GMEngine){e.program=t.program;e.percussion=t.drums;}this.engines.push(e)}}catch(e){if(token===this.generation)this.stop();throw e}
  this.updateMix(input);
- const events=timeline({...s,tracks:s.tracks.map(t=>({...t,volume:100}))}),unit=60/s.bpm/4,total=s.steps*unit;let start=context.currentTime-Math.max(0,Math.min(total-.001,offset)),index=0;this.origin=start;this.running=true;
+ const events=timeline({...s,tracks:s.tracks.map(t=>({...t,volume:100}))}),unit=unitSeconds(s),total=s.steps*unit;let start=context.currentTime-Math.max(0,Math.min(total-.001,offset)),index=0;this.origin=start;this.running=true;
  const tick=()=>{if(token!==this.generation)return;let elapsed=context.currentTime-start;if(elapsed>=total){if(!loop){this.stop();onStep(-1);return}for(const e of this.engines)e.stop();start+=Math.floor(elapsed/total)*total;this.origin=start;elapsed=context.currentTime-start;index=0}
  while(index<events.length&&events[index].at<=elapsed){const n=events[index++];const remaining=n.duration-(elapsed-n.at);if(n.velocity>0&&remaining>0){const engine=this.engines[n.track];if(engine instanceof SourceEngine)engine.play(n.pitch,n.velocity,Math.min(10,remaining),n.effects??{});else engine.play(n.pitch,n.velocity,Math.min(10,remaining))}}
  onStep(Math.floor(elapsed/unit))};this.timer=setInterval(tick,15);tick()}
