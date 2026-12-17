@@ -78,3 +78,7 @@ A teoria não depende de plataformas, instrumentos ou implementações. A razão
 ## Independência da forma lexical
 
 A escrita compacta, expandida ou com delimitadores auxiliares não modifica as relações desta teoria. A normalização lexical e sintática precede a resolução temporal e não modifica a álgebra. Ver as formas equivalentes na [especificação](especificacao-v0.1.md#63-cabeçalho-compacto-e-flexibilidade-lexical).
+
+## Independência posicional das referências globais
+
+BPM, UPM e R podem ocorrer antes, depois ou entre expressões completas no nível externo. As referências físicas são resolvidas após a coleta global e a validação de consistência; sua posição textual não altera as durações. A ordem dos eventos e a precedência dos seletores locais continuam significativas. Declarações globais conflitantes não representam mudanças de andamento. Ver a [especificação](especificacao-v0.1.md#64-independência-posicional-declarativa).
