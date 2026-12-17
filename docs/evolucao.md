@@ -7,7 +7,7 @@ Identidade e pronúncia; duração frontal; alfabeto cromático cCdDefFgGaAb; pa
 Parênteses sequenciais e colchetes simultâneos; herança de atributos; ^ como repetição; índices a partir de 1; temporizadores escritos inteiros; referências S acíclicas e anteriores. Estas convenções estão documentadas para revisão, não congeladas como padrão estável.
 
 ## Pendências prioritárias
-1. Fechamento de compassos/ciclos: agrupamento métrico, anacruse e validação.
+1. Fechamento de compassos/ciclos: agrupamento métrico implícito, acentuação, anacruse e validação; K/k e figura da pulsação já declarados.
 2. Continuidade: ligaduras, legato, glissando, ataque e sustentação.
 3. Escopo e precedência restantes: vinculação e persistência de i/x, repetição; política para ramos paralelos desiguais.
 4. Efeitos: catálogo fixo versus predefinições, proposta M/m, parâmetros e unidades; não reservar r/v antes de decisão.
@@ -23,4 +23,8 @@ Preservar símbolos livres; usar famílias indexadas e identificadores compostos
 
 R substitui DIV e T. |R|=UPM/BPM, sinal seleciona domínio; BPM isolado implica negativo, UPM isolado positivo, sem impor razão unitária. Se ambas as frequências coexistem sem R, a magnitude é dedutível, o sinal não. Seletores locais são absolutos; magnitude e domínio são herdados independentemente; S resolve no contexto de invocação. Intenções e expressões são modificadores de estruturas tonais, não expressões autônomas. Ordem textual de tons não altera as alturas simultâneas. Normalização temporal e compatibilização métrica são distintas; uma frequência maior pode representar razões sustentadas sem novos operadores. Ver [Teoria da Dualidade Temporal](dualidade-temporal.md).
 
-Permanecem abertas: sintaxe completa de cabeçalhos, vinculação e persistência de modificadores, mudanças de andamento/referência, continuidade, métrica e limites computacionais. UTR e MDUM são conceitos, não cabeçalhos normativos nesta revisão. Não introduzir frações literais no temporizador frontal. Preservar fonte autoral e equivalência estrutural. As regras são conceitualmente consolidadas, não constituem uma versão estável nem testes executados.
+Permanecem abertas: sintaxe completa de listas e delimitação do cabeçalho, vinculação e persistência de modificadores, mudanças de andamento/referência, continuidade, métrica e limites computacionais. UTR e MDUM são conceitos, não cabeçalhos normativos nesta revisão. Não introduzir frações literais no temporizador frontal. Preservar fonte autoral e equivalência estrutural. As regras são conceitualmente consolidadas, não constituem uma versão estável nem testes executados.
+
+## Revisão de 17/12/2026
+
+Cifra algébrica musical como descrição da linguagem, sem mudança de identidade. Cabeçalho compacto por justaposição de complementos fixos (BPM48, UPM480, 4.R3, K6c8); abandonados dois-pontos e ponto e vírgula como delimitadores. K/k combina modo, tônica e compasso; prefixo de R declara a figura da pulsação sem modificar a razão sinalizada. O ponto representa figura pontuada. A declaração parcial de tonalidade/compasso, agrupamentos implícitos, mudanças locais, textos livres e instrumentação/clave permanecem em estudo; não reservar símbolos adicionais por antecipação. Para listas I/X/S, espaço após o identificador e vírgulas no nível superior constituem convenção de trabalho, não gramática definitiva.
