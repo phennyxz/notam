@@ -12,8 +12,7 @@ A NOTAM existe em favor da música e por seus próprios fundamentos. Sua finalid
 
 ```text
 BPM:120;
-DIV:4;
-T:+;
+R:4;
 I:ataque,intenso;
 X:alegre,eufórico;
 S:4(gfa)4,4(ae)4;
@@ -21,11 +20,11 @@ S:4(gfa)4,4(ae)4;
 i2 x1 4e4 s1 s2 8f4 8g4
 ```
 
-A composição tem 28 unidades temporais (3,5 segundos nominais a 120 BPM com DIV:4). As referências s1 e s2 inserem acordes de quatro unidades cada.
+A composição tem 28 unidades temporais (3,5 segundos nominais a 120 BPM com R:4). As referências s1 e s2 inserem acordes de quatro unidades cada.
 
 ## Fundamento temporal
 
-A unidade temporal de referência (UTR) pode ser declarada diretamente em segundos ou derivada de UPM (unidades de referência por minuto) ou BPM × DIV. Declarações suficientes e consistentes devem determinar uma única referência positiva. O temporizador inteiro não nulo admite dois domínios: positivo, multiplicativo; negativo, divisivo. O sinal pode ser herdado do contexto. As durações resolvidas são positivas e podem ser racionais; a normalização produz uma grade inteira comum (MDUM). T:+ e T:- são propostas de sintaxe para estabelecer o domínio.
+BPM estabelece pulsações por minuto; UPM estabelece unidades de referência por minuto. R é a razão sinalizada: |R|=UPM/BPM; positivo seleciona multiplicação da unidade UPM, negativo seleciona divisão da pulsação BPM. Sem R, BPM isolado implica domínio divisivo e UPM isolado implica multiplicativo, sem inventar a frequência faltante. Sinais locais selecionam domínios absolutos. As durações são resolvidas racionalmente e podem ser normalizadas em uma grade inteira comum (MDUM). A compatibilidade métrica é adicional quando requerida.
 
 ## Documentação
 
