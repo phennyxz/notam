@@ -1,6 +1,6 @@
 # Corpus de exemplos t/T — proposta normativa pendente de aprovação
 
-Todos os exemplos são candidatos, não executados por um interpretador t/T. Salvo indicação, cada código é precedido por `BPM120 R4`; assim cada temporizador 4 vale 1/2 segundo. Eventos usam `nota@início/duração` em segundos racionais; `CEG` é acorde simultâneo, `{s,v,t}` são qualificações candidatas e `{S}` é relação. As representações gráficas são expectativas de adaptadores e não garantem glifos normativos. Em casos inválidos, “nenhum” significa que a composição inteira é rejeitada, não que trechos parciais sejam executados. Os campos “instrumento” descrevem compatibilidade de execução, não impõem instrumento ao token.
+Revisão de `e7c8600`: os 57 exemplos originais mantêm seus IDs; EX-44, EX-48, EX-54, EX-55 e EX-56 tiveram resultados revisados. Todos os exemplos são candidatos, não executados por um interpretador t/T. Salvo indicação, cada código é precedido por `BPM120 R4`; assim cada temporizador 4 vale 1/2 segundo. Eventos usam `nota@início/duração` em segundos racionais; `CEG` é acorde simultâneo, `{s,v,t}` são qualificações candidatas e `{S}` é relação. As representações gráficas são expectativas de adaptadores e não garantem glifos normativos. Em casos inválidos, “nenhum” significa que a composição inteira é rejeitada, não que trechos parciais sejam executados. Os campos “instrumento” descrevem compatibilidade de execução, não impõem instrumento ao token.
 
 ### EX-01 · Individual
 
@@ -389,14 +389,14 @@ Todos os exemplos são candidatos, não executados por um interpretador t/T. Sal
 - **Representação esperada:** acorde marcado.
 - **Instrumento / execução:** não aplicável.
 
-### EX-44 · Inválido
+### EX-44 · Composição por índice e código
 
 - **Código:** `BPM120 R4 t1v(4c4) T: vibrato;`
-- **Interpretação:** índice e código não se aglutinam.
-- **Escopo:** prefixo.
-- **Eventos esperados:** nenhum: erro sintático.
-- **Representação esperada:** prefixo marcado.
-- **Instrumento / execução:** não aplicável.
+- **Interpretação:** referência 1 e código v denotam vibrato; redundância idêntica, preservada na fonte.
+- **Escopo:** mesmo evento C4.
+- **Eventos esperados:** C@0/1/2{v}; lista autoral [1,v].
+- **Representação esperada:** vibrato em Code, origem e duplicação preservadas.
+- **Instrumento / execução:** capacidade de vibrato a avaliar.
 
 ### EX-45 · Inválido
 
@@ -425,14 +425,14 @@ Todos os exemplos são candidatos, não executados por um interpretador t/T. Sal
 - **Representação esperada:** valor marcado.
 - **Instrumento / execução:** não aplicável.
 
-### EX-48 · Inválido
+### EX-48 · Composição de relação e evento
 
 - **Código:** `BPM120 R4 tSv(4c4 4d4)`
-- **Interpretação:** tipos de alvo distintos no mesmo prefixo.
-- **Escopo:** prefixo.
-- **Eventos esperados:** nenhum: erro de combinação.
-- **Representação esperada:** prefixo marcado.
-- **Instrumento / execução:** não aplicável.
+- **Interpretação:** slide C→D e vibrato sobre os dois eventos; sem ordem acústica universal.
+- **Escopo:** S na relação entre eventos, v em cada nota.
+- **Eventos esperados:** C@0/1/2{v}; D@1/2/1/2{v}; C→D{S}.
+- **Representação esperada:** linha relacional e vibrato nas notas, tudo em Code/partitura.
+- **Instrumento / execução:** compatibilidade de instrumento e motor é verificada separadamente.
 
 ### EX-49 · Fronteira
 
@@ -484,27 +484,27 @@ Todos os exemplos são candidatos, não executados por um interpretador t/T. Sal
 - **Código:** `BPM120 R4 T: vibrato(rate=5); t1(4c4)`
 - **Interpretação:** unidade ausente.
 - **Escopo:** parâmetro.
-- **Eventos esperados:** nenhum: erro sintático.
+- **Eventos esperados:** nenhum: erro semântico de unidade do esquema conhecido.
 - **Representação esperada:** valor marcado.
 - **Instrumento / execução:** não aplicável.
 
-### EX-55 · Técnica instrumental fora do perfil
+### EX-55 · Técnica instrumental sem registro instalado
 
 - **Código:** `BPM120 R4 T: hammer_on; t1(4c4 4d4)`
-- **Interpretação:** tentativa de declarar hammer-on, gesto cuja relação entre eventos depende do mecanismo instrumental.
-- **Escopo:** sequência proposta C–D.
-- **Eventos esperados:** nenhum no perfil inicial; `hammer_on` não é identidade registrada. Uma futura extensão precisaria definir alvo, ataque e compatibilidade.
-- **Representação esperada:** diagnóstico em Code, preservando a fonte; não inventar ligação musical.
-- **Instrumento / execução:** possível em instrumentos de cordas adequados; compatibilidade depende da técnica e do instrumento.
+- **Interpretação:** nome candidato a hammer-on; sem registro instalado, sua identidade fica não resolvida.
+- **Escopo:** sequência proposta C–D, sem inferir alvos específicos.
+- **Eventos esperados:** C@0/1/2; D@1/2/1/2; nó opaco de técnica [1, identidade hammer_on], sem realização técnica presumida.
+- **Representação esperada:** fonte e diagnóstico em Code; não inventar ligação musical.
+- **Instrumento / execução:** possível em cordas adequadas, mas o perfil e o instrumento precisam ser conhecidos.
 
-### EX-56 · Técnica vocal fora do perfil
+### EX-56 · Técnica vocal sem registro instalado
 
 - **Código:** `BPM120 R4 T: falsete; t1(4e4)`
-- **Interpretação:** tentativa de especificar mecanismo de voz.
+- **Interpretação:** nome candidato a mecanismo vocal; identidade não resolvida sem registro.
 - **Escopo:** E4.
-- **Eventos esperados:** nenhum no perfil inicial; identidade não registrada, sem rejeitar o conceito musical.
-- **Representação esperada:** diagnóstico com a fonte preservada em Code.
-- **Instrumento / execução:** mecanismo vocal; não há implementação ou sintaxe normativa aprovada.
+- **Eventos esperados:** E@0/1/2; nó opaco [1, identidade falsete], sem efeito sonoro inferido.
+- **Representação esperada:** texto em Code e diagnóstico de capacidade; fonte preservada.
+- **Instrumento / execução:** compatibilidade de mecanismo vocal depende do perfil e executor.
 
 ### EX-57 · Tensões entre realização e validade
 
@@ -514,3 +514,102 @@ Todos os exemplos são candidatos, não executados por um interpretador t/T. Sal
 - **Eventos esperados:** C@0/1/2{s,t}, com árvore s(t(C)); a compatibilidade de realização não está determinada.
 - **Representação esperada:** ambas as indicações em Code/partitura com escopos preservados; diagnóstico de realização não resolvida quando necessário.
 - **Instrumento / execução:** depende do subtipo de tremolo e do executor; a ausência de suporte não invalida sintaticamente a obra.
+
+### EX-58 · Alvos mistos com três códigos
+
+- **Código:** `BPM120 R4 tvsS(4c4 4d4)`
+- **Interpretação:** vibrato e staccato por evento; slide entre eventos.
+- **Escopo:** v/s nas folhas e S na relação C→D.
+- **Eventos esperados:** C@0/1/2{v,s}; D@1/2/1/2{v,s}; C→D{S}.
+- **Representação esperada:** Code preserva `tvsS`; partitura apresenta relação e qualificações.
+- **Instrumento / execução:** combinação acústica pode ser não resolvida mesmo com sintaxe e alvo válidos.
+
+### EX-59 · Código antes de índice
+
+- **Código:** `BPM120 R4 tv1(4c4) T: staccato;`
+- **Interpretação:** v e referência 1=staccato, sem precedência acústica.
+- **Escopo:** C4.
+- **Eventos esperados:** C@0/1/2{v,s}; átomos autorais [v,1].
+- **Representação esperada:** vibrato e ponto, com seletor preservado em Code.
+- **Instrumento / execução:** capacidades independentes devem ser verificadas.
+
+### EX-60 · Índices separados por código
+
+- **Código:** `BPM120 R4 T: vibrato,staccato; t1s2(4c4)`
+- **Interpretação:** [1,s,2] = [v,s,s]; redundância de staccato conservada na fonte.
+- **Escopo:** C4.
+- **Eventos esperados:** C@0/1/2{v,s}; seleção autoral [1,s,2].
+- **Representação esperada:** ponto e vibrato em Code.
+- **Instrumento / execução:** capacidades dependem do motor.
+
+### EX-61 · Índice 12 é um único número
+
+- **Código:** `BPM120 R4 T: staccato,staccato,staccato,staccato,staccato,staccato,staccato,staccato,staccato,staccato,staccato,vibrato; t12v(4c4)`
+- **Interpretação:** [12,v]; ambos apontam vibrato, redundância idêntica.
+- **Escopo:** C4.
+- **Eventos esperados:** C@0/1/2{v}, com fonte [12,v].
+- **Representação esperada:** vibrato e índice 12 preservado em Code.
+- **Instrumento / execução:** verificar suporte a vibrato.
+
+### EX-62 · Não dividir índice inexistente
+
+- **Código:** `BPM120 R4 T: staccato,vibrato; t12(4c4)`
+- **Interpretação:** índice 12 inexistente, não combinação de 1 e 2.
+- **Escopo:** seletor `12`.
+- **Eventos esperados:** nenhum; erro de referência.
+- **Representação esperada:** diagnóstico em Code apontando 12.
+- **Instrumento / execução:** não aplicável.
+
+### EX-63 · Slide descendente
+
+- **Código:** `BPM120 R4 tS(4d4 4c4)`
+- **Interpretação:** relação descendente D→C.
+- **Escopo:** sequência de duas notas.
+- **Eventos esperados:** D@0/1/2; C@1/2/1/2; D→C{S}.
+- **Representação esperada:** relação descendente em Code/partitura.
+- **Instrumento / execução:** curva e compatibilidade não são presumidas.
+
+### EX-64 · Slide com alturas iguais
+
+- **Código:** `BPM120 R4 tS(4c4 4c4)`
+- **Interpretação:** relação com extremos iguais; direção e realização não especificadas.
+- **Escopo:** dois ataques C4 sucessivos.
+- **Eventos esperados:** C@0/1/2; C@1/2/1/2; relação C→C{S}, sem transformar em vibrato ou sustentação.
+- **Representação esperada:** relação preservada e diagnóstico de realização não resolvida.
+- **Instrumento / execução:** depende de definição futura e do executor.
+
+### EX-65 · Perfil qualificado desconhecido
+
+- **Código:** `BPM120 R4 T: ext.exemplo.pizzicato; t1(4c4)`
+- **Interpretação:** nome de perfil sem registro instalado; não executar código nem inferir técnica.
+- **Escopo:** C4.
+- **Eventos esperados:** C@0/1/2 e nó opaco de identidade `ext.exemplo.pizzicato`; sem efeito presumido.
+- **Representação esperada:** texto e aviso em Code; identidade preservada em intercâmbio.
+- **Instrumento / execução:** compatibilidade não determinada sem o perfil.
+
+### EX-66 · Parâmetro de perfil desconhecido
+
+- **Código:** `BPM120 R4 T: ext.exemplo.bend(interval=2st); t1(4c4)`
+- **Interpretação:** forma sintática extensível; sem esquema instalado, nome, unidade e significado ficam não resolvidos.
+- **Escopo:** C4.
+- **Eventos esperados:** C@0/1/2 e nó opaco com parâmetro literal `interval=2st`; não alterar altura.
+- **Representação esperada:** Code conserva texto e apresenta aviso.
+- **Instrumento / execução:** não determinado; nenhum bend é simulado.
+
+### EX-67 · Exclusão por fragmentação
+
+- **Código:** `BPM120 R4 ts(4c4) 4d4 ts(4e4)`
+- **Interpretação:** staccato em C/E e nenhuma técnica em D, sem sintaxe de supressão.
+- **Escopo:** dois nós independentes, não um escopo único com exceção.
+- **Eventos esperados:** C@0/1/2{s}; D@1/2/1/2; E@1/1/2{s}.
+- **Representação esperada:** dois prefixos em Code; hierarquia não normalizada para um único nó.
+- **Instrumento / execução:** sem exigência instrumental específica.
+
+### EX-68 · Zero não é supressão
+
+- **Código:** `BPM120 R4 ts(4c4 t0(4d4))`
+- **Interpretação:** tentativa ainda não autorizada de interromper staccato.
+- **Escopo:** seletor interno `t0`.
+- **Eventos esperados:** nenhum; erro de índice zero, não supressão.
+- **Representação esperada:** erro em Code; nenhuma reescrita automática.
+- **Instrumento / execução:** não aplicável.

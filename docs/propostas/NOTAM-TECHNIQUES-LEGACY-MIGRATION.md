@@ -15,3 +15,7 @@ Não executar migração nesta etapa. A origem é [expressao-grade-legado.md](..
 | slide | `S` / relação slide | Não automática: legado altera detune por nota | Intervalo em semitons, direção, alvo, duração, instrumentos | Motor aplica rampa de detune; proposta exige dois eventos explícitos | Preservar legado; só sugerir relação quando origem e destino forem identificáveis e aprovados |
 
 O comportamento `staccato`/`legato` acima advém de `timeline` em `music/score.ts`; `accent` atua na velocidade, enquanto dinâmica é interpolada em `applyExpression`; os motores podem tratar efeitos de forma diferente. Uma conversão reversível deve transportar os campos originais, versão e perda conhecida, incluindo o caso de intensidade zero, e comparar os tempos e parâmetros efetivos; nome semelhante não garante equivalência acústica. Não se prometem execuções idênticas entre sintetizadores.
+
+## Efeito da revisão
+
+Misturar técnica por evento e relação em um mesmo prefixo não significa que o slide legado tenha origem e destino inferíveis: um antigo `slide` por nota permanece sem mapeamento automático. A aglutinação por índices e letras também não autoriza presumir que parâmetros de dois eventos legados sejam iguais. A ausência de supressão textual aprovada impede representar algumas interrupções de escopo sem fragmentação; preservar os intervalos legados até existir operação revisada. Esta seção revisa a proposta `e7c8600`, sem migrar nenhum arquivo.
