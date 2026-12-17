@@ -32,7 +32,7 @@ test('texto de X é preservado sem truncamento e pode ser editado e recuperado',
  const text='suave '+ 'a'.repeat(400);
  const score=project(parseNotam(`BPM120 4R4 X(${text}) x1 4c4`));
  assert.equal(score.tracks[0].expressions?.[0].text,text);
- score.tracks[0].expressions![0]={...score.tracks[0].expressions![0],text:'sereno & claro'} as typeof score.tracks[0].expressions[0];
+ score.tracks[0].expressions![0]={step:0,offset:0,duration:4,intensity:0,text:'sereno & claro'};
  assert.equal(parseScore(JSON.parse(JSON.stringify(score))).tracks[0].expressions?.[0].text,'sereno & claro');
 });
 

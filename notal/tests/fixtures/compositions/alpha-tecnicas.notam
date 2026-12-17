@@ -1,0 +1,4 @@
+BPM120 R4
+T: vibrato(rate=5Hz,depth=20ct);
+I(suave) X(sereno)
+ix1 (ts(4e4) t1(4g4) tt(4a4) tSv{4e4 4g4 4a4})
