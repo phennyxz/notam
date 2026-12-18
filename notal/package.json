@@ -6,7 +6,23 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "test:lexical": "node tests/homologacao/audit.mjs lexical",
+    "test:syntax": "node tests/homologacao/audit.mjs syntax",
+    "test:semantic": "node tests/homologacao/audit.mjs semantic",
+    "test:techniques": "node tests/homologacao/audit.mjs techniques",
+    "test:temporal": "node tests/homologacao/audit.mjs temporal",
+    "test:interoperability": "node tests/homologacao/audit.mjs interoperability",
+    "test:robustness": "node tests/homologacao/audit.mjs robustness",
+    "test:performance": "node tests/homologacao/audit.mjs performance",
+    "test:browser": "node tests/third/browser.mjs",
+    "test:coverage": "node --import tsx --experimental-test-coverage --test --test-coverage-include=src/notam/core.js tests/*.test.ts tests/third/*.test.mjs",
+    "test:all": "npm test && npm run test:third && node tests/homologacao/audit.mjs",
+    "test:third": "node --test tests/third/*.test.mjs",
+    "test:third:performance": "node --expose-gc tests/third/performance.mjs",
+    "test:third:browser": "node tests/third/browser.mjs",
+    "test:audio": "node tests/third/audio-browser.mjs",
+    "test:techniques:browser": "node tests/third/techniques-browser.mjs"
   },
   "devDependencies": {
     "vite": "^6.0.0",

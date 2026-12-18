@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {parseNotam as parse} from '../../src/notam/core.js';
+const events=s=>parse('BPM120 R4 '+s).events.map(({at,duration,pitches,intention,expression})=>({at,duration,pitches,intention,expression}));
+test('S aberta iniciada por bloco e S fechada preservam itens',()=>assert.deepEqual(events('S (1c4),1d4; s1 s2'),events('S(1c4,1d4) s1 s2')));
+test('herança de duração e oitava, com sobreposição local',()=>assert.deepEqual(events('1(c 2(d e5)3 f)4'),events('1c4 2d3 2e5 1f4')));
+test('S resolvida no domínio da chamada e sinal interno prevalece',()=>{const r=parse('BPM120 R1 S(4(c -2d)4) s1 -(s1)');assert.deepEqual(r.events.map(e=>e.duration),['2','1/4','1/8','1/4'])});
+test('acorde, paralelo, repetição, referências e seletores',()=>{const r=parse('BPM120 R4 I(a) X(b) S([1ceg4 1(c d)4]) ix1 s1^2');assert.equal(r.total,'1/2');assert.deepEqual(r.events.map(e=>e.pitches),[[60,64,67],[60],[62],[60,64,67],[60],[62]]);assert.ok(r.events.every(e=>e.intention==='a'&&e.expression==='b'))});
+test('posições, domínios, lista e pontuação equivalentes',()=>{const a='BPM120 R4 I(a) X(b) S(1c4,1d4) ix1 (s1 s2)';const b='ix1 (s1 s2) S: 1c4,1d4; X(b) I(a) R4 BPM:120;';assert.deepEqual(parse(a).events,parse(b).events)});
+test('fronteiras e símbolos proibidos',()=>{for(const s of ['BPM120 R4 1c4*2','BPM120 R4 1c4@2','BPM120 R4 (1c4]','BPM120 R4 1c4^0','BPM120 R4 1p4','BPM120 R4 S(1c4) s0','BPM120 R4 1c4 BPM90'])assert.throws(()=>parse(s),s)});
+test('sementes: duração e alturas de sequência de eventos',()=>{for(const initial of [1,42,1234567,0xdeadbeef]){let seed=initial;for(let round=0;round<50;round++){const notes=[];for(let k=0;k<20;k++){seed=(Math.imul(seed,1664525)+1013904223)>>>0;notes.push('cdefgab'[seed%7])}const r=parse('BPM120 R4 1('+notes.join(' ')+')4');assert.equal(r.total,'5/2');assert.deepEqual(r.events.map(e=>e.pitches[0]),notes.map(n=>({c:60,d:62,e:64,f:65,g:67,a:69,b:71})[n]))}}});
