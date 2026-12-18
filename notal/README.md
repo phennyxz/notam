@@ -1,6 +1,6 @@
 # NOTAL — alpha experimental
 
-Ambiente independente de teste e validação da NOTAM. Base de interface adaptada do editor Capela, sem alterar o repositório de origem. A especificação em ../docs é a autoridade, não a aplicação.
+Ambiente independente de teste e validação do Scripton (antigo NOTAM). Base de interface adaptada do editor Capela, sem alterar o repositório de origem. A [especificação única do Scripton](https://github.com/phennyxz/scripton/blob/main/README.md) é a autoridade, não a aplicação.
 
 ## Executar
 
@@ -22,11 +22,14 @@ A compilação e a experiência no navegador precisam ser confirmadas. Os testes
 
 ## Evolução da especificação
 
-A especificação agora prevê aglutinação de i/x, índices implícitos para listas unitárias e supressão explícita por zero. O núcleo alpha implementa essas formas e suas regras de supressão e restauração nos casos cobertos pelos testes de regressão; isso não representa homologação integral da linguagem. Consultar os casos de conformidade em ../docs/conformidade.md.
+A especificação agora prevê aglutinação de i/x, índices implícitos para listas unitárias e supressão explícita por zero. O núcleo alpha implementa essas formas e suas regras de supressão e restauração nos casos cobertos pelos testes de regressão; isso não representa homologação integral da linguagem. Consultar os casos de conformidade em https://github.com/phennyxz/scripton/blob/main/README.md.
 
-## Extensão NOTAM em consolidação
+## Extensão de técnicas e transições do Scripton
 
-A especificação registra a decisão de usar chaves para transições, incluindo `tS{4(e g a)4}`. O núcleo experimental reconhece o perfil inicial t/T e transições monofônicas; a grade ainda não projeta essas estruturas e a realização sonora usa um perfil experimental explicitamente identificado; consulte [a decisão normativa em consolidação](../docs/transicoes.md). Não confundir exemplos candidatos com funcionalidades implementadas.
+A especificação registra a decisão de usar chaves para transições, incluindo `tS{4(e g a)4}`. O núcleo experimental reconhece o perfil inicial t/T e transições monofônicas; a grade ainda não projeta essas estruturas e a realização sonora usa um perfil experimental explicitamente identificado; consulte [a decisão normativa em consolidação](https://github.com/phennyxz/scripton/blob/main/README.md). Não confundir exemplos candidatos com funcionalidades implementadas.
 
 
 O painel NOTAM oferece 16 exemplos. O slide usa um perfil opcional de interpolação linear e sustentação final, uma escolha experimental do motor, não regra normativa; staccato, vibrato e tremolo também utilizam valores experimentais. A projeção para Code/Partitura rejeita técnicas/transições até que possa preservá-las. Veja [API e limites](../docs/notal-api.md).
+
+
+Os nomes internos e a extensão `.notam` foram mantidos nesta migração documental. Alterações de conformidade, inclusive t0, exigem testes separados.
