@@ -224,3 +224,8 @@ Casos propostos, não executados. Com BPM120 R4:
 | `ts(4(e f 8d 8a)4)` | quatro eventos qualificados por staccato, conforme extensão técnica |
 
 Substituir os espaços entre filhos por tabulações ou quebras de linha, ou multiplicar os espaços, deve preservar a estrutura. Não remover espaços obrigatórios na normalização. Comparar árvores e alturas, não apenas duração.
+
+
+## Esclarecimentos de escopo e listas — casos propostos
+
+Com BPM120 4R-1, `ts(4e4 4f4 8d4 8a4)`, `ts(4(e f)4 8(d a)4)` e `ts(4(e f 8(d a))4)` têm quatro eventos com magnitudes 4,4,8,8, oitava 4, staccato e total nominal 3/8 s; árvores distintas. `ts(tS{8a4 8c4} 8d4 8f4)` qualifica todos os eventos por staccato e apenas A4→C4 por slide; não pressupõe execução sonora. `ts(4c4 t0(4d4 tv(4e4)) 4f4)` tem qualificações s, nenhuma herdada, v, s. `t0(4c4)` é válido sem T. `T(legato,pizzicato)` e `T: legato,pizzicato;` definem a mesma lista. `S(4(e f)4 8(a b)4,4(c d e)5)` possui dois itens, o primeiro com quatro eventos. `BPM120;4R-1;T(legato);t1(4c4);4d4` equivale à forma com quebras de linha externas no lugar dos pontos e vírgulas. Comparar estrutura, escopos e referências; não presumir execução acústica nem homologação. Casos não executados.
