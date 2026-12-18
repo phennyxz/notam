@@ -1,6 +1,6 @@
 # Gramática preliminar (não normativa)
 
-Esboço EBNF para orientar o futuro analisador; não é uma gramática completa ou executável. Espaços separam filhos; não separam grupos tonais de um mesmo evento. A análise léxica precisa preservar capitalização e distinguir declarações globais de expressões musicais, independentemente da posição.
+Esboço EBNF para orientar o futuro analisador; não é uma gramática completa ou executável. Entre filhos musicais distintos dentro de blocos é obrigatório um separador de espaço em branco: um ou mais espaços, tabulações ou quebras de linha. No corpo externo, ponto e vírgula também separa estruturas completas, como uma quebra de linha. Não separar por espaço os componentes internos de um evento tonal (temporizador, grupos de tons e oitavas), nem os sufixos e prefixos contíguos exigidos pela gramática. A justaposição de tons dentro do evento representa simultaneidade; dígitos após tons são lidos como oitava, não como temporizador do próximo evento. Não inserir fronteiras por inferência da intenção autoral. Delimitadores estruturais e separadores de listas declarativas conservam suas funções próprias. A análise léxica precisa preservar capitalização e distinguir declarações globais de expressões musicais, independentemente da posição.
 
 ```ebnf
 tom = "c" | "C" | "d" | "D" | "e" | "f" | "F" | "g" | "G" | "a" | "A" | "b" ;
@@ -8,7 +8,7 @@ digito = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
 inteiro = digito, { digito } ;
 sinal = "+" | "-" ;
 duracao = [ sinal ], inteiro ;
-oitava = inteiro ;
+oitava = [ "-" ], inteiro ;
 grupo = tom, { tom }, [ oitava ] ;
 evento = [ duracao ], ( "p" | grupo, { grupo } ) ;
 sequencial = "(", lista, ")" ;
@@ -22,9 +22,13 @@ seletor_simples = ("i" | "x"), [ indice_ix ] ;
 indice_ix = "0" | inteiro ;
 expressao = { modificador, espaco }, ( evento | bloco | referencia | dominio_local ), [ "^", inteiro ] ;
 lista = expressao, { espaco, expressao } ;
+espaco = branco, { branco } ;
+branco = " " | ? tabulação ? | ? quebra de linha ? ;
 ```
 
-Restrições semânticas: temporizador inteiro não nulo, sem frações ou decimais na escrita; duração resolvida racional positiva; índices de S e repetições positivos; índices de i/x não negativos, com zero reservado à supressão; resolver herança antes de calcular duração. Agrupar tons contíguos maximamente até a oitava ou fim do evento; a produção grupo isoladamente admite partições equivalentes, que o lexer deve eliminar. Rejeitar valores ausentes sem herança. Oitavas negativas, limites numéricos, separadores precisos (incluindo quebras de linha), escopo de modificadores, gramática de cabeçalho e modificadores ainda não estão fechados. Modificadores i/x exigem objeto tonal (evento, bloco ou referência que contenha tons); blocos exclusivamente de modificadores e modificadores sem objeto são inválidos. A herança de i/x é resolvida por família no objeto tonal, com restauração ao sair; outras formas de persistência permanecem abertas. Não usar esta gramática como promessa de compatibilidade futura.
+Restrições semânticas: temporizador inteiro não nulo, sem frações ou decimais na escrita; duração resolvida racional positiva; índices de S e repetições positivos; índices de i/x não negativos, com zero reservado à supressão; resolver herança antes de calcular duração. Agrupar tons contíguos maximamente até a oitava ou fim do evento; a produção grupo isoladamente admite partições equivalentes, que o lexer deve eliminar. Rejeitar valores ausentes sem herança. Limites computacionais de implementação, a gramática integrada de cabeçalho, descritores e modificadores ainda não está fechada. Modificadores i/x exigem objeto tonal (evento, bloco ou referência que contenha tons); blocos exclusivamente de modificadores e modificadores sem objeto são inválidos. A herança de i/x é resolvida por família no objeto tonal, com restauração ao sair; outras formas de persistência permanecem abertas. Não usar esta gramática como promessa de compatibilidade futura.
+
+O índice de oitava é absoluto e admite zero e negativos, inclusive em sufixos de blocos. O sinal de oitava deve estar contíguo aos dígitos e ao grupo tonal ou delimitador de fechamento; o sinal frontal de duração mantém sua função temporal. `-4c-1` distingue ambos. Espaço separa expressões: `4c0 -4e4` não é uma oitava composta. O temporizador tem magnitude positiva sem teto normativo; zero, frações e decimais continuam inválidos. Oitava ausente requer herança, não valor zero implícito. Ver seção 1 da especificação. A produção continua preliminar; não constitui prova de ausência de colisões.
 
 ## Cabeçalho temporal
 
@@ -45,9 +49,9 @@ Sinal em evento ou bloco seleciona domínio absoluto. Um temporizador sinalizado
 
 ## Cabeçalho compacto e flexibilidade lexical
 
-Identificadores com complemento de estrutura conhecida admitem justaposição: BPM48, UPM480, R3, 4.R3, K6c8. Dois-pontos são introdutores auxiliares opcionais entre o identificador e seu complemento; ponto e vírgula é terminador explícito opcional quando a estrutura já determina o fim da declaração. Assim BPM120, BPM:120, BPM120; e BPM:120; são equivalentes. Espaços, tabulações e quebras de linha separam unidades lexicais; não alteram a estrutura musical. A capitalização é significativa. As declarações globais podem ocorrer em qualquer posição externa inequívoca do documento; cabeçalho é um conjunto lógico, não uma posição obrigatória. Não confundir ponto de figura pontuada, ponto decimal ou barra de razão com separadores auxiliares.
+Identificadores com complemento de estrutura conhecida admitem justaposição: BPM48, UPM480, R3, 4.R3, K6c8. Dois-pontos são introdutores auxiliares opcionais entre o identificador e seu complemento; ponto e vírgula é terminador explícito opcional quando a estrutura já determina o fim da declaração. Assim BPM120, BPM:120, BPM120; e BPM:120; são equivalentes. Espaços, tabulações e quebras de linha separam unidades lexicais. Nas fronteiras obrigatórias entre expressões musicais, sua presença é significativa; substituir um separador por outro equivalente ou variar sua quantidade não altera a estrutura. Remover a fronteira pode alterar o significado ou invalidar a expressão. A capitalização é significativa. As declarações globais podem ocorrer em qualquer posição externa inequívoca do documento; cabeçalho é um conjunto lógico, não uma posição obrigatória. Não confundir ponto de figura pontuada, ponto decimal ou barra de razão com separadores auxiliares.
 
-Listas I, X e S admitem duas formas: conteúdo delimitado por parênteses externos, ou conteúdo aberto terminado explicitamente por ponto e vírgula ou quebra de linha no nível externo. Dois-pontos após o identificador são opcionais em ambas. Vírgulas separam itens no nível da lista; agrupamentos internos mantêm sua função musical. Na forma aberta, quebras de linha dentro de agrupamentos balanceados ou imediatamente após vírgula são continuação, não término. A forma delimitada por parênteses permite distribuir livremente o texto em uma ou várias linhas. Não é necessária linha em branco entre cabeçalho e corpo. Não se admite uma lista aberta sem limite inequívoco.
+Listas I, X, T e S admitem parênteses externos, forma preferencial para explicitar seus limites, ou a forma aberta já prevista quando o término é inequívoco. Dois-pontos após o identificador são opcionais. Vírgulas no nível externo da lista separam itens, que podem ser compostos; em S, cada item pode conter uma sequência de expressões musicais separadas por espaço. Vírgulas internas a agrupamentos não separam itens externos. A quebra de linha e o ponto e vírgula são equivalentes como separadores de estruturas completas no nível externo; dentro de listas abertas, uma quebra após vírgula ou dentro de agrupamento balanceado é continuação. Dentro de blocos musicais, espaços em branco separam filhos, sem atribuir ao ponto e vírgula uma nova operação musical. A indentação não define escopo; a normalização preserva fronteiras e delimitadores. Não converter uma quebra de linha em ponto e vírgula indiscriminadamente dentro de estruturas incompletas.
 
 Exemplos equivalentes:
 ```text
@@ -67,19 +71,20 @@ Um parser especializado pode normalizar ':' para separação por espaço e ';' p
 
 ```ebnf
 lista_declarada = identificador_lista, [ introdutor ], ( lista_fechada | lista_aberta ) ;
-identificador_lista = "I" | "X" | "S" ;
+identificador_lista = "I" | "X" | "T" | "S" ;
+itens = item, { ",", item } ;
 lista_fechada = "(", itens, ")", [ terminador ] ;
 lista_aberta = itens, terminador ;
 terminador = ";" | fim_linha_externo ;
 introdutor = ":" ;
 ```
-Espaços opcionais são tratados lexicalmente nas fronteiras permitidas. A lista fechada possui parênteses próprios, distintos dos blocos musicais internos. Para S, itens são expressões; para I/X, descritores. O lexer deve distinguir a forma aberta que começa por um bloco musical da forma fechada por seu contexto e limites; não escolher silenciosamente entre interpretações distintas. Na forma aberta de S, um parêntese inicial pode pertencer ao primeiro item. Sintaxe de descritores textuais e escapes ainda não fechada.
+Espaços opcionais são tratados lexicalmente nas fronteiras permitidas. A lista fechada possui parênteses próprios, distintos dos blocos musicais internos. Para S, cada item é uma lista de expressões musicais; para I/X/T, descritores da respectiva família. O lexer deve distinguir a forma aberta que começa por um bloco musical da forma fechada por seu contexto e limites; não escolher silenciosamente entre interpretações distintas. Na forma aberta de S, um parêntese inicial pode pertencer ao primeiro item. Sintaxe de descritores textuais e escapes ainda não fechada.
 
 ## Independência posicional declarativa
 
-A posição de uma declaração global não interfere na resolução da expressão musical, desde que suas dependências sejam determináveis, consistentes e acíclicas. BPM, UPM, R (incluindo figura de pulsação), K/k, I, X e S são declarações globais desta revisão: podem aparecer antes, depois ou entre expressões completas no nível externo do documento. O termo cabeçalho designa o conjunto lógico dessas declarações, não uma região textual obrigatória. Não se admitem declarações globais dentro de blocos musicais ou listas S, nem entre um modificador e seu objeto ou dentro de uma unidade lexical. Mudanças locais de contexto musical são questão distinta, ainda aberta.
+A posição de uma declaração global não interfere na resolução da expressão musical, desde que suas dependências sejam determináveis, consistentes e acíclicas. BPM, UPM, R (incluindo figura de pulsação), K/k, I, X, T e S são declarações globais desta revisão: podem aparecer antes, depois ou entre expressões completas no nível externo do documento. O termo cabeçalho designa o conjunto lógico dessas declarações, não uma região textual obrigatória. Não se admitem declarações globais dentro de blocos musicais ou listas declarativas, nem entre um modificador e seu objeto ou dentro de uma unidade lexical. Mudanças locais de contexto musical são questão distinta, ainda aberta.
 
-O analisador reconhece as declarações e expressões preservando os limites sintáticos, coleta as declarações globais do documento inteiro e mantém a ordem relativa das expressões musicais. Depois valida a consistência das declarações, resolve índices e dependências, aplica heranças e domínios e calcula a composição. Não se exige execução durante a leitura. Referências i, x e s podem anteceder as respectivas definições; referências internas a S podem apontar para itens posteriores ou anteriores, desde que não haja ciclos diretos ou indiretos nem índices inexistentes. A ordem dos itens dentro de cada lista permanece significativa: índices iniciam em 1. A posição e o escopo de aplicação de i/x, a ordem sequencial dos eventos e a hierarquia dos blocos continuam significativos. Declarações não possuem duração e não interrompem a sequência musical.
+O analisador reconhece as declarações e expressões preservando os limites sintáticos, coleta as declarações globais do documento inteiro e mantém a ordem relativa das expressões musicais. Depois valida a consistência das declarações, resolve índices e dependências, aplica heranças e domínios e calcula a composição. Não se exige execução durante a leitura. Referências i, x, t e s podem anteceder as respectivas definições; referências internas a S podem apontar para itens posteriores ou anteriores, desde que não haja ciclos diretos ou indiretos nem índices inexistentes. A ordem dos itens dentro de cada lista permanece significativa: índices iniciam em 1. A posição e o escopo de aplicação de i/x/t, a ordem sequencial dos eventos e a hierarquia dos blocos continuam significativos. Declarações não possuem duração e não interrompem a sequência musical.
 
 Declarações globais redundantes devem ser consistentes, nunca prevalecer por serem as últimas. Como regra conservadora desta revisão, declarações repetidas da mesma família só são aceitas quando semanticamente idênticas (inclusive ordem dos itens nas listas); não concatenar listas nem redefinir índices implicitamente. BPM, UPM e R devem satisfazer sua relação matemática quando coexistentes. Conflitos são erros, não mudanças locais de andamento ou tonalidade.
 
@@ -155,6 +160,10 @@ Exemplo: `I(suave,intenso) X(sereno,alegre) ix1 (4c4 ix2 (4d4 ix0 (4e4 4f4) 4g4)
 ## Metadados externos à gramática musical
 
 Instrumento, clave, afinação instrumental, corda, casa e digitação são informações opcionais que não integram a gramática musical normativa desta revisão. Nenhum novo símbolo é reservado. O mecanismo de associação a documentos, estruturas e eventos permanece em estudo. A resolução da expressão não depende desses metadados. Ver a [especificação](especificacao-v0.1.md#independência-dos-metadados-instrumentais-e-de-apresentação).
+
+## Extensão de modificadores e listas
+
+O escopo geral e t0 são definidos na [especificação](especificacao-v0.1.md#modelo-geral-dos-modificadores--esclarecimento-autoral-de-18122026). t0 é seletor de supressão da família, não referência à lista T. Índices positivos e letras convencionadas de t são reconhecidos separadamente; sequência máxima de dígitos é um índice. I/X terão tabelas convencionadas futuras, sem novos tokens aprovados agora. A gramática integrada de seletores mistos e relações que cruzem supressão permanece aberta. Não confundir pendência de execução com ausência de escopo.
 
 ## Extensão de transição (esboço em consolidação)
 

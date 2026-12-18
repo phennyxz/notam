@@ -28,7 +28,7 @@ Para magnitude inteira n>0, D(+n)=n U+=60n/P; D(-n)=U-/n=60/(Bn). Zero é invál
 
 ## Escopo temporal e herança
 
-Os sinais + e - são seletores absolutos, não inversores relativos. O escopo explícito mais próximo prevalece; fechar o bloco restaura o domínio exterior. Um sinal em evento vale para ele; um sinal em temporizador de bloco seleciona o domínio do bloco e fornece a magnitude herdável. Magnitude e domínio são resolvidos independentemente: o temporizador local substitui a magnitude herdada; sem sinal local, herda-se o domínio vigente, inclusive quando o temporizador vem de ancestral com sinal. A magnitude é distribuída antes da resolução física. Sinais não afetam oitavas, índices ou repetições.
+Os sinais + e - são seletores absolutos, não inversores relativos. O escopo explícito mais próximo prevalece; fechar o bloco restaura o domínio exterior. Um sinal em evento vale para ele; um sinal em temporizador de bloco seleciona o domínio do bloco e fornece a magnitude herdável. Magnitude e domínio são resolvidos independentemente: o temporizador local substitui a magnitude herdada; sem sinal local, herda-se o domínio vigente, inclusive quando o temporizador vem de ancestral com sinal. A magnitude é distribuída antes da resolução física. Sinais de domínio temporal não afetam oitavas, índices ou repetições. O sinal posterior de oitava é independente.
 
 Com BPM120 R1, 4(c -(d e) f)4 tem durações 4U+, U-/4, U-/4, 4U+ (total 8,5 U+). Com qualquer cabeçalho que resolva B, -(4(c d e)4), -4(c d e)4 e (-4c4 -4d4 -4e4) são equivalentes. Predefinições S são estruturas simbólicas: temporizadores sem sinal são resolvidos no domínio da invocação; sinais explícitos internos prevalecem nos seus escopos. Não há inversão relativa automática nem sintaxe *-1.
 
@@ -71,9 +71,12 @@ Normalizada: grade comum e temporizadores inteiros positivos.
 São estados de uma mesma expressão, não linguagens distintas. A normalização não exige substituir a escrita original.
 
 ## Limites e princípios
+A magnitude n do temporizador pertence aos inteiros estritamente positivos, sem teto normativo. Para referências físicas positivas e finitas, cada evento com temporizador finito tem duração nominal racional, positiva e finita. No domínio multiplicativo não há duração máxima universal; no divisivo não há menor duração positiva universal. Nem duração zero nem infinita são admitidas. A duração de uma pausa não determina o encerramento da composição; a estrutura musical determina sua continuidade. A duração nominal de um evento tonal não depende de sua perceptibilidade, sustentação instrumental ou realização acústica. Limites de representação, memória, expansão ou reprodução de uma implementação devem ser declarados e diagnosticados, sem arredondamento, truncamento ou substituição silenciosa da fonte ou de sua semântica.
+
+Para B e P fixos, positivos e finitos, D(+n) tende ao infinito e D(-n) tende a zero quando n cresce sem limite, sem atingir esses extremos para qualquer n finito válido.
 A discretização diz respeito ao tempo nominal; rubato, vibrato, glissando, ataques, caudas e interpretação acústica podem exigir referências próprias e comportamento contínuo. Não se presume equivalência acústica ou artística pela mera equivalência temporal.
 Determinação, positividade, dualidade, reciprocidade, herança, composição, normalização, liberdade autoral e independência constituem os fundamentos desta proposta. A complexidade matemática não deve ser obrigatoriamente transferida ao músico.
-A teoria não depende de plataformas, instrumentos ou implementações. A razão sinalizada e a precedência temporal estão consolidadas conceitualmente; gramática completa, limites e implementação permanecem em desenvolvimento.
+A teoria não depende de plataformas, instrumentos ou implementações. A razão sinalizada e a precedência temporal estão consolidadas conceitualmente; gramática completa, limites computacionais e implementação permanecem em desenvolvimento.
 
 ## Independência da forma lexical
 

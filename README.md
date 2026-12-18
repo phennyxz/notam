@@ -39,6 +39,10 @@ Declarações globais podem aparecer antes, depois ou entre expressões completa
 
 `ix1` equivale a `i1 x1`; `i1x2` e `x2i1` equivalem a `i1 x2`. `i`, `x` e `ix` omitem índices somente quando cada lista solicitada contém um único item. `i0`, `x0` e `ix0` suprimem explicitamente a herança correspondente no objeto tonal, restaurando o contexto exterior ao sair. Zero não é item de lista nem temporizador válido. A supressão não é inversão semântica. Ver a [especificação](docs/especificacao-v0.1.md#seletores-de-intenção-e-expressão-aglutinação-índice-implícito-e-supressão).
 
+## Oitavas e duração
+
+Oitavas são inteiros absolutos, inclusive zero e negativos (`4c-1`). A magnitude do temporizador é inteira positiva sem teto normativo; a duração física resolvida é positiva e finita. Pausas longas não encerram a composição. Limites do executor não restringem a validade da linguagem. Ver a [especificação](docs/especificacao-v0.1.md#oitavas-absolutas-e-duração-dos-eventos).
+
 ## NOTAL
 
 NOTAL é o ambiente experimental de teste e validação da NOTAM. A primeira versão alpha está em [notal/](notal/README.md). A especificação da linguagem é independente desse ambiente e de qualquer implementação. O NOTAL é consumidor da linguagem, não fonte normativa.
@@ -64,3 +68,8 @@ Instrumento, clave, corda, casa e digitação são metadados opcionais de aprese
 ## Extensão de transições
 
 A decisão autoral distingue `()` (sucessão), `[]` (simultaneidade) e `{}` (transição). Exemplo aprovado para a extensão: `tS{4(e g a)4}`, equivalente relacionalmente a `tS{4e4 4g4 4a4}`. A semântica temporal completa e a implementação ainda estão pendentes. Ver [Transições e técnicas](docs/transicoes.md).
+
+
+## Modelo de modificadores e listas
+
+I/i, X/x e T/t compartilham seleção por índice e supressão de família (`i0`, `x0`, `t0`). T possui códigos convencionados; I/X terão tabelas futuras. Modificadores abrangem descendentes segundo a natureza da influência e do delimitador. Listas usam vírgulas entre itens compostos; ponto e vírgula equivale à quebra de linha entre estruturas completas. Ver [especificação](docs/especificacao-v0.1.md). Não confundir decisões estruturais com suporte de execução no NOTAL.
