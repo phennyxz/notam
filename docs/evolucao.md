@@ -55,3 +55,8 @@ Chaves representam transição na álgebra em extensão; parênteses e colchetes
 ## Decisão autoral de 18/12/2026: registros absolutos e duração
 
 Oitavas inteiras absolutas, incluindo zero e negativos; não são deslocamentos relativos. Temporizadores com magnitude inteira estritamente positiva sem teto normativo. Duração física resolvida positiva e finita, sem limiar de percepção ou de conveniência musical. Pausa longa não encerra a composição. Limites computacionais permanecem decisões de implementação, não restrições da linguagem. A regra vigente está na seção 1 da [especificação](especificacao-v0.1.md). Gramática e casos propostos foram atualizados; implementação e homologação desta revisão ainda precisam de verificação.
+
+
+## Esclarecimentos autorais após revisão externa — 18/12/2026
+
+A revisão documental externa (DeepSeek) motivou explicitar regras gerais, não criar exceções por combinação: escopo integral e aninhado dos modificadores; T indexável e convencionado; t0 suprime a família técnica com restauração de escopo; futuros catálogos I/X; listas compostas separadas por vírgula; ponto e vírgula equivalente à quebra de linha entre estruturas completas. Ver especificação §§6.3 e modelo geral dos modificadores. Pendências de realização, gramática integrada e compatibilidade permanecem distintas das decisões estruturais. Estes esclarecimentos prevalecem sobre propostas anteriores incompatíveis; não constituem homologação do NOTAL.
