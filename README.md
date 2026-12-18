@@ -68,3 +68,8 @@ Instrumento, clave, corda, casa e digitação são metadados opcionais de aprese
 ## Extensão de transições
 
 A decisão autoral distingue `()` (sucessão), `[]` (simultaneidade) e `{}` (transição). Exemplo aprovado para a extensão: `tS{4(e g a)4}`, equivalente relacionalmente a `tS{4e4 4g4 4a4}`. A semântica temporal completa e a implementação ainda estão pendentes. Ver [Transições e técnicas](docs/transicoes.md).
+
+
+## Modelo de modificadores e listas
+
+I/i, X/x e T/t compartilham seleção por índice e supressão de família (`i0`, `x0`, `t0`). T possui códigos convencionados; I/X terão tabelas futuras. Modificadores abrangem descendentes segundo a natureza da influência e do delimitador. Listas usam vírgulas entre itens compostos; ponto e vírgula equivale à quebra de linha entre estruturas completas. Ver [especificação](docs/especificacao-v0.1.md). Não confundir decisões estruturais com suporte de execução no NOTAL.
