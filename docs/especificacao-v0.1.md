@@ -1,6 +1,6 @@
 # NOTAM v0.1 — especificação preliminar
 
-Data: 17/12/2026. Português brasileiro. Pronúncia: notami.
+Data: 18/12/2026 (revisão de oitavas e duração). Português brasileiro. Pronúncia: notami.
 Notação Ordenada de Tons por Álgebra Musical. Musical qualifica a álgebra e a finalidade da linguagem. A NOTAM existe por seus próprios fundamentos e em favor da música. Seu propósito é estabelecer uma ligação lógica entre a música e a programação musical, permitindo representar, organizar, transformar, validar e interpretar expressões musicais independentemente de plataformas, produtos e implementações.
 
 ## 1. Núcleo
@@ -9,6 +9,15 @@ p representa pausa, sem altura.
 
 Um evento contém temporizador frontal em relação à referência do domínio, um ou mais grupos de tons e respectivas oitavas posteriores. 1e4 é Mi na quarta oitava com duração de uma unidade da referência do domínio. 5p é cinco unidades temporais de silêncio no domínio multiplicativo. Não se emprega posicionamento absoluto @ no núcleo sequencial. A posição resulta da composição.
 Os temporizadores escritos são inteiros não nulos. O domínio selecionado determina multiplicação da unidade UPM ou divisão da pulsação BPM; as durações nominais resolvidas são positivas. Salvo indicação contrária, os exemplos desta especificação usam explicitamente ou por contexto demonstrativo o domínio multiplicativo; as regras de seleção estão na seção 6.1.
+
+
+### Oitavas absolutas e duração dos eventos
+
+Decisão autoral de 18/12/2026.
+
+A oitava é um índice inteiro absoluto (…, -2, -1, 0, 1, 2, …), sem limite normativo de registro. Segue a numeração científica de alturas, na qual cada oitava começa em Dó e termina em Si. O sinal negativo imediatamente posterior ao grupo tonal ou bloco pertence à oitava, não ao domínio temporal nem a uma transposição relativa. Exemplos: `4c0`, `4c-1`, `4ceg-1ce0`, `4(c d e)-2`, `-4c-1`. A herança de oitava aceita os mesmos valores, inclusive zero; ausência de oitava não equivale a zero. Em temperamento igual com Lá4=440 Hz, a oitava -1 vai aproximadamente de 8,18 a 15,43 Hz, abaixo da referência convencional de 20 Hz; isso não fixa afinação normativa nem garante inaudibilidade em todas as condições. A validade tonal independe da faixa auditiva e da capacidade instrumental.
+
+A magnitude n do temporizador pertence aos inteiros estritamente positivos, sem teto normativo. Para referências físicas positivas e finitas, cada evento com temporizador finito tem duração nominal racional, positiva e finita. No domínio multiplicativo não há duração máxima universal; no divisivo não há menor duração positiva universal. Nem duração zero nem infinita são admitidas. A duração de uma pausa não determina o encerramento da composição; a estrutura musical determina sua continuidade. A duração nominal de um evento tonal não depende de sua perceptibilidade, sustentação instrumental ou realização acústica. Limites de representação, memória, expansão ou reprodução de uma implementação devem ser declarados e diagnosticados, sem arredondamento, truncamento ou substituição silenciosa da fonte ou de sua semântica.
 
 ## 2. Acordes
 A justaposição tonal é simultaneidade elementar: 1ceg4 é um acorde de uma unidade. Cada oitava encerra o grupo tonal anterior: 1ceg3ce4 é o Dó maior aberto do violão em afinação padrão (C3 E3 G3 C4 E4). A duração frontal vale para todos os grupos. A ordem textual não altera o conjunto de alturas simultâneas; a organização do acorde decorre das alturas efetivas. A multiplicidade de vozes, duplicações e atributos individuais permanecem abertas.
@@ -50,7 +59,7 @@ Para magnitude inteira n>0, D(+n)=n U+=60n/P; D(-n)=U-/n=60/(Bn). Zero é invál
 
 ### Escopo temporal e herança
 
-Os sinais + e - são seletores absolutos, não inversores relativos. O escopo explícito mais próximo prevalece; fechar o bloco restaura o domínio exterior. Um sinal em evento vale para ele; um sinal em temporizador de bloco seleciona o domínio do bloco e fornece a magnitude herdável. Magnitude e domínio são resolvidos independentemente: o temporizador local substitui a magnitude herdada; sem sinal local, herda-se o domínio vigente, inclusive quando o temporizador vem de ancestral com sinal. A magnitude é distribuída antes da resolução física. Sinais não afetam oitavas, índices ou repetições.
+Os sinais + e - são seletores absolutos, não inversores relativos. O escopo explícito mais próximo prevalece; fechar o bloco restaura o domínio exterior. Um sinal em evento vale para ele; um sinal em temporizador de bloco seleciona o domínio do bloco e fornece a magnitude herdável. Magnitude e domínio são resolvidos independentemente: o temporizador local substitui a magnitude herdada; sem sinal local, herda-se o domínio vigente, inclusive quando o temporizador vem de ancestral com sinal. A magnitude é distribuída antes da resolução física. Os sinais de domínio temporal não afetam oitavas, índices ou repetições. O sinal posterior de oitava tem função própria, conforme a seção 1.
 
 Com BPM120 R1, 4(c -(d e) f)4 tem durações 4U+, U-/4, U-/4, 4U+ (total 8,5 U+). Com qualquer cabeçalho que resolva B, -(4(c d e)4), -4(c d e)4 e (-4c4 -4d4 -4e4) são equivalentes. Predefinições S são estruturas simbólicas: temporizadores sem sinal são resolvidos no domínio da invocação; sinais explícitos internos prevalecem nos seus escopos. Não há inversão relativa automática nem sintaxe *-1.
 
