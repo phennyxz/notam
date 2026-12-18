@@ -8,7 +8,7 @@ digito = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
 inteiro = digito, { digito } ;
 sinal = "+" | "-" ;
 duracao = [ sinal ], inteiro ;
-oitava = inteiro ;
+oitava = [ "-" ], inteiro ;
 grupo = tom, { tom }, [ oitava ] ;
 evento = [ duracao ], ( "p" | grupo, { grupo } ) ;
 sequencial = "(", lista, ")" ;
@@ -24,7 +24,9 @@ expressao = { modificador, espaco }, ( evento | bloco | referencia | dominio_loc
 lista = expressao, { espaco, expressao } ;
 ```
 
-Restrições semânticas: temporizador inteiro não nulo, sem frações ou decimais na escrita; duração resolvida racional positiva; índices de S e repetições positivos; índices de i/x não negativos, com zero reservado à supressão; resolver herança antes de calcular duração. Agrupar tons contíguos maximamente até a oitava ou fim do evento; a produção grupo isoladamente admite partições equivalentes, que o lexer deve eliminar. Rejeitar valores ausentes sem herança. Oitavas negativas, limites numéricos, separadores precisos (incluindo quebras de linha), escopo de modificadores, gramática de cabeçalho e modificadores ainda não estão fechados. Modificadores i/x exigem objeto tonal (evento, bloco ou referência que contenha tons); blocos exclusivamente de modificadores e modificadores sem objeto são inválidos. A herança de i/x é resolvida por família no objeto tonal, com restauração ao sair; outras formas de persistência permanecem abertas. Não usar esta gramática como promessa de compatibilidade futura.
+Restrições semânticas: temporizador inteiro não nulo, sem frações ou decimais na escrita; duração resolvida racional positiva; índices de S e repetições positivos; índices de i/x não negativos, com zero reservado à supressão; resolver herança antes de calcular duração. Agrupar tons contíguos maximamente até a oitava ou fim do evento; a produção grupo isoladamente admite partições equivalentes, que o lexer deve eliminar. Rejeitar valores ausentes sem herança. Limites computacionais de implementação, separadores precisos (incluindo quebras de linha), escopo de modificadores, gramática de cabeçalho e modificadores ainda não estão fechados. Modificadores i/x exigem objeto tonal (evento, bloco ou referência que contenha tons); blocos exclusivamente de modificadores e modificadores sem objeto são inválidos. A herança de i/x é resolvida por família no objeto tonal, com restauração ao sair; outras formas de persistência permanecem abertas. Não usar esta gramática como promessa de compatibilidade futura.
+
+O índice de oitava é absoluto e admite zero e negativos, inclusive em sufixos de blocos. O sinal de oitava deve estar contíguo aos dígitos e ao grupo tonal ou delimitador de fechamento; o sinal frontal de duração mantém sua função temporal. `-4c-1` distingue ambos. Espaço separa expressões: `4c0 -4e4` não é uma oitava composta. O temporizador tem magnitude positiva sem teto normativo; zero, frações e decimais continuam inválidos. Oitava ausente requer herança, não valor zero implícito. Ver seção 1 da especificação. A produção continua preliminar; não constitui prova de ausência de colisões.
 
 ## Cabeçalho temporal
 
