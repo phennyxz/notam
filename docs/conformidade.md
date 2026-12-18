@@ -208,3 +208,19 @@ Casos adicionais propostos, não executados nesta revisão. Usar `BPM120 R4` sal
 | `4p-1` | inválido: oitava explícita em pausa |
 
 Verificar preservação de altura, duração racional, fonte, escopos e continuidade. Restrições de MIDI, áudio, precisão numérica ou recursos devem ser diagnosticadas separadamente de erro normativo. Não exigir execução acústica de eventos extremos para validar sua estrutura.
+
+
+## Fronteiras obrigatórias entre eventos
+
+Casos propostos, não executados. Com BPM120 R4:
+
+| Entrada | Resultado esperado |
+|---|---|
+| `4(e f 8d 8a)4` | E4 F4 D4 A4 sucessivos; magnitudes 4, 4, 8, 8; total 3 s |
+| `4(ef)4` | E4 F4 simultâneos; 1/2 s |
+| `4(e 8d)4` | E4 e D4 sucessivos; 3/2 s |
+| `4(e8d)4` | E8 D4 simultâneos; 1/2 s |
+| `4(e8d8a)4` | E8 D8 A4 simultâneos; 1/2 s |
+| `ts(4(e f 8d 8a)4)` | quatro eventos qualificados por staccato, conforme extensão técnica |
+
+Substituir os espaços entre filhos por tabulações ou quebras de linha, ou multiplicar os espaços, deve preservar a estrutura. Não remover espaços obrigatórios na normalização. Comparar árvores e alturas, não apenas duração.
