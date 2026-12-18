@@ -183,3 +183,28 @@ Com BPM120 R4:
 | `tS{4e4 4g4` | Delimitador não fechado: erro |
 
 A soma nominal de referência é 3/2 s nos três exemplos completos; não é medição de áudio nem definição geral da duração de transição. Testar ainda composição com técnicas individuais, aninhamento e referências S; decisões sobre ataques, curvas e pareamento de vozes permanecem pendentes. Ver [transições](transicoes.md).
+
+
+## Oitavas absolutas e duração sem teto — decisão de 18/12/2026
+
+Casos adicionais propostos, não executados nesta revisão. Usar `BPM120 R4` salvo indicação contrária.
+
+| Entrada | Resultado esperado |
+|---|---|
+| `4c0` | C0, 1/2 s |
+| `4c-1` | C-1, 1/2 s |
+| `4ceg-1ce0` | C-1 E-1 G-1 C0 E0 simultâneos, 1/2 s |
+| `4(c d e)-2` | C-2 D-2 E-2 sucessivos, 3/2 s |
+| `4(c d4 e)0` | C0 D4 E0 sucessivos, 3/2 s |
+| `-4c-1` | C-1, domínio divisivo, 1/8 s |
+| `4c0 -4e4` | C0 e E4 sucessivos, 5/8 s |
+| `2e4` | 1/4 s |
+| `999e4` | 999/8 s, um evento nominal |
+| `-999e4` | 1/1998 s, um evento nominal |
+| `(4c4 999p 4e4)` | ataques em 0 e 1003/8 s, duração total 1007/8 s; pausa não encerra a composição |
+| `9007199254740993e4` | duração exata 9007199254740993/8 s ou diagnóstico explícito de capacidade; não arredondar |
+| `0e4`, `-0e4`, `0p` | inválidos: magnitude zero |
+| `4c-`, `4c-1.5` | inválidos: oitava incompleta ou não inteira |
+| `4p-1` | inválido: oitava explícita em pausa |
+
+Verificar preservação de altura, duração racional, fonte, escopos e continuidade. Restrições de MIDI, áudio, precisão numérica ou recursos devem ser diagnosticadas separadamente de erro normativo. Não exigir execução acústica de eventos extremos para validar sua estrutura.
