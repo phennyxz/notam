@@ -50,3 +50,8 @@ Consolidado o princípio de que instrumento, clave, afinação instrumental, cor
 ## Decisão autoral: transições
 
 Chaves representam transição na álgebra em extensão; parênteses e colchetes conservam seus papéis. As duas formas `tS{4e4 4g4 4a4}` e `tS{4(e g a)4}` são aprovadas quanto à estrutura relacional e herança. Detalhes temporais, catálogo t/T, parâmetros, combinações, gramática integrada e realização ainda exigem consolidação. Técnicas pertencem a Code, não à linha X. Ver [transições](transicoes.md).
+
+
+## Decisão autoral de 18/12/2026: registros absolutos e duração
+
+Oitavas inteiras absolutas, incluindo zero e negativos; não são deslocamentos relativos. Temporizadores com magnitude inteira estritamente positiva sem teto normativo. Duração física resolvida positiva e finita, sem limiar de percepção ou de conveniência musical. Pausa longa não encerra a composição. Limites computacionais permanecem decisões de implementação, não restrições da linguagem. A regra vigente está na seção 1 da [especificação](especificacao-v0.1.md). Gramática e casos propostos foram atualizados; implementação e homologação desta revisão ainda precisam de verificação.
