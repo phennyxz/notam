@@ -1,6 +1,6 @@
 # NOTAL — alpha experimental
 
-Ambiente independente de teste e validação da NOTAM. Base de interface adaptada do editor Capela, sem alterar o repositório de origem. A especificação em ../docs é a autoridade, não a aplicação.
+Ambiente independente de teste e validação do Scripton (antigo NOTAM). Base de interface adaptada do editor Capela, sem alterar o repositório de origem. A [especificação única do Scripton](https://github.com/phennyxz/scripton/blob/main/README.md) é a autoridade, não a aplicação.
 
 ## Executar
 
@@ -22,8 +22,11 @@ A compilação e a experiência no navegador precisam ser confirmadas. Os testes
 
 ## Evolução da especificação
 
-A especificação agora prevê aglutinação de i/x, índices implícitos para listas unitárias e supressão explícita por zero. O núcleo alpha ainda não implementa integralmente essas formas; não interpretar rejeições nesta versão como invalidade normativa. Consultar os casos de conformidade em ../docs/conformidade.md.
+A especificação agora prevê aglutinação de i/x, índices implícitos para listas unitárias e supressão explícita por zero. O núcleo alpha ainda não implementa integralmente essas formas; não interpretar rejeições nesta versão como invalidade normativa. Consultar os casos de conformidade em https://github.com/phennyxz/scripton/blob/main/README.md.
 
-## Extensão NOTAM em consolidação
+## Extensão de técnicas e transições do Scripton
 
-A especificação registra a decisão de usar chaves para transições, incluindo `tS{4(e g a)4}`. O ambiente desta revisão não anuncia suporte à extensão t/T ou chaves; consulte [a decisão normativa em consolidação](../docs/transicoes.md). Não confundir exemplos candidatos com funcionalidades implementadas.
+A especificação registra a decisão de usar chaves para transições, incluindo `tS{4(e g a)4}`. O ambiente desta revisão não anuncia suporte à extensão t/T ou chaves; consulte [a decisão normativa em consolidação](https://github.com/phennyxz/scripton/blob/main/README.md). Não confundir exemplos candidatos com funcionalidades implementadas.
+
+
+Os nomes internos e a extensão `.notam` foram mantidos nesta migração documental. Alterações de conformidade, inclusive t0, exigem testes separados.
