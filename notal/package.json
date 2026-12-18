@@ -17,6 +17,6 @@
   "dependencies": {
     "webaudio-tinysynth": "1.1.3",
     "tone": "15.1.22",
-    "scripton-core": "git+https://github.com/phennyxz/scripton.git#531a9ec3647db0da0e763da85695da1373adaba4"
+    "scripton-core": "git+https://github.com/phennyxz/scripton.git#ea6ce45073af3f2b9c7bb9be7ff8c9e18fbc3548"
   }
 }
