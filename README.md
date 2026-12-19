@@ -1,19 +1,10 @@
-# NOTAL — laboratório experimental do Scripton
+# Atril (anteriormente NOTAL)
 
-Este repositório, historicamente chamado `notam`, abriga exclusivamente o desenvolvimento, os testes e os relatórios do NOTAL.
+Este repositório histórico `notam` abriga a transição do NOTAL para Atril, ferramenta Saltim de escrita, leitura e estudo musical.
 
-**A linguagem NOTAM foi renomeada para Scripton e sua especificação única foi migrada para [phennyxz/scripton](https://github.com/phennyxz/scripton/blob/main/README.md).** Esse documento é a autoridade normativa. Aceitação, rejeição ou comportamento acústico do NOTAL não determina a validade de uma expressão Scripton.
+A [especificação Scripton](https://github.com/phennyxz/scripton/blob/main/README.md) é autoridade normativa. [Scripton.js](https://github.com/phennyxz/scripton/pull/3) é a implementação compartilhada, não uma norma.
 
-## Aplicação
+- [Aplicação, execução e limites](notal/README.md)
+- [Integração em andamento](https://github.com/phennyxz/notam/pull/4)
 
-- [NOTAL: execução, recursos e limites](notal/README.md)
-- [PR #2: homologação alpha em andamento](https://github.com/phennyxz/notam/pull/2) — não implica aprovação nem merge.
-
-O código, testes, API e relatórios históricos continuam neste repositório; nomes internos `parseNotam`, extensão `.notam` e demais identificadores legados são preservados por compatibilidade nesta migração exclusivamente documental.
-
-## Histórico
-
-- [Documentação anterior em main (17/12/2026)](https://github.com/phennyxz/notam/tree/7bc54ff0883535e28d8c29271374ea6c87227961/docs)
-- [Documentação da revisão de homologação](https://github.com/phennyxz/notam/tree/73869eabfffc67e12f4520403ff6045069b9162b/docs)
-
-As referências históricas em relatórios devem ser lidas no contexto do commit correspondente. As propostas anteriores não são fontes normativas concorrentes. A implementação permanece alpha, sem homologação integral.
+O histórico NOTAL permanece preservado no Git. A migração mantém os caminhos internos por compatibilidade. Não altera o repositório Capela nem transfere arquivos para outro repositório Atril nesta etapa.
