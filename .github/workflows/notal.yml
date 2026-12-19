@@ -1,4 +1,4 @@
-name: NOTAL alpha
+name: Atril alpha
 on:
   pull_request:
     paths: ['notal/**', '.github/workflows/notal.yml']

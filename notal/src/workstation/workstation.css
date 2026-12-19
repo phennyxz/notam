@@ -208,3 +208,6 @@ button[aria-pressed="true"]{background:#245e50;border-color:var(--ui-accent);col
 #notation-view .code-lanes .code-note-block.code-playing{background:#245e50;border-color:#9bddc5}
 
 .notam-dialog{width:min(1100px,96vw);max-height:92dvh;overflow:auto;background:#232938;color:#dce4f4;border:1px solid #48566b;border-radius:8px;padding:12px}.notam-dialog::backdrop{background:#0009}.notam-dialog textarea{display:block;width:100%;min-height:180px;margin:10px 0;padding:12px;background:#151923;color:#e6f4f0;font:14px/1.6 monospace;border:1px solid #48566b;border-radius:4px;resize:vertical}.notam-dialog output{display:block;color:#9bddc5;padding:8px 0;white-space:pre-wrap}.notam-result{overflow:auto;max-height:40vh}.notam-result table{border-collapse:collapse;width:100%}.notam-result th,.notam-result td{padding:7px;border-bottom:1px solid #394356;text-align:left}.notam-dialog h2{margin-right:auto}.notam-dialog p{color:#b1bdd0}
+
+/* Atril: same Saltim/Capela palette; source panel remains responsive. */
+.notam-dialog .sectionbar{gap:6px}.notam-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#151923;padding:8px;border:1px solid #394356;border-radius:4px}.notam-dialog .notam-result{max-height:48dvh}.notam-dialog button:focus-visible{outline:2px solid #9bddc5;outline-offset:2px}.notam-dialog output{overflow-wrap:anywhere}
