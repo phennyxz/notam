@@ -30,3 +30,7 @@ A especificação registra a decisão de usar chaves para transições, incluind
 
 
 Os nomes internos e a extensão `.notam` foram mantidos nesta migração documental. Alterações de conformidade, inclusive t0, exigem testes separados.
+
+## Intercâmbio STON
+
+A fonte textual Scripton usa `.ston` (UTF-8 sem BOM). O painel NOTAL abre STON e aliases textuais legados `.scriptn`, `.scripton`, `.notam` e `.txt`; exporta `.ston`. `.pston` é um projeto SDP multitrilha do Saltim, não é fonte musical; não é tratado pelo parser como texto nem importado por este painel. A validade depende do interpretador e não do nome. A projeção visual continua experimental e pode não contemplar todo o Scripton vigente.
