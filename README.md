@@ -17,3 +17,7 @@ O código, testes, API e relatórios históricos continuam neste repositório; n
 - [Documentação da revisão de homologação](https://github.com/phennyxz/notam/tree/73869eabfffc67e12f4520403ff6045069b9162b/docs)
 
 As referências históricas em relatórios devem ser lidas no contexto do commit correspondente. As propostas anteriores não são fontes normativas concorrentes. A implementação permanece alpha, sem homologação integral.
+
+## Intercâmbio STON
+
+A fonte textual Scripton usa `.ston` (UTF-8 sem BOM). O painel NOTAL abre STON e aliases textuais legados `.scriptn`, `.scripton`, `.notam` e `.txt`; exporta `.ston`. `.pston` é um projeto SDP multitrilha do Saltim, não é fonte musical; não é tratado pelo parser como texto nem importado por este painel. A validade depende do interpretador e não do nome. A projeção visual continua experimental e pode não contemplar todo o Scripton vigente.
