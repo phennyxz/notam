@@ -9,7 +9,7 @@ Este repositório, historicamente chamado `notam`, abriga exclusivamente o desen
 - [NOTAL: execução, recursos e limites](notal/README.md)
 - [PR #2: homologação alpha em andamento](https://github.com/phennyxz/notam/pull/2) — não implica aprovação nem merge.
 
-O código, testes, API e relatórios históricos continuam neste repositório; nomes internos `parseNotam`, extensão `.notam` e demais identificadores legados são preservados por compatibilidade nesta migração exclusivamente documental.
+O código, testes, API e relatórios históricos continuam neste repositório; nomes internos `parseNotam`, extensão `.notam` e demais identificadores legados são preservados como aliases de compatibilidade; a implementação histórica não é mais utilizada.
 
 ## Histórico
 
@@ -21,3 +21,6 @@ As referências históricas em relatórios devem ser lidas no contexto do commit
 ## Intercâmbio STON
 
 A fonte textual Scripton usa `.ston` (UTF-8 sem BOM). O painel NOTAL abre STON e aliases textuais legados `.scriptn`, `.scripton`, `.notam` e `.txt`; exporta `.ston`. `.pston` é um projeto SDP multitrilha do Saltim, não é fonte musical; não é tratado pelo parser como texto nem importado por este painel. A validade depende do interpretador e não do nome. A projeção visual continua experimental e pode não contemplar todo o Scripton vigente.
+
+
+O NOTAL usa exclusivamente a distribuição oficial vigente de Scripton.js, verificada contra o [repositório Scripton](https://github.com/phennyxz/scripton). Consulte [a integração e as restrições](notal/README.md#motor-scripton-obrigatório). Não há parser legado como alternativa.
