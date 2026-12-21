@@ -3,8 +3,11 @@ on:
   pull_request:
     paths: ['notal/**', '.github/workflows/notal.yml']
   push:
-    branches: ['notal-alpha']
+    branches: ['main', 'notal-alpha']
     paths: ['notal/**', '.github/workflows/notal.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '37 5 * * *'
 permissions:
   contents: read
 jobs:
@@ -18,6 +21,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: phennyxz/scripton
+          ref: main
+          path: .scripton-reference
+          persist-credentials: false
+      - run: node .scripton-reference/tools/verify-engine.mjs notal/src/notam/scripton-core.mjs notal/src/notam/engine-lock.json
+        working-directory: .
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
